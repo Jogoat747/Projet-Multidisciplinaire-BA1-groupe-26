@@ -1,0 +1,36 @@
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Constantes physiques
+R = 8.59            # Résistance de la bobine (Ohm)
+Delta_Vb = 0.035    # Chute de tension aux balais (V)
+k_moy = 0.04676     # Moyenne de k (V.s/rad)
+k2_moy = 0.002199   # Moyenne de k^2 (V^2.s^2/rad^2)
+gamma = 4           # Rapport de réduction
+rt = 0.005          # Rayon du tambour (m)
+eta = 0.7           # Rendement de la transmission
+Cf = 0.016482       # Couple de frottement (N.m)
+Jm = 4.1 * 10**(-5) # Inertie arbre moteur (kg.m²)
+Js = 5 * 10**(-6)   # Inertie roue et tambour (kg.m²)
+g = 9.81            # Pesanteur (m/s²)
+
+
+"""Calcul de omega et h en fct du temps"""
+
+def omega_h_t(V,m) : #V la tension et m la masse en paramètre
+    t = np.linspace(0,5,100)
+    V_effective = V - Delta_Vb
+    Cr = (m * g * rt) / (gamma * eta) + Cf # Couple resistant
+    omega_inf = ((V_effective*k_moy)- (R*Cr))/k2_moy
+    J_eq = Jm + (Js + m * (rt**2)) / (gamma**2) #Inertie équivalente ramenée à l'arbre
+    tau = J_eq*R/k2_moy
+    omega = omega_inf*(1- np.exp(-t/tau))
+    plt.plot(t,omega, 'b-')
+    plt.xlabel("Temps (s)")
+    plt.ylabel("Vitesse angulaire (rad/s)/Hauteur (cm)")
+    plt.title("Vitesse angulaire en fonction du temps (bleu) /Hauteur en fonction du temps (rouge)")
+    h = t*omega*rt
+    plt.plot(t,h*100, 'r-')
+    plt.show()
+omega_h_t(6,0.05)

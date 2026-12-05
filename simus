@@ -1,14 +1,14 @@
 import math
 
 # Constantes physiques
-R = 9.56            # Résistance de la bobine (Ohm)
-Delta_Vb = 0.3      # Chute de tension aux balais (V)
-k_moy = 0.0362      # Moyenne de k (V.s/rad)
-k2_moy = 0.00245    # Moyenne de k^2 (V^2.s^2/rad^2)
+R = 8.59            # Résistance de la bobine (Ohm)
+Delta_Vb = 0.035    # Chute de tension aux balais (V)
+k_moy = 0.04676     # Moyenne de k (V.s/rad)
+k2_moy = 0.002199   # Moyenne de k^2 (V^2.s^2/rad^2)
 gamma = 4           # Rapport de réduction
-rt = 0.008          # Rayon du tambour (m)
+rt = 0.005          # Rayon du tambour (m)
 eta = 0.7           # Rendement de la transmission
-Cf = 0.003          # Couple de frottement (N.m)
+Cf = 0.016482       # Couple de frottement (N.m)
 Jm = 4.1 * 10**(-5) # Inertie arbre moteur (kg.m²)
 Js = 5 * 10**(-6)   # Inertie roue et tambour (kg.m²)
 g = 9.81            # Pesanteur (m/s²)
