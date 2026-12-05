@@ -19,7 +19,7 @@ g = 9.81            # Pesanteur (m/s²)
 """Calcul de omega et h en fct du temps"""
 
 def omega_h_t(V,m) : #V la tension et m la masse en paramètre
-    t = np.linspace(0,5,100)
+    t = np.linspace(0,500,100)
     V_effective = V - Delta_Vb
     Cr = (m * g * rt) / (gamma * eta) + Cf # Couple resistant
     omega_inf = ((V_effective*k_moy)- (R*Cr))/k2_moy
@@ -33,4 +33,5 @@ def omega_h_t(V,m) : #V la tension et m la masse en paramètre
     h = t*omega*rt
     plt.plot(t,h*100, 'r-')
     plt.show()
-omega_h_t(6,0.05)
+omega_h_t(6,0)
+
