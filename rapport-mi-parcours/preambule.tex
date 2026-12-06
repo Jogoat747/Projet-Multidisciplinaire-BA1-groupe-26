@@ -24,7 +24,7 @@
 \pgfplotsset{compat=1.18}
 \usepgfplotslibrary{groupplots}
 % Liens encadrés en rouge (cadres visibles à l’écran, pas à l’impression)
-\usepackage[pdfborder={0 0 1}, linkbordercolor={1 0 0}, citebordercolor={1 0 0}, urlbordercolor={1 0 0}]{hyperref}
+\usepackage[pdfborder={0 0 0.5}, linkbordercolor={1 0 0}, citebordercolor={1 0 0}, urlbordercolor={1 0 0}]{hyperref}
 
 % ---------------------------------------------------------------- mise en page
 \setlength{\parindent}{0pt}
@@ -118,6 +118,9 @@
 \newcommand{\lien}[2]{\hyperref[#1]{#2}}
 % Lien cliquable vers une démonstration en annexe : \demo{label}
 \newcommand{\demo}[1]{{\par\hfill\small\itshape\lien{#1}{\textcolor{titre}{$\triangleright$ Démonstration : annexe~\ref*{#1}}}\par}}
+% Citation cliquable qui renvoie à la bibliographie : \source{cle}{Auteur, année}
+\newcommand{\source}[2]{\hyperlink{#1}{#2}}
+\newcommand{\bibancre}[1]{\hypertarget{#1}{}}
 \newcommand{\biblioentry}[1]{\par\noindent\hangindent=1.5em\hangafter=1 #1\par}
 \newcommand{\culasse}{\begin{tcolorbox}[enhanced,breakable,colback=culback,colframe=culframe,boxrule=2.5pt,arc=2pt,fontupper=\large\bfseries]
 CULASSE = ACCIDENT CHANCEUX. Elle n’était PAS prévue : nous l’avons prise uniquement parce que son diamètre (70 mm, Bricorama, au lieu des 60 mm prévus) nous convenait à peu près et qu’elle permettait de coller facilement les aimants. C’est SEULEMENT PAR L’EXPÉRIENCE que nous avons déterminé à quel point elle augmente le champ de base. LE CHAMP EST DONC CALCULÉ SANS LA CULASSE.\par

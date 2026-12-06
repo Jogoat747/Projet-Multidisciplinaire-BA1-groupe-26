@@ -17,7 +17,7 @@ En résumé, notre rotor est caractérisé par :
 
 Nous savons que la constante du moteur dépend du champ vu par la bobine (éq.~\eqref{eq:b4}) :
 \[ k = \frac{2}{\pi}\,N A B \qquad \text{avec} \qquad A = 2 r \ell \]
-avec $N = 290$ spires, $r = 22$~mm et $\ell = 45$~mm (section~\ref{res_dim}), et $B$ le champ dans l’entrefer, calculé avec les équations~\eqref{eq:bpole} et~\eqref{eq:bmoy}, sans la culasse (H1).
+avec $N = 290$ spires, $r = 22$~mm et $\ell = 45$~mm (section~\ref{res_dim}), et $B$ le champ dans l’entrefer, calculé avec les équations~\eqref{eq:bpole} et~\eqref{eq:bmoy}, sans la culasse (\hyperlink{hyp:H1}{H1}).
 
 \textbf{A.N.} : $k_{th} = \frac{2}{\pi}\cdot 290\cdot(2\cdot 0{,}022\cdot 0{,}045)\cdot B_{th} = 0{,}3655\,B_{th}$.
 
@@ -150,7 +150,7 @@ Nous retenons la moyenne :
 
 \textbf{Comparaison avec la valeur théorique.} Le $k$ mesuré est environ 2,7 fois plus grand que le $k$ prédit en section~\ref{res_rotor} ($0{,}0468/0{,}0175 \approx 2{,}7$). Avec la même relation $k = 0{,}3655\,B$, il correspond à un champ moyen équivalent :
 \[ B_{exp} = \frac{k_{exp}}{0{,}3655} = \frac{0{,}0468}{0{,}3655} \approx 0{,}128\,\mathrm{T} \qquad \text{contre} \qquad B_{th} \approx 0{,}048\,\mathrm{T} \]
-Ce n’est pas une mesure directe du champ, mais le champ qu’il faudrait dans le modèle pour retrouver le $k$ mesuré. Nous en déduisons que la culasse en acier, absente du calcul (H1), a un impact sur notre moteur : elle referme le circuit magnétique et renforce le champ dans l’entrefer. Cela reste une hypothèse : nos mesures ne permettent pas d’affirmer que la culasse est la seule cause de l’écart.
+Ce n’est pas une mesure directe du champ, mais le champ qu’il faudrait dans le modèle pour retrouver le $k$ mesuré. Nous en déduisons que la culasse en acier, absente du calcul (\hyperlink{hyp:H1}{H1}), a un impact sur notre moteur : elle referme le circuit magnétique et renforce le champ dans l’entrefer. Cela reste une hypothèse : nos mesures ne permettent pas d’affirmer que la culasse est la seule cause de l’écart.
 
 \textbf{Vérifications.} À 10~V, un second relevé au tachymètre donne 1200~tr/min, soit 2,4~\% d’écart avec l’essai à vide (1230~tr/min) : les deux mesures sont cohérentes. Nous avons aussi essayé de mesurer $k$ en faisant tourner le moteur comme générateur ($k = E/\omega$, éq.~\eqref{eq:b8}), mais les valeurs obtenues étaient environ deux fois trop faibles et incohérentes entre elles : cet essai n’est pas retenu.
 
@@ -251,7 +251,7 @@ Comme prévu par l’équation~\eqref{eq:umin}, la tension minimale augmente ave
 
 \textbf{Vérification du rayon du tambour.} Pendant la montée, la vitesse moyenne du moteur vaut, d’après l’équation~\eqref{eq:red} :
 \[ \omega_{moy} = \frac{\gamma\,h}{r_t\,t_{exp}} \]
-Pour 25~g sous 10~V : $\omega_{moy} = \frac{4\cdot 0{,}661}{0{,}0025\cdot 5{,}31} \approx 199$~rad/s, alors que le moteur à vide ne dépasse pas 128,8~rad/s sous 10~V (tableau~\ref{tab:vide}). C’est impossible : le rayon réel d’enroulement est donc plus grand que 2,5~mm. Pour que $\omega_{moy}$ reste sous la vitesse à vide, il faut au moins $r_t = \gamma h/(\omega_0\,t_{exp}) = 4\cdot 0{,}661/(128{,}8\cdot 5{,}31) \approx 3{,}9$~mm. La vidéo des essais le confirme : la corde (66~cm, soit environ 40 tours sur l’arbre nu) s’enroule sur plusieurs couches. Le rayon d’enroulement vaut 2,5~mm au début de la montée seulement, puis augmente : l’hypothèse H4 n’est pas vérifiée.
+Pour 25~g sous 10~V : $\omega_{moy} = \frac{4\cdot 0{,}661}{0{,}0025\cdot 5{,}31} \approx 199$~rad/s, alors que le moteur à vide ne dépasse pas 128,8~rad/s sous 10~V (tableau~\ref{tab:vide}). C’est impossible : le rayon réel d’enroulement est donc plus grand que 2,5~mm. Pour que $\omega_{moy}$ reste sous la vitesse à vide, il faut au moins $r_t = \gamma h/(\omega_0\,t_{exp}) = 4\cdot 0{,}661/(128{,}8\cdot 5{,}31) \approx 3{,}9$~mm. La vidéo des essais le confirme : la corde (66~cm, soit environ 40 tours sur l’arbre nu) s’enroule sur plusieurs couches. Le rayon d’enroulement vaut 2,5~mm au début de la montée seulement, puis augmente : l’hypothèse \hyperlink{hyp:H4}{H4} n’est pas vérifiée.
 
 \textbf{Ajustement du modèle.} Nous remplaçons donc $r_t$ par un rayon d’enroulement effectif $r_{eff}$, constant, qui représente le rayon moyen pendant la montée. Comme $J$ n’a pas été mesuré, nous ajustons $r_{eff}$ et $J$ ensemble avec NumPy, en cherchant le couple de valeurs qui minimise l’écart entre le modèle et les neuf temps de levage mesurés, avec $\eta = 0{,}7$ et $\langle k(\theta)^2\rangle = \frac{\pi^2}{8}k^2$ (éq.~\eqref{eq:cm}) :
 \[ r_{eff} \approx 7{,}7\,\mathrm{mm}, \qquad J \approx 1{,}0\cdot 10^{-3}\,\mathrm{kg\cdot m^2} \]
@@ -394,7 +394,7 @@ Avec ces deux paramètres, le modèle reproduit les neuf temps de levage à 0,9~
 
 \textbf{Hypothèses de l’ajustement.}
 \begin{itemize}[nosep]
-\item La corde s’enroule sur plusieurs couches (H4 abandonnée) ; un rayon effectif $r_{eff}$ constant remplace le rayon croissant.
+\item La corde s’enroule sur plusieurs couches (\hyperlink{hyp:H4}{H4} abandonnée) ; un rayon effectif $r_{eff}$ constant remplace le rayon croissant.
 \item $r_{eff}$ et $J$ sont les deux seuls paramètres ajustés ; $R$, $\Delta V_b$, $k$ et $C_f$ sont les valeurs mesurées (sections~\ref{res_k} et~\ref{res_J}).
 \item Le rendement du réducteur vaut $\eta = 0{,}7$ (non mesuré) et le frottement visqueux $b$ est négligé.
 \end{itemize}
