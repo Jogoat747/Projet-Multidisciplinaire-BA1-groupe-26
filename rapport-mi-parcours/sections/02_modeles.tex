@@ -234,13 +234,9 @@ Ce calcul ne tient pas compte de la culasse (\hyperlink{hyp:H1}{H1}) : le rappor
 \subsection{Dimensionnement du rotor}\label{sec_rotor}
 Le cahier des charges impose $U \leq U_{max} = 10$~V, $n \leq 1500$~tr/min, $N \leq 300$ spires et $R \geq 1{,}5~\Omega$ (\source{bib:ulb}{Université libre de Bruxelles, 2026a}, p.~4-5). Ces limites encadrent le rayon $r$ de la bobine.
 
-\textbf{Borne inférieure (vitesse).} Dans le pire cas (à vide, sous $U_{max}$, chute aux balais minimale), la vitesse à vide \eqref{eq:b18} doit rester sous $\omega_{max} = 2\pi \cdot 1500/60$ :
-\begin{equation}\label{eq:kmin}
-k_e = \frac{\pi}{4}\,k_{max} \geq \frac{U_{max} - \Delta V_{b,min}}{\omega_{max}} \quad\Longrightarrow\quad r \geq r_{min} = \frac{2}{\pi}\,\frac{U_{max} - \Delta V_{b,min}}{N \ell B\,\omega_{max}}
-\end{equation}
-\textbf{Borne inférieure (couple).} Pour soulever la masse sous $U_{max}$, la vitesse de régime \eqref{eq:b18} doit être positive : $k \geq R\,(C_f + C_{ch})/(U_{max} - \Delta V_b)$. La plus grande des deux bornes inférieures s’applique.
+\textbf{Borne inférieure (couple).} Pour soulever la masse sous $U_{max}$, la vitesse de régime \eqref{eq:b18} doit être positive : $k \geq R\,(C_f + C_{ch})/(U_{max} - \Delta V_b)$.
 
-\textbf{Borne supérieure (géométrie).} La bobine tourne entre les deux murs avec un jeu $j$ (épaisseur du paquet de spires et du support) : $r \leq r_{max} = \delta/2 - j$. Enfin, la résistance de l’étape~4 doit respecter $R \geq 1{,}5~\Omega$. Les valeurs numériques sont données en section~\ref{res_rotor}.
+\textbf{Borne supérieure (géométrie).} La bobine tourne entre les deux murs avec un jeu $j$ (épaisseur du paquet de spires et du support) : $r \leq r_{max} = \delta/2 - j$. Enfin, la résistance de l’étape~4 doit respecter $R \geq 1{,}5~\Omega$. Le choix du rayon est détaillé en section~\ref{res_dim}.
 
 \subsection{Bilan de puissance et pertes}\label{sec_bilan}
 En moyenne sur un tour, la puissance électrique absorbée se répartit entre la puissance convertie, les pertes Joule et les pertes aux balais (\source{bib:henneaux}{Henneaux, 2025}, p.~177) :
