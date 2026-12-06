@@ -11,9 +11,9 @@
 \subsection{Couple et vitesse requis pour le levage}\label{res_meca}
 
 
-Avec \textit{m} = 0,15 kg, \textit{r}\textsubscript{\textit{t}} = 0,008 m et \textit{g} = 9,81 m·s⁻², nous avons (éq.~\eqref{eq:ct}) :
+Avec \textit{m} = 0,15 kg, \textit{r}\textsubscript{\textit{t}} = 0,0025 m (rayon de l’arbre de sortie, 2,5 mm) et \textit{g} = 9,81 m·s⁻², nous avons (éq.~\eqref{eq:ct}) :
 
-\[ {C}_{t} =0{,}15\cdot 9{,}81\cdot 0{,}008\approx 1{,}177\cdot 10^{-2}\,\mathrm{N}\cdot \mathrm{m}\approx 11{,}8\,\mathrm{mN}\cdot \mathrm{m} \]
+\[ {C}_{t} =0{,}15\cdot 9{,}81\cdot 0{,}0025\approx 3{,}68\cdot 10^{-3}\,\mathrm{N}\cdot \mathrm{m}\approx 3{,}68\,\mathrm{mN}\cdot \mathrm{m} \]
 
 Nous avons choisi un réducteur de rapport 1/4 : un pignon de 10 dents sur l’arbre du moteur et une roue de 40 dents sur le tambour (éq.~\eqref{eq:red}) :
 
@@ -23,13 +23,13 @@ Le moteur tourne donc 4 fois plus vite que le tambour : \textit{ω} = 4 \textit{
 
 Sans pertes (éq.~\eqref{eq:ct} avec η = 1) :
 
-\[ {C}_{ch} = \frac{{C}_{t}}{4} = \frac{11{,}77}{4} \approx 2{,}94\,\mathrm{mN}\cdot \mathrm{m} \]
+\[ {C}_{ch} = \frac{{C}_{t}}{4} = \frac{3{,}68}{4} \approx 0{,}92\,\mathrm{mN}\cdot \mathrm{m} \]
 
 Ce que le réducteur fait gagner en couple, il le fait perdre en vitesse : le moteur fournit 4 fois moins de couple mais tourne 4 fois plus vite.
 
 Avec η = 0,7 (éq.~\eqref{eq:ct}) :
 
-\[ {C}_{ch} = \frac{{C}_{t}}{4\eta } = \frac{11{,}77}{4\cdot 0{,}7} \approx 4{,}20\,\mathrm{mN}\cdot \mathrm{m} \]
+\[ {C}_{ch} = \frac{{C}_{t}}{4\eta } = \frac{3{,}68}{4\cdot 0{,}7} \approx 1{,}31\,\mathrm{mN}\cdot \mathrm{m} \]
 
 C’est cette valeur que le moteur doit pouvoir fournir en régime permanent. Elle est plus grande que le cas sans pertes, car le moteur doit aussi compenser les frottements.
 
@@ -43,19 +43,32 @@ Le tambour tourne 4 fois moins vite :
 
 \textbf{Vitesse de montée de la masse} (éq.~\eqref{eq:red}) :
 
-\[ v = {\omega }_{t} {r}_{t} =39{,}3\cdot 0{,}008\approx 0{,}31\,\mathrm{m}/\mathrm{s} \]
+\[ v = {\omega }_{t} {r}_{t} =39{,}3\cdot 0{,}0025\approx 0{,}098\,\mathrm{m}/\mathrm{s} \]
 
 Pour monter la masse d’une hauteur \textit{h} = 0,5 m à vitesse constante (éq.~\eqref{eq:tl}) :
 
-\[ {t}_{l} = \frac{h}{v} = \frac{0{,}5}{0{,}31} \approx 1{,}6\,\mathrm{s} \]
+\[ {t}_{l} = \frac{h}{v} = \frac{0{,}5}{0{,}098} \approx 5{,}1\,\mathrm{s} \]
 
 Comme nous avons négligé la phase d’accélération, cette durée est un minimum : en pratique, la montée est un peu plus longue.
 
 \textbf{Vérification par la puissance} :
 
-\[ {P}_{t} = {C}_{t} {\omega }_{t} = m g v =0{,}15\cdot 9{,}81\cdot 0{,}31\approx 0{,}46\,\mathrm{W} \]
+\[ {P}_{t} = {C}_{t} {\omega }_{t} = m g v =0{,}15\cdot 9{,}81\cdot 0{,}098\approx 0{,}14\,\mathrm{W} \]
 
-Le moteur doit fournir \textit{P}\textsubscript{\textit{m}} = \textit{C}\textsubscript{\textit{ch}}\textit{ω} = 4,20·10⁻³ · 157,1 ≈ 0,66 W, et nous retrouvons bien \textit{P}\textsubscript{\textit{t}} = η \textit{P}\textsubscript{\textit{m}} = 0,7 · 0,66 ≈ 0,46 W. Les deux calculs sont cohérents.
+Le moteur doit fournir \textit{P}\textsubscript{\textit{m}} = \textit{C}\textsubscript{\textit{ch}}\textit{ω} = 1,31·10⁻³ · 157,1 ≈ 0,21 W, et nous retrouvons bien \textit{P}\textsubscript{\textit{t}} = η \textit{P}\textsubscript{\textit{m}} = 0,7 · 0,21 ≈ 0,14 W. Les deux calculs sont cohérents.
+
+\subsection{Dimensionnement du rotor et du bobinage}\label{res_dim}
+
+La culasse mesure 70 × 70 × 150 mm. Nos aimants ont une épaisseur de 5 mm : l’entrefer vaut donc $\delta = 70 - 2\cdot 5 = 60$~mm.
+
+Nous cherchons à maximiser le couple, tout en limitant la vitesse, pour rester dans le cahier des charges. D’après l’éq.~\eqref{eq:b4}, le couple moyen $C_m = kI$ augmente avec $k$ ; d’après l’éq.~\eqref{eq:b2}, $k$ est directement proportionnel au rayon $r$ de la bobine. Nous prenons donc le plus grand rayon possible. Par sécurité, nous laissons un jeu de 5 mm de chaque côté : il reste $60 - 2\cdot 5 = 50$~mm, soit un rotor de 25 mm de rayon.
+
+\textbf{Place occupée par le bobinage.} Chaque fil mesure 0,39 mm de diamètre, émail compris, soit une section de $\pi\cdot 0{,}39^2/4 \approx 0{,}12$~mm². Pour 300 spires, cela représente environ 36 mm². Mais, rangés côte à côte, les fils ne remplissent pas tout l’espace : chacun occupe en pratique un carré de $0{,}39 \times 0{,}39 \approx 0{,}152$~mm², soit environ 46 mm² pour 300 fils. Comme le bobinage est fait à la main, il y a forcément une marge d’erreur : c’est pourquoi nous avons prévu un logement de 10 × 6 mm (60 mm²) pour accueillir la bobine. Nous n’avons pu y mettre que 290 spires, ce qui montre que notre marge de sécurité était raisonnable.
+
+\textbf{Rayon moyen et longueur active.} Les spires occupent l’espace compris entre 19 et 25 mm de l’axe. Pour le rayon de l’éq.~\eqref{eq:b2}, nous prenons donc la moyenne : $r = (25 + 19)/2 = 22$~mm, soit une largeur de bobine $w = 2r = 44$~mm. Avec le support des aimants en bois, les aimants occupent une longueur d’environ 45 mm : nous avons donc choisi une longueur active $\ell = 45$~mm.
+
+En résumé, notre rotor est caractérisé par :
+\[ N = 290, \qquad r = 22\,\mathrm{mm}, \qquad w = 44\,\mathrm{mm}, \qquad \ell = 45\,\mathrm{mm} \]
 
 \subsection{Détermination expérimentale de la constante k}\label{res_k}
 
