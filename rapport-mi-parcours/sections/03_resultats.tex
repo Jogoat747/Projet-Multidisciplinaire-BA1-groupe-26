@@ -1,15 +1,31 @@
 \section{Présentation des résultats clés}\label{sec_3}
 
+\subsection{Dimensionnement du rotor et du bobinage}\label{res_dim}
+
+La culasse mesure 70 × 70 × 150 mm. Nos aimants ont une épaisseur de 5 mm : l’entrefer vaut donc $\delta = 70 - 2\cdot 5 = 60$~mm.
+
+Nous cherchons à maximiser le couple, tout en limitant la vitesse, pour rester dans le cahier des charges. D’après l’éq.~\eqref{eq:b4}, le couple moyen $C_m = kI$ augmente avec $k$ ; d’après l’éq.~\eqref{eq:b2}, $k$ est directement proportionnel au rayon $r$ de la bobine. Nous prenons donc le plus grand rayon possible. Par sécurité, nous laissons un jeu de 5 mm de chaque côté : il reste $60 - 2\cdot 5 = 50$~mm, soit un rotor de 25 mm de rayon.
+
+\textbf{Place occupée par le bobinage.} Chaque fil mesure 0,39 mm de diamètre, émail compris, soit une section de $\pi\cdot 0{,}39^2/4 \approx 0{,}12$~mm². Pour 300 spires, cela représente environ 36 mm². Mais, rangés côte à côte, les fils ne remplissent pas tout l’espace : chacun occupe en pratique un carré de $0{,}39 \times 0{,}39 \approx 0{,}152$~mm², soit environ 46 mm² pour 300 fils. Comme le bobinage est fait à la main, il y a forcément une marge d’erreur : c’est pourquoi nous avons prévu un logement de 10 × 6 mm (60 mm²) pour accueillir la bobine. Nous n’avons pu y mettre que 290 spires, ce qui montre que notre marge de sécurité était raisonnable.
+
+\textbf{Rayon moyen et longueur active.} Les spires occupent l’espace compris entre 19 et 25 mm de l’axe. Pour le rayon de l’éq.~\eqref{eq:b2}, nous prenons donc la moyenne : $r = (25 + 19)/2 = 22$~mm, soit une largeur de bobine $w = 2r = 44$~mm. Avec le support des aimants en bois, les aimants occupent une longueur d’environ 45 mm : nous avons donc choisi une longueur active $\ell = 45$~mm.
+
+En résumé, notre rotor est caractérisé par :
+\[ N = 290, \qquad r = 22\,\mathrm{mm}, \qquad w = 44\,\mathrm{mm}, \qquad \ell = 45\,\mathrm{mm} \]
 
 \subsection{Induction dans l’entrefer et dimensionnement du rotor}\label{res_rotor}
 
+Nous savons que la constante du moteur dépend du champ vu par la bobine (éq.~\eqref{eq:b4}) :
+\[ k = \frac{2}{\pi}\,N A B \qquad \text{avec} \qquad A = 2 r \ell \]
+avec $N = 290$ spires, $r = 22$~mm et $\ell = 45$~mm (section~\ref{res_dim}), et $B$ le champ dans l’entrefer, calculé avec les équations~\eqref{eq:bpole} et~\eqref{eq:bmoy}, sans la culasse (H1).
 
+\textbf{A.N.} : $k_{th} = \frac{2}{\pi}\cdot 290\cdot(2\cdot 0{,}022\cdot 0{,}045)\cdot B_{th} = 0{,}3655\,B_{th}$.
 
-
-
+Au centre de l’entrefer ($x = \delta/2 = 30$~mm, taux de remplissage $\alpha = 0{,}828$, $B_r = 1{,}3$~T), l’équation~\eqref{eq:bmoy} donne :
+\[ B_{th} \approx 0{,}048\,\mathrm{T} \qquad \Longrightarrow \qquad k_{th} = 0{,}3655\cdot 0{,}048 \approx 0{,}0175\,\mathrm{V\cdot s/rad} \]
+C’est la valeur que prévoit notre modèle sans culasse ; nous la comparons au $k$ mesuré en section~\ref{res_k}.
 
 \subsection{Couple et vitesse requis pour le levage}\label{res_meca}
-
 
 Avec \textit{m} = 0,15 kg, \textit{r}\textsubscript{\textit{t}} = 0,0025 m (rayon de l’arbre de sortie, 2,5 mm) et \textit{g} = 9,81 m·s⁻², nous avons (éq.~\eqref{eq:ct}) :
 
@@ -57,34 +73,138 @@ Comme nous avons négligé la phase d’accélération, cette durée est un mini
 
 Le moteur doit fournir \textit{P}\textsubscript{\textit{m}} = \textit{C}\textsubscript{\textit{ch}}\textit{ω} = 1,31·10⁻³ · 157,1 ≈ 0,21 W, et nous retrouvons bien \textit{P}\textsubscript{\textit{t}} = η \textit{P}\textsubscript{\textit{m}} = 0,7 · 0,21 ≈ 0,14 W. Les deux calculs sont cohérents.
 
-\subsection{Dimensionnement du rotor et du bobinage}\label{res_dim}
+\subsection{Détermination expérimentale de la constante $k$}\label{res_k}
 
-La culasse mesure 70 × 70 × 150 mm. Nos aimants ont une épaisseur de 5 mm : l’entrefer vaut donc $\delta = 70 - 2\cdot 5 = 60$~mm.
+\textbf{Résistance et chute aux balais (rotor bloqué).} Nous savons que l’équation électrique s’écrit (éq.~\eqref{eq:b10}) :
+\[ U = R\,I + \Delta V_b + k\,\omega \]
+Pour trouver $k$, il faut d’abord connaître $R$ et $\Delta V_b$. Nous avons donc bloqué le rotor ($\omega = 0$, pas de f.c.é.m.) et relevé le courant $I$ pour des tensions de 0,3 à 4~V. L’équation devient $U = R\,I + \Delta V_b$ : une droite dont la pente est $R$ et l’ordonnée à l’origine $\Delta V_b$.
 
-Nous cherchons à maximiser le couple, tout en limitant la vitesse, pour rester dans le cahier des charges. D’après l’éq.~\eqref{eq:b4}, le couple moyen $C_m = kI$ augmente avec $k$ ; d’après l’éq.~\eqref{eq:b2}, $k$ est directement proportionnel au rayon $r$ de la bobine. Nous prenons donc le plus grand rayon possible. Par sécurité, nous laissons un jeu de 5 mm de chaque côté : il reste $60 - 2\cdot 5 = 50$~mm, soit un rotor de 25 mm de rayon.
+\begin{table}[!htbp]\centering
+\caption{Essai du rotor bloqué : courant mesuré pour chaque tension.}\label{tab:bloque}
+{\small
+\begin{tabular}{|c|c||c|c||c|c|}
+\hline
+\rowcolor[HTML]{D9E2F3}$I$ (A) & $U$ (V) & $I$ (A) & $U$ (V) & $I$ (A) & $U$ (V) \\ \hline
+0,030 & 0,30 & 0,159 & 1,40 & 0,321 & 2,80 \\ \hline
+0,065 & 0,60 & 0,183 & 1,60 & 0,346 & 3,00 \\ \hline
+0,089 & 0,80 & 0,206 & 1,80 & 0,404 & 3,50 \\ \hline
+0,113 & 1,00 & 0,252 & 2,20 & 0,439 & 3,80 \\ \hline
+0,136 & 1,20 & 0,299 & 2,60 & 0,460 & 4,00 \\ \hline
+\end{tabular}}
+\end{table}
 
-\textbf{Place occupée par le bobinage.} Chaque fil mesure 0,39 mm de diamètre, émail compris, soit une section de $\pi\cdot 0{,}39^2/4 \approx 0{,}12$~mm². Pour 300 spires, cela représente environ 36 mm². Mais, rangés côte à côte, les fils ne remplissent pas tout l’espace : chacun occupe en pratique un carré de $0{,}39 \times 0{,}39 \approx 0{,}152$~mm², soit environ 46 mm² pour 300 fils. Comme le bobinage est fait à la main, il y a forcément une marge d’erreur : c’est pourquoi nous avons prévu un logement de 10 × 6 mm (60 mm²) pour accueillir la bobine. Nous n’avons pu y mettre que 290 spires, ce qui montre que notre marge de sécurité était raisonnable.
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=10cm, height=6.2cm, xlabel={$I$ (A)}, ylabel={$U$ (V)}, xmin=0, xmax=0.5, ymin=0, ymax=4.5,
+  grid=major, grid style={gray!25}, legend pos=south east, legend cell align=left,
+  x tick label style={/pgf/number format/.cd, use comma, fixed, precision=2},
+  y tick label style={/pgf/number format/.cd, use comma}]
+\addplot[only marks, mark=*, mark size=1.8pt, titre] table {
+0.030 0.30
+0.065 0.60
+0.089 0.80
+0.113 1.00
+0.136 1.20
+0.159 1.40
+0.183 1.60
+0.206 1.80
+0.252 2.20
+0.299 2.60
+0.321 2.80
+0.346 3.00
+0.404 3.50
+0.439 3.80
+0.460 4.00
+};
+\addlegendentry{mesures}
+\addplot[domain=0:0.5, samples=2, thick, red!70!black] {8.59*x + 0.035};
+\addlegendentry{droite ajustée $U = 8{,}59\,I + 0{,}035$}
+\end{axis}
+\end{tikzpicture}
+\caption{Essai du rotor bloqué : tension en fonction du courant.}\label{fig:bloque}
+\end{figure}
 
-\textbf{Rayon moyen et longueur active.} Les spires occupent l’espace compris entre 19 et 25 mm de l’axe. Pour le rayon de l’éq.~\eqref{eq:b2}, nous prenons donc la moyenne : $r = (25 + 19)/2 = 22$~mm, soit une largeur de bobine $w = 2r = 44$~mm. Avec le support des aimants en bois, les aimants occupent une longueur d’environ 45 mm : nous avons donc choisi une longueur active $\ell = 45$~mm.
+Les 15 points sont bien alignés, comme prévu, et ne changent pas quand on tourne le rotor. La droite des moindres carrés donne :
+\[ R = 8{,}59 \pm 0{,}01\,\Omega, \qquad \Delta V_b = 0{,}035 \pm 0{,}003\,\mathrm{V} \]
+$\Delta V_b$ est négligeable devant $R\,I$ (moins de 1~\%) : nous utilisons $\Delta V_b \approx 0{,}03$~V dans la suite. $R$ est un peu plus grand que la résistance de la bobine seule (environ 8,2~$\Omega$), ce qui peut venir des fils et des contacts des balais.
 
-En résumé, notre rotor est caractérisé par :
-\[ N = 290, \qquad r = 22\,\mathrm{mm}, \qquad w = 44\,\mathrm{mm}, \qquad \ell = 45\,\mathrm{mm} \]
+\textbf{Constante $k$ (moteur à vide).} Nous avons retiré les engrenages pour que le moteur tourne sans charge. Pour quatre tensions, nous avons attendu que la vitesse soit stable, puis relevé le courant à vide $I_0$ et la vitesse $n$ au tachymètre. En isolant $k$ dans l’équation~\eqref{eq:b10} :
+\[ k = \frac{U - R\,I_0 - \Delta V_b}{\omega} \qquad \text{avec} \qquad \omega = \frac{2\pi n}{60} \]
 
-\subsection{Détermination expérimentale de la constante k}\label{res_k}
+\begin{table}[!htbp]\centering
+\caption{Essai à vide et constante $k$ obtenue pour chaque tension.}\label{tab:vide}
+{\small
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\rowcolor[HTML]{D9E2F3}$U$ (V) & $I_0$ (A) & $n$ (tr/min) & $\omega$ (rad/s) & $k$ (V$\cdot$s/rad) \\ \hline
+5 & 0,315 & 504 & 52,78 & 0,0429 \\ \hline
+6 & 0,337 & 675 & 70,69 & 0,0435 \\ \hline
+8 & 0,350 & 950 & 99,48 & 0,0499 \\ \hline
+10 & 0,400 & 1230 & 128,81 & 0,0507 \\ \hline
+\multicolumn{4}{|r|}{\textbf{Moyenne}} & \textbf{0,0468} \\ \hline
+\end{tabular}}
+\end{table}
 
-Pour trouver la valeur de la constante \textit{k} de notre prototype en pratique, nous mesurons la force contre-électromotrice \textit{E} pour différentes vitesses de rotation \textit{ω}, par exemple en faisant tourner le moteur à vide. En traçant un graphique de \textit{E} en fonction de \textit{ω}, nous vérifions si le comportement est bien linéaire et extrayons la valeur de \textit{k} à partir de la pente de la droite (éq.~\eqref{eq:b8}).
+Nous retenons la moyenne :
+\[ k = 0{,}0468\,\mathrm{V\cdot s/rad} \]
 
+\textbf{Comparaison avec la valeur théorique.} Le $k$ mesuré est environ 2,7 fois plus grand que le $k$ prédit en section~\ref{res_rotor} ($0{,}0468/0{,}0175 \approx 2{,}7$). Avec la même relation $k = 0{,}3655\,B$, il correspond à un champ moyen équivalent :
+\[ B_{exp} = \frac{k_{exp}}{0{,}3655} = \frac{0{,}0468}{0{,}3655} \approx 0{,}128\,\mathrm{T} \qquad \text{contre} \qquad B_{th} \approx 0{,}048\,\mathrm{T} \]
+Ce n’est pas une mesure directe du champ, mais le champ qu’il faudrait dans le modèle pour retrouver le $k$ mesuré. Nous en déduisons que la culasse en acier, absente du calcul (H1), a un impact sur notre moteur : elle referme le circuit magnétique et renforce le champ dans l’entrefer. Cela reste une hypothèse : nos mesures ne permettent pas d’affirmer que la culasse est la seule cause de l’écart.
 
-
+\textbf{Vérifications.} À 10~V, un second relevé au tachymètre donne 1200~tr/min, soit 2,4~\% d’écart avec l’essai à vide (1230~tr/min) : les deux mesures sont cohérentes. Nous avons aussi essayé de mesurer $k$ en faisant tourner le moteur comme générateur ($k = E/\omega$, éq.~\eqref{eq:b8}), mais les valeurs obtenues étaient environ deux fois trop faibles et incohérentes entre elles : cet essai n’est pas retenu.
 
 \subsection{Moment d’inertie et couple de frottement}\label{res_J}
 
+\textbf{Couple de frottement.} Nous savons que l’équation mécanique s’écrit (éq.~\eqref{eq:b17}) :
+\[ J\frac{\mathrm{d}\omega}{\mathrm{d}t} = C_m - C_{frott} - C_{ch} \]
+À vide, il n’y a pas de charge ($C_{ch} = 0$) et, une fois la vitesse stable, $\mathrm{d}\omega/\mathrm{d}t = 0$. Le couple moteur compense alors uniquement les frottements. Avec $C_m = k\,I$ (éq.~\eqref{eq:b4}), nous obtenons :
+\[ C_{frott} \approx k\,I_0 \]
+Nous avons réutilisé les mesures de l’essai à vide (tableau~\ref{tab:vide}) :
 
+\begin{table}[!htbp]\centering
+\caption{Couple de frottement estimé à partir de l’essai à vide.}\label{tab:frott}
+{\small
+\begin{tabular}{|c|c|c|c|}
+\hline
+\rowcolor[HTML]{D9E2F3}$U$ (V) & $\omega$ (rad/s) & $I_0$ (A) & $C_{frott} = k\,I_0$ (N$\cdot$m) \\ \hline
+5 & 52,78 & 0,315 & 0,0135 \\ \hline
+6 & 70,69 & 0,337 & 0,0147 \\ \hline
+8 & 99,48 & 0,350 & 0,0175 \\ \hline
+10 & 128,81 & 0,400 & 0,0203 \\ \hline
+\multicolumn{3}{|r|}{\textbf{Moyenne}} & \textbf{0,0165} \\ \hline
+\end{tabular}}
+\end{table}
 
+Nous retenons :
+\[ C_f \approx 0{,}0165\,\mathrm{N\cdot m} \]
+Le frottement augmente avec la vitesse, ce qui va dans le sens du modèle, qui distingue un frottement sec $C_f$ et un frottement visqueux $b\,\omega$.
+
+\textbf{Moment d’inertie.} Nous n’avons pas pu réaliser l’expérience permettant de mesurer $J$. Nous l’avons donc ajusté par essai-erreur dans notre simulation, pour faire correspondre le modèle à nos essais :
+\[ J \approx 1{,}2\cdot 10^{-3}\,\mathrm{kg\cdot m^2} \]
+Cette valeur reste une estimation : elle est environ 40 fois plus grande que l’inertie du rotor estimée en annexe~\ref{ann_fem} ($3\cdot 10^{-5}$~kg$\cdot$m²). Une mesure directe (essai de lâcher : couper l’alimentation et filmer le ralentissement) est nécessaire pour la confirmer.
+
+Avec cette valeur, nous avons tracé la vitesse angulaire et la hauteur en fonction du temps (éq.~\eqref{eq:zt}) :
+
+% Paramètres de la simulation (code du dépôt) : m = 100 g, U = 6 V
+% omega_inf = 55,6 rad/s ; tau = J R / <k^2> = 4,69 s ; v = r_t omega_inf / gamma = 0,0695 m/s
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.8cm}, width=7.2cm, height=5.6cm,
+  xlabel={$t$ (s)}, xmin=0, xmax=15, grid=major, grid style={gray!25},
+  y tick label style={/pgf/number format/.cd, use comma}]
+\nextgroupplot[ylabel={$\omega$ (rad/s)}, ymin=0, ymax=70]
+\addplot[domain=0:15, samples=100, thick, titre] {55.614*(1-exp(-x/4.6876))};
+\addplot[domain=0:15, samples=2, dashed, gray] {55.614} node[pos=0.25, above, font=\footnotesize, black] {$\omega_\infty$};
+\nextgroupplot[ylabel={$z$ (cm)}, ymin=0, ymax=80]
+\addplot[domain=0:15, samples=100, thick, red!70!black] {100*0.069517*(x - 4.6876*(1-exp(-x/4.6876)))};
+\addplot[domain=0:15, samples=2, dashed, gray] {66.1} node[pos=0.2, above, font=\footnotesize, black] {$h = 66{,}1$~cm};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Vitesse angulaire et hauteur en fonction du temps selon le modèle (éq.~\eqref{eq:zt}), avec $J = 1{,}2\cdot 10^{-3}$~kg$\cdot$m², pour une masse de 100~g sous 6~V.}\label{fig:omega_z}
+\end{figure}
 
 \subsection{Choix des matériaux et des composants}\label{res_mat}
-
-
 
 % \captionof{table}{}
 
@@ -105,5 +225,168 @@ Engrenages & Plastique & Oui & Permet d’adapter exactement le rapport de rédu
 Aimants permanents (×20 achetés) & NdFeB N42, nickelé (Q-20-10-05-N, 20 × 10 × 5 mm) & Non & Bon rapport entre surface de contact et épaisseur \\ \hline
 \end{longtable}
 }
+\addtocounter{table}{-1} % tableau sans légende : ne compte pas dans la numérotation
 
 \subsection{Validation de l’outil de prédiction : essais de levage}\label{res_valid}
+
+Nous voulons vérifier que notre modèle prédit correctement le levage. Nous avons codé une simulation (section~\ref{sec_4_3}) à partir des équations~\eqref{eq:zt} à~\eqref{eq:tlev}, avec les valeurs mesurées de $R$, $\Delta V_b$, $k$, $C_f$ et $J$. Le montage a un rapport de réduction $\gamma = 4$, un tambour de rayon $r_t = 2{,}5$~mm et une hauteur de levage $h = 66{,}1$~cm.
+
+\textbf{Tension minimale.} Pour chaque masse, nous avons augmenté la tension par pas jusqu’à ce que la masse monte. Nous comparons avec l’équation~\eqref{eq:umin}, $U_{min} = \Delta V_b + R\,(C_f + C_{ch})/k$, où $C_{ch} = m g r_t/\gamma$ (éq.~\eqref{eq:ct}, avec $\eta = 1$ car le rendement n’a pas été mesuré) :
+
+\begin{table}[!htbp]\centering
+\caption{Tension minimale de levage : mesure et équation~\eqref{eq:umin}.}\label{tab:umin}
+{\small
+\begin{tabular}{|c|c|c|}
+\hline
+\rowcolor[HTML]{D9E2F3}Masse (g) & $U_{min}$ mesurée (V) & $U_{min}$ éq.~\eqref{eq:umin} (V) \\ \hline
+25 & 3,8 & 3,09 \\ \hline
+50 & 4,2 & 3,11 \\ \hline
+100 & 4,5 & 3,17 \\ \hline
+\end{tabular}}
+\end{table}
+
+Comme prévu par l’équation~\eqref{eq:umin}, la tension minimale augmente avec la masse. Le modèle la sous-estime cependant de 0,7 à 1,3~V : $C_f$ a été mesuré en rotation (section~\ref{res_J}), alors qu’au démarrage le frottement est probablement plus grand.
+
+\textbf{Temps de levage.} Nous avons filmé la montée de chaque masse sous 6, 8 et 10~V et relevé sur la vidéo l’instant de départ $t_i$ et d’arrivée $t_f$. Le temps de levage mesuré est $t_{exp} = t_f - t_i$, à $\pm 0{,}07$~s (deux lectures à $\pm 0{,}05$~s).
+
+\begin{table}[!htbp]\centering
+\caption{Temps de levage : simulation et expérience.}\label{tab:tlev}
+{\small
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\rowcolor[HTML]{D9E2F3}Masse (g) & $U$ (V) & $t_i$ (s) & $t_f$ (s) & $t_{exp}$ (s) & $t_{mod\grave{e}le}$ (s) & Écart (s) \\ \hline
+\multirow{3}{*}{100} & 6 & 0,67 & 12,71 & 12,04 & 13,58 & 1,54 \\ \cline{2-7}
+ & 8 & 1,30 & 8,72 & 7,42 & 8,59 & 1,17 \\ \cline{2-7}
+ & 10 & 1,45 & 7,10 & 5,65 & 6,35 & 0,70 \\ \hline
+\multirow{3}{*}{50} & 6 & 4,50 & 14,97 & 10,47 & 12,95 & 2,48 \\ \cline{2-7}
+ & 8 & 1,57 & 8,92 & 7,35 & 8,35 & 1,00 \\ \cline{2-7}
+ & 10 & 3,30 & 8,73 & 5,43 & 6,22 & 0,79 \\ \hline
+\multirow{3}{*}{25} & 6 & 1,25 & 10,57 & 9,32 & 12,66 & 3,34 \\ \cline{2-7}
+ & 8 & 0,89 & 7,46 & 6,57 & 8,24 & 1,67 \\ \cline{2-7}
+ & 10 & 1,25 & 6,56 & 5,31 & 6,15 & 0,84 \\ \hline
+\end{tabular}}
+\end{table}
+
+% Courbes du modèle : code de simulation du dépôt (simus), sans modification des paramètres
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm, height=7cm, xlabel={$U$ (V)}, ylabel={$t_l$ (s)}, xmin=4.8, xmax=10.2, ymin=0, ymax=22,
+  grid=major, grid style={gray!25}, legend style={at={(0.5,-0.2)}, anchor=north, font=\footnotesize}, legend cell align=left, legend columns=2,
+  x tick label style={/pgf/number format/.cd, use comma}]
+\addplot[thick, red!70!black] table {
+5.00 19.906
+5.20 18.134
+5.40 16.690
+5.60 15.485
+5.80 14.462
+6.00 13.579
+6.20 12.808
+6.40 12.128
+6.60 11.521
+6.80 10.977
+7.00 10.485
+7.20 10.038
+7.40 9.630
+7.60 9.255
+7.80 8.910
+8.00 8.591
+8.20 8.294
+8.40 8.018
+8.60 7.761
+8.80 7.520
+9.00 7.294
+9.20 7.081
+9.40 6.881
+9.60 6.692
+9.80 6.514
+10.00 6.345
+};
+\addlegendentry{modèle, 100 g}
+\addplot[only marks, mark=*, red!70!black, error bars/.cd, y dir=both, y fixed=0.07] table {
+6 12.04
+8 7.42
+10 5.65
+};
+\addlegendentry{mesure, 100 g}
+\addplot[thick, titre] table {
+5.00 18.451
+5.20 16.951
+5.40 15.705
+5.60 14.650
+5.80 13.742
+6.00 12.951
+6.20 12.254
+6.40 11.635
+6.60 11.079
+6.80 10.578
+7.00 10.123
+7.20 9.707
+7.40 9.326
+7.60 8.975
+7.80 8.651
+8.00 8.350
+8.20 8.071
+8.40 7.810
+8.60 7.566
+8.80 7.337
+9.00 7.122
+9.20 6.919
+9.40 6.728
+9.60 6.548
+9.80 6.377
+10.00 6.215
+};
+\addlegendentry{modèle, 50 g}
+\addplot[only marks, mark=square*, titre, error bars/.cd, y dir=both, y fixed=0.07] table {
+6 10.47
+8 7.35
+10 5.43
+};
+\addlegendentry{mesure, 50 g}
+\addplot[thick, green!50!black] table {
+5.00 17.812
+5.20 16.423
+5.40 15.260
+5.60 14.269
+5.80 13.412
+6.00 12.661
+6.20 11.997
+6.40 11.404
+6.60 10.871
+6.80 10.389
+7.00 9.951
+7.20 9.550
+7.40 9.182
+7.60 8.842
+7.80 8.527
+8.00 8.236
+8.20 7.964
+8.40 7.710
+8.60 7.472
+8.80 7.249
+9.00 7.039
+9.20 6.841
+9.40 6.654
+9.60 6.478
+9.80 6.311
+10.00 6.152
+};
+\addlegendentry{modèle, 25 g}
+\addplot[only marks, mark=triangle*, mark size=2.6pt, green!50!black, error bars/.cd, y dir=both, y fixed=0.07] table {
+6 9.32
+8 6.57
+10 5.31
+};
+\addlegendentry{mesure, 25 g}
+\end{axis}
+\end{tikzpicture}
+\caption{Temps de levage prédit et mesuré en fonction de la tension.}\label{fig:tlev}
+\end{figure}
+
+Le modèle reproduit bien les tendances : la montée est plus rapide quand la tension augmente. En revanche, il prévoit pour les neuf essais une montée plus longue que la mesure, de 1,5~s en moyenne (de 0,7 à 3,3~s).
+
+\textbf{Vérification du rayon du tambour.} Pendant la montée, la vitesse moyenne du moteur vaut, d’après l’équation~\eqref{eq:red} :
+\[ \omega_{moy} = \frac{\gamma\,h}{r_t\,t_{exp}} \]
+Pour 25~g sous 10~V : $\omega_{moy} = \frac{4\cdot 0{,}661}{0{,}0025\cdot 5{,}31} \approx 199$~rad/s, alors que le moteur à vide ne dépasse pas 128,8~rad/s sous 10~V (tableau~\ref{tab:vide}). C’est impossible : le rayon réel d’enroulement est donc plus grand que 2,5~mm. Pour que $\omega_{moy}$ reste sous la vitesse à vide, il faut au moins $r_t = \gamma h/(\omega_0\,t_{exp}) = 4\cdot 0{,}661/(128{,}8\cdot 5{,}31) \approx 3{,}9$~mm. L’explication la plus probable est que la corde (66~cm, soit environ 40 tours) s’enroule sur plusieurs couches, ce qui contredit l’hypothèse H4.
+
+\textbf{Conclusion.} Notre outil de prédiction reproduit les tendances observées (effet de la tension et de la masse), mais pas encore les valeurs : il surestime le temps de levage de 1,5~s en moyenne et sous-estime la tension minimale. Pour l’améliorer, il faut mesurer $J$, le rendement $\eta$ et le rayon réel d’enroulement de la corde.
