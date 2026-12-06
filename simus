@@ -4,9 +4,14 @@ import math
 R = 8.59            # Résistance de la bobine (Ohm)
 Delta_Vb = 0.035    # Chute de tension aux balais (V)
 k_moy = 0.04676     # Moyenne de k (V.s/rad)
-k2_moy = 0.002199   # Moyenne de k^2 (V^2.s^2/rad^2)
+# Moyenne de k(theta)^2 sur un tour : <k^2> = (pi^2/8) k^2 (eq. (8) du rapport, annexe 7.2).
+# Correction : avant, 0.002199 = moyenne des k^2 mesures (~ k^2), sans le facteur pi^2/8.
+k2_moy = math.pi**2 / 8 * k_moy**2   # = 0.002697 V^2.s^2/rad^2
 gamma = 4           # Rapport de réduction
-rt = 0.005          # Rayon du tambour (m)
+# Rayon d'enroulement effectif (m). La corde s'enroule sur plusieurs couches (vu sur la video) :
+# 2,5 mm (rayon de l'arbre) au debut seulement. Valeur moyenne ajustee sur les 9 essais de levage.
+# Correction : avant, 0.005.
+rt = 0.0077
 eta = 0.7           # Rendement de la transmission
 Cf = 0.016482       # Couple de frottement (N.m)
 g = 9.81            # Pesanteur (m/s²)
@@ -21,19 +26,22 @@ def calculer_temps_levage(m, h, V):
     Cr = (m * g * rt) / (gamma * eta) + Cf
 
     # 2. Inertie équivalente ramenée à l'arbre moteur
-    J_eq = 0.0012
+    # Correction : J reajuste avec rt = 7,7 mm et <k^2> corrige (avant, 0.0012)
+    J_eq = 0.00099
     # 3. Vérification de la tension minimale
     denominateur = rt * ((V - Delta_Vb) * k_moy - R * Cr)
     if denominateur <= 0:
-        return "Tension trop faible pour soulever la charge"
+        return None  # Correction : None (et non un texte) car le reste du code teste "is None"
 
-    # 4. Calcul de t_0, tau et delta
+    # 4. Calcul de t_0 et tau
     t0 = (h * gamma * k2_moy) / denominateur
     tau = (J_eq * R) / k2_moy
-    delta = tau * math.exp(-t0 / tau)
 
-    # 5. Temps total de levage
-    th = t0 + tau - delta
+    # 5. Temps total de levage : solution de z(th) = h, soit th = t0 + tau - tau*exp(-th/tau) (eq. (15))
+    # Correction : avant, une seule iteration (exp(-t0/tau) au lieu de exp(-th/tau)), erreur jusqu'a 0,6 s.
+    th = t0 + tau
+    for _ in range(100):
+        th = t0 + tau - tau * math.exp(-th / tau)
     return th
 
 
