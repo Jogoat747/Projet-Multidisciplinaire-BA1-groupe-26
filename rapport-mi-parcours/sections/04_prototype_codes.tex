@@ -7,6 +7,7 @@ La figure~\ref{fig:ensemble} présente le prototype final. Les composants sont n
 \begin{figure}[!htbp]\centering
 \begin{tikzpicture}
 \node[anchor=south west, inner sep=0] (ph) at (0,0) {\includegraphics[width=8cm]{img/prototype/ensemble.jpg}};
+\draw[line width=0.6pt] (ph.south west) rectangle (ph.north east);
 \begin{scope}[x={(ph.south east)}, y={(ph.north west)}]
 \draw[annot] (0.470,0.570) -- (-0.030,0.920) -- (-0.050,0.920) node[anchor=east, etiq] {Collecteur~\numc{11}};
 \fill[white, draw=black, line width=0.4pt] (0.470,0.570) circle (1.3pt);
@@ -39,7 +40,7 @@ La figure~\ref{fig:ensemble} présente le prototype final. Les composants sont n
 {\footnotesize
 \setlength{\tabcolsep}{4pt}\begin{tabular}{|c|l||c|l|}
 \hline
-\rowcolor[HTML]{D9E2F3}N° & Composant & N° & Composant \\ \hline
+N° & Composant & N° & Composant \\ \hline
 \multicolumn{2}{|l||}{\textit{Stator}} & \multicolumn{2}{l|}{\textit{Alimentation et commutation}} \\ \hline
 \numc{1} & Culasse en acier ($70\times70\times150$~mm) & \numc{11} & Collecteur (2~cm de diamètre) \\ \hline
 \numc{2} & Aimants NdFeB : 8 par côté, sur support en bois & \numc{12} & Lames en scotch de cuivre (1 et 2) \\ \hline
@@ -63,12 +64,14 @@ La figure~\ref{fig:ensemble} présente le prototype final. Les composants sont n
 \begin{tabular}{@{}c@{\hspace{1.2cm}}c@{}}
 \begin{tikzpicture}
 \node[anchor=south west, inner sep=0] (ph) at (0,0) {\includegraphics[width=2.6cm]{img/prototype/culasse.jpg}};
+\draw[line width=0.6pt] (ph.south west) rectangle (ph.north east);
 \begin{scope}[x={(ph.south east)}, y={(ph.north west)}]
 \draw[annot] (0.700,0.550) -- (1.030,0.550) -- (1.050,0.550) node[anchor=west, etiq] {\numc{1}~Culasse};
 \fill[white, draw=black, line width=0.4pt] (0.700,0.550) circle (1.3pt);
 \end{scope}
 \end{tikzpicture} & \begin{tikzpicture}
 \node[anchor=south west, inner sep=0] (ph) at (0,0) {\includegraphics[width=5.1cm]{img/prototype/stator.jpg}};
+\draw[line width=0.6pt] (ph.south west) rectangle (ph.north east);
 \begin{scope}[x={(ph.south east)}, y={(ph.north west)}]
 \draw[annot] (0.450,0.750) -- (-0.030,0.900) -- (-0.050,0.900) node[anchor=east, etiq] {Support PLA~\numc{6}};
 \fill[white, draw=black, line width=0.4pt] (0.450,0.750) circle (1.3pt);
@@ -102,6 +105,7 @@ La figure~\ref{fig:ensemble} présente le prototype final. Les composants sont n
 \begin{figure}[!htbp]\centering
 \begin{tikzpicture}
 \node[anchor=south west, inner sep=0] (ph) at (0,0) {\includegraphics[width=6.8cm]{img/prototype/rotor.jpg}};
+\draw[line width=0.6pt] (ph.south west) rectangle (ph.north east);
 \begin{scope}[x={(ph.south east)}, y={(ph.north west)}]
 \draw[annot] (0.040,0.655) -- (-0.030,0.750) -- (-0.050,0.750) node[anchor=east, etiq] {Arbre~\numc{7}};
 \fill[white, draw=black, line width=0.4pt] (0.040,0.655) circle (1.3pt);
@@ -125,6 +129,7 @@ La figure~\ref{fig:ensemble} présente le prototype final. Les composants sont n
 \begin{figure}[!htbp]\centering
 \begin{tikzpicture}
 \node[anchor=south west, inner sep=0] (ph) at (0,0) {\includegraphics[width=5.6cm]{img/prototype/commutation.jpg}};
+\draw[line width=0.6pt] (ph.south west) rectangle (ph.north east);
 \begin{scope}[x={(ph.south east)}, y={(ph.north west)}]
 \draw[annot] (0.400,0.760) -- (-0.030,0.860) -- (-0.050,0.860) node[anchor=east, etiq] {Balai 1~\numc{13}};
 \fill[white, draw=black, line width=0.4pt] (0.400,0.760) circle (1.3pt);
@@ -154,6 +159,7 @@ La figure~\ref{fig:ensemble} présente le prototype final. Les composants sont n
 \begin{figure}[!htbp]\centering
 \begin{tikzpicture}
 \node[anchor=south west, inner sep=0] (ph) at (0,0) {\includegraphics[width=5.8cm]{img/prototype/transmission.jpg}};
+\draw[line width=0.6pt] (ph.south west) rectangle (ph.north east);
 \begin{scope}[x={(ph.south east)}, y={(ph.north west)}]
 \draw[annot] (0.150,0.750) -- (-0.030,0.750) -- (-0.050,0.750) node[anchor=east, etiq] {Culasse~\numc{1}};
 \fill[white, draw=black, line width=0.4pt] (0.150,0.750) circle (1.3pt);
