@@ -1,0 +1,122 @@
+% Préambule : packages, couleurs, mise en page et commandes perso.
+% Inclus par main.tex via \input{preambule}.
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{french}
+\usepackage[a4paper,margin=2.5cm,headheight=1.5cm,headsep=0.6cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{array,longtable,colortbl}
+\usepackage{caption}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{pifont}
+\usepackage{newunicodechar}
+\usepackage{multirow}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------- mise en page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\definecolor{titre}{HTML}{2F5496}
+\titleformat{\section}{\Large\bfseries\color{titre}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{titre}}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{titre}}{\thesubsubsection}{0.8em}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Projet BA1 - Rapport}
+\fancyhead[R]{\includegraphics[height=1.1cm]{img/logo_epb.png}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\captionsetup{font=small,labelfont=bf,labelsep=endash}
+\captionsetup[table]{name=Tableau}
+\setlist[itemize]{topsep=2pt,itemsep=1pt}
+\setcounter{tocdepth}{2}
+
+% ---------------------------------------------------------------- caractères absents de Latin Modern
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{γ}{\ensuremath{\gamma}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{η}{\ensuremath{\eta}}
+\newunicodechar{θ}{\ensuremath{\theta}}
+\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{ν}{\ensuremath{\nu}}
+\newunicodechar{π}{\ensuremath{\pi}}
+\newunicodechar{τ}{\ensuremath{\tau}}
+\newunicodechar{φ}{\ensuremath{\varphi}}
+\newunicodechar{Φ}{\ensuremath{\Phi}}
+\newunicodechar{ω}{\ensuremath{\omega}}
+\newunicodechar{Ω}{\ensuremath{\Omega}}
+\newunicodechar{ℓ}{\ensuremath{\ell}}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{⇒}{\ensuremath{\Rightarrow}}
+\newunicodechar{⇔}{\ensuremath{\Leftrightarrow}}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{√}{\ensuremath{\surd}}
+\newunicodechar{∞}{\ensuremath{\infty}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{≠}{\ensuremath{\neq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{⟨}{\ensuremath{\langle}}
+\newunicodechar{⟩}{\ensuremath{\rangle}}
+\newunicodechar{⁻}{\textsuperscript{-}}
+\newunicodechar{⁵}{\textsuperscript{5}}
+\newunicodechar{⁷}{\textsuperscript{7}}
+\newunicodechar{ⁿ}{\textsuperscript{n}}
+\newunicodechar{₀}{\textsubscript{0}}
+\newunicodechar{₁}{\textsubscript{1}}
+\newunicodechar{₂}{\textsubscript{2}}
+\newunicodechar{▲}{\ensuremath{\blacktriangle}}
+\newunicodechar{▼}{\ensuremath{\blacktriangledown}}
+\newunicodechar{⚑}{\ding{43}}
+\newunicodechar{⚠}{\textbf{(!)}}
+\newunicodechar{✓}{\ding{51}}
+\newunicodechar{ }{\quad}
+
+% ---------------------------------------------------------------- marqueurs du brouillon (À SUPPRIMER AVANT ENVOI)
+\definecolor{todoback}{HTML}{FFF4CC}\definecolor{todoframe}{HTML}{E0A800}
+\definecolor{flagback}{HTML}{FDE2E2}\definecolor{flagframe}{HTML}{C00000}
+\definecolor{noteback}{HTML}{E8F0FB}\definecolor{noteframe}{HTML}{2F5496}
+\definecolor{aiback}{HTML}{F3E8FD}\definecolor{aiframe}{HTML}{7030A0}
+\definecolor{culback}{HTML}{FBE5D6}\definecolor{culframe}{HTML}{C55A11}
+\tcbset{brouillon/.style={breakable,enhanced,boxrule=0pt,leftrule=3pt,arc=0pt,outer arc=0pt,
+  left=6pt,right=6pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt,fontupper=\small,
+  fonttitle=\small\bfseries,coltitle=black,toptitle=2pt,bottomtitle=0pt}}
+\newtcolorbox{todobox}[1][]{brouillon,colback=todoback,colframe=todoframe,colbacktitle=todoback,coltitle=todoframe!70!black,title={#1}}
+\newtcolorbox{flagbox}[1][]{brouillon,colback=flagback,colframe=flagframe,colbacktitle=flagback,coltitle=flagframe,title={#1}}
+\newtcolorbox{notebox}[1][]{brouillon,colback=noteback,colframe=noteframe,colbacktitle=noteback,coltitle=noteframe,title={#1}}
+\newtcolorbox{aibox}{breakable,enhanced,colback=aiback,colframe=aiframe,boxrule=1.5pt,arc=0pt,fontupper=\small,
+  colbacktitle=aiframe,coltitle=white,fonttitle=\bfseries,
+  title={$\blacktriangledown$ DÉBUT — CONTENU RÉDIGÉ PAR IA (Claude) — À RÉÉCRIRE ENTIÈREMENT $\blacktriangledown$\\
+  \footnotesize Source : doc « Temps de levage — la démonstration », 19/11/2026. Ne rien garder tel quel dans la version envoyée.},
+  after upper={\par\medskip\noindent\colorbox{aiframe}{\parbox{\dimexpr\linewidth-2\fboxsep}{\centering\color{white}\bfseries
+  $\blacktriangle$ FIN DU CONTENU RÉDIGÉ PAR IA $\blacktriangle$}}}}
+\definecolor{iaback}{HTML}{F2F2F2}\definecolor{iaframe}{HTML}{8C8C8C}
+\newtcolorbox{iabox}[1][]{brouillon,colback=iaback,colframe=iaframe,colbacktitle=iaback,coltitle=iaframe!60!black,fontupper=\footnotesize\itshape,title={#1}}
+\newcommand{\aihead}[1]{\par\medskip{\color{aiframe}\bfseries\large #1}\par}
+\newcommand{\aisubhead}[1]{\par{\color{aiframe}\bfseries\itshape #1}\par}
+\newcommand{\flag}[1]{\,{\setlength{\fboxsep}{1pt}\colorbox{flagback}{\textcolor{flagframe}{\scriptsize\bfseries\ding{43}#1}}}\,}
+\newcommand{\hl}[1]{{\setlength{\fboxsep}{1pt}\colorbox{yellow}{#1}}}
+\newcommand{\hllong}[1]{{\color{orange!75!black}#1}}
+\newcommand{\biblioentry}[1]{\par\noindent\hangindent=1.5em\hangafter=1 #1\par}
+\newcommand{\culasse}{\begin{tcolorbox}[enhanced,breakable,colback=culback,colframe=culframe,boxrule=2.5pt,arc=2pt,fontupper=\large\bfseries]
+CULASSE = ACCIDENT CHANCEUX. Elle n’était PAS prévue : nous l’avons prise uniquement parce que son diamètre (70 mm, Bricorama, au lieu des 60 mm prévus) nous convenait à peu près et qu’elle permettait de coller facilement les aimants. C’est SEULEMENT PAR L’EXPÉRIENCE que nous avons déterminé à quel point elle augmente le champ de base. LE CHAMP EST DONC CALCULÉ SANS LA CULASSE.\par
+{\normalsize\mdseries [À rédiger avec vos mots aux endroits concernés — \textbf{⚑R27 ⚑R28}]}
+\end{tcolorbox}}
+\newcommand{\petitespieces}{\begin{tcolorbox}[enhanced,colback=culback,colframe=culframe,boxrule=2.5pt,arc=2pt,fontupper=\Large\bfseries,halign=center]
+VÉRIFIER LE PRIX DES PETITES PIÈCES : VIS, ÉCROUS, COLLE, ETC.\par
+{\normalsize\mdseries (déjà partiellement pris en compte dans le tableau)}
+\end{tcolorbox}}
+
+\setlength{\emergencystretch}{3em}

@@ -1,0 +1,41 @@
+% !TEX program = xelatex
+% =====================================================================
+%  Rapport projet BA1 — Moteurs et Compagnie — Groupe 26 (Torque & Compagnie)
+%  Compiler avec XeLaTeX (ou LuaLaTeX). Sur Overleaf : Menu > Compiler > XeLaTeX.
+%  BROUILLON : les encadrés colorés (jaune, rouge, bleu, violet, orange) et
+%  le fichier feuille_de_route.tex sont à supprimer avant l'envoi.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% Le préambule (packages, couleurs, commandes) est dans preambule.tex.
+% Chaque section du rapport est dans son propre fichier, dans sections/.
+\input{preambule}
+
+\begin{document}
+% ---------------- FEUILLE DE ROUTE : SUPPRIMER LA LIGNE SUIVANTE AVANT ENVOI ----------------
+
+\input{sections/00_page_de_garde}
+
+\tableofcontents
+\clearpage
+
+\input{sections/01_resume}
+\clearpage
+
+\input{sections/02_modeles}
+\clearpage
+
+\input{sections/03_resultats}
+
+\input{sections/04_prototype_codes}
+\clearpage
+
+\input{sections/05_budget}
+\clearpage
+
+\input{sections/06_bibliographie}
+\clearpage
+
+\input{sections/07_annexes}
+
+\end{document}
