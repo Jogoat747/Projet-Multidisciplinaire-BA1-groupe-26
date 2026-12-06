@@ -23,3 +23,35 @@ En conclusion, les difficultés principales de ce projet sont bien sûr d’éta
 % \end{center}
 % \vspace{-8pt}
 % \captionof{figure}{}
+
+% ---------------- Figure : boucle de conception ----------------
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}[>={Stealth[length=2mm]},
+ etape/.style={draw, thick, text width=6.2cm, minimum height=1.1cm, align=center},
+ note/.style={font=\footnotesize},
+ retour/.style={->, densely dashed},
+ expl/.style={font=\footnotesize\sanscesure, text width=6.4cm, align=flush left, above, inner sep=2pt}]
+% --- chemin principal
+\node[etape] (cdc) at (0,0)     {Cahier des charges\\[-1pt]{\footnotesize 25~g à 100~g, $U \le 10$~V}};
+\node[etape] (mod) at (0,-1.9)  {Modélisation et dimensionnement\\[-1pt]{\footnotesize équations du MCC (\lien{sec_form}{§\ref*{sec_form}}, \lien{sec_rotor}{§\ref*{sec_rotor}}, \lien{res_rotor}{§\ref*{res_rotor}})}};
+\node[etape] (con) at (0,-3.8)  {Conception\\[-1pt]{\footnotesize CAO Fusion 360 (\lien{sec_4_1}{§\ref*{sec_4_1}})}};
+\node[etape] (fab) at (0,-5.7)  {Fabrication\\[-1pt]{\footnotesize impression 3D, bobinage, collecteur, balais}};
+\node[etape] (tst) at (0,-7.6)  {Tests et mesures\\[-1pt]{\footnotesize rotor bloqué, à vide, levage (\lien{res_k}{§\ref*{res_k}} à \lien{res_valid}{§\ref*{res_valid}})}};
+\node[etape] (ana) at (0,-9.5)  {Analyse et comparaison au modèle\\[-1pt]{\footnotesize codes Python (\lien{sec_4_3}{§\ref*{sec_4_3}})}};
+\node[etape, very thick] (fin) at (0,-11.6) {Prototype final};
+\node[etape, text width=2.6cm] (cor) at (7.2,-9.5) {Corrections};
+\foreach \a/\b in {cdc/mod, mod/con, con/fab, fab/tst, tst/ana} \draw[->] (\a) -- (\b);
+\draw[->] (ana) -- node[note, right]{écart acceptable} (fin);
+\draw[->] (ana) -- node[note, above]{écart} (cor);
+% --- retours : une ligne par problème observé
+\coordinate (bus) at (10.6,0);
+\draw[densely dashed] (cor.east) -- (bus |- cor.east) -- (bus |- mod.east);
+\foreach \e in {con, fab, tst} \fill (bus |- \e.east) circle (1.2pt);
+\draw[retour] (bus |- tst.east) -- node[expl]{Protocole revu : branchements, nombre de mesures et incertitudes précisés pour obtenir des résultats reproductibles.} (tst.east);
+\draw[retour] (bus |- fab.east) -- node[expl]{Balais raccourcis et repliés pour un meilleur contact, écrous doublés pour supprimer le jeu et les vibrations.} (fab.east);
+\draw[retour] (bus |- con.east) -- node[expl]{Support d'aimants redessiné : celui en plastique ne permettait pas de fixer les aimants proches entre eux sur la culasse.} (con.east);
+\draw[retour] (bus |- mod.east) -- node[expl]{Résistance, constante $k$ et frottements mesurés réinjectés dans le modèle pour recalculer les performances.} (mod.east);
+\end{tikzpicture}
+\caption{Démarche de conception itérative : chaque essai est comparé au modèle, et chaque écart renvoie à l'étape à corriger. CAO : conception assistée par ordinateur ; MCC : machine à courant continu.}
+\label{fig:boucle}
+\end{figure}
