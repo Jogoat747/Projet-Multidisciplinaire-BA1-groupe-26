@@ -90,9 +90,7 @@ C(\theta) = 2\,N I \ell B\, r\cos\theta = k_{max}\, I \cos\theta \qquad \text{av
 Le couple est maximal pour $\theta = 0$ et nul aux points morts $\theta = \pm\pi/2$.
 
 % ---------------- Schéma : champ vu par un côté de la bobine et couple ----------------
-\textbf{Champ vu par un côté de la bobine et couple -- vue dans l'axe de l'arbre}
-
-\begin{center}
+\begin{figure}[!htbp]\centering
 \begin{tikzpicture}[scale=0.74, >={Stealth[length=2.6mm]}]
   \def\r{2.4}   % rayon
   \def\t{40}    % angle theta
@@ -143,8 +141,9 @@ Le couple est maximal pour $\theta = 0$ et nul aux points morts $\theta = \pm\pi
     \node[right] at (1.1,-3.6) {côtés de bobine ($\odot$ $I$ sort, $\otimes$ $I$ rentre)};
   \end{scope}
 \end{tikzpicture}
-\end{center}
-{\small $\theta$ : position du côté de bobine, mesurée depuis la direction de $\vec B$ (horizontale). Les conducteurs sont perpendiculaires à la feuille, sur la longueur active $l$. La décomposition de $\vec B$ est dessinée sur le côté $\odot$, celle de la force sur le côté $\otimes$ ; $C$ : sens du couple.}
+\caption{Champ vu par un côté de la bobine et couple, vue dans l'axe de l'arbre. $\theta$ : position du côté de bobine, mesurée depuis la direction de $\vec B$ (horizontale). Les conducteurs sont perpendiculaires à la feuille, sur la longueur active $l$. La décomposition de $\vec B$ est dessinée sur le côté $\odot$, celle de la force sur le côté $\otimes$ ; $C$ : sens du couple.}
+\label{fig:champ}
+\end{figure}
 
 
 \textbf{Étape 2 – Effet du collecteur.} Le collecteur inverse le courant à chaque point mort (H7), donc le couple garde le même signe : tout se passe comme si la constante valait $k(\theta) = k_{max}\,|\cos\theta|$. Comme la moyenne de $|\cos\theta|$ sur un demi-tour vaut $\frac{1}{\pi}\int_{-\pi/2}^{\pi/2}\cos\theta\,\mathrm{d}\theta = 2/\pi$, le couple moyen à courant constant est :
@@ -156,6 +155,7 @@ C_m = k I \qquad \text{avec} \qquad k = \langle k(\theta)\rangle = \frac{2}{\pi}
 \begin{equation}\label{eq:b8}
 e = -N\frac{\mathrm{d}\Phi}{\mathrm{d}t} = -N B A \,\omega\cos\theta \qquad \Longrightarrow \qquad E = \langle k(\theta)\rangle\,\omega = k\omega
 \end{equation}
+\demo{ann_fem}
 La même constante $k$ apparaît dans \eqref{eq:b4} et \eqref{eq:b8}, ce qui traduit la conservation de l’énergie : $E I = k\omega I = C_m\omega$ (Henneaux, 2025, p.~177).
 
 \textbf{Étape 4 – Équation électrique.} La loi des mailles, avec la chute de tension aux balais $\Delta V_b$ (Henneaux, 2025, p.~167), s’écrit à chaque instant $U = R I + \Delta V_b + L_b\,\mathrm{d}I/\mathrm{d}t + k(\theta)\,\omega$ (Henneaux, 2025, p.~214). Avec H7, le terme d’inductance disparaît. En notant $U' = U - \Delta V_b$ la tension effective (Henneaux, 2025, p.~217), le courant instantané et le courant moyen valent :
@@ -163,6 +163,34 @@ La même constante $k$ apparaît dans \eqref{eq:b4} et \eqref{eq:b8}, ce qui tra
 I(\theta) = \frac{U' - k(\theta)\,\omega}{R}, \qquad \langle I\rangle = \frac{U' - k\omega}{R} \quad\Longleftrightarrow\quad U = R\langle I\rangle + \Delta V_b + k\omega
 \end{equation}
 Avec une longueur de fil d’environ $N p$, où $p = 2(\ell + w)$ est le périmètre d’une spire, la résistance vaut $R = \rho N p/s_f + R_{contacts}$ (Henneaux, 2025, p.~387).
+
+% ---------------- Schéma électrique équivalent (étape 4) ----------------
+\begin{figure}[!htbp]\centering
+\begin{circuitikz}[>={Stealth[length=2mm]}, fl/.style={->, thin}]
+% circuit
+\draw (0,0) to[V, invert, name=su] (0,3)
+      to[short, i=$I$] (1.6,3)
+      to[generic, name=vb] (3.6,3)
+      to[R, name=r] (5.6,3)
+      -- (7,3)
+      to[V, name=se] (7,0) -- (0,0);
+% noms des dipôles
+\node at (2.6,3) {$\Delta V_b$};
+\node at (4.6,3) {$R$};
+% polarités
+\node[font=\small] at (-0.45,2.15) {$+$};
+\node[font=\small] at (-0.45,0.85) {$-$};
+\node[font=\small] at (7.45,2.15) {$+$};
+\node[font=\small] at (7.45,0.85) {$-$};
+% tensions (convention : la flèche pointe vers la borne +)
+\draw[fl] (-1.0,0.6) -- node[left]{$U$} (-1.0,2.4);
+\draw[fl] (3.2,3.7) -- node[above]{$\Delta V_b$} (2.0,3.7);
+\draw[fl] (5.2,3.7) -- node[above]{$R\,I$} (4.0,3.7);
+\draw[fl] (8.0,0.6) -- node[right]{$E = k\,\omega$} (8.0,2.4);
+\end{circuitikz}
+\caption{Schéma électrique équivalent du moteur en régime permanent : alimentation $U$, chute de tension aux balais $\Delta V_b$, résistance du bobinage $R$ et force contre-électromotrice $E = k\,\omega$. L'inductance du bobinage est négligée.}
+\label{fig:circuit}
+\end{figure}
 
 \textbf{Étape 5 – Équation mécanique.} Le réducteur devait être fourni par l’ULB ; ce n’est finalement pas le cas, et nous avons conçu nos propres engrenages imprimés en 3D. Au contact, les dents des deux roues ont la même vitesse linéaire, et leur rayon est proportionnel à leur nombre de dents. Le fil s’enroule sur le tambour (l’arbre de sortie), d’où :
 \begin{equation}\label{eq:red}
@@ -181,10 +209,12 @@ J = J_{rotor} + \frac{J_{sortie} + m r_t^2}{\gamma^2}, \qquad t_l = \frac{h}{v}
 \begin{equation}\label{eq:cm}
 C_m = \langle k(\theta)\, I(\theta)\rangle = \frac{k}{R}\left(U' - k_e\,\omega\right) \qquad \text{avec} \qquad k_e = \frac{\langle k(\theta)^2\rangle}{k} = \frac{\pi}{4}\,k_{max}
 \end{equation}
+\demo{ann_cm}
 $k_e$ dépasse $k$ parce que $k(\theta)$ varie ($\langle k^2\rangle = k_{max}^2/2$). La loi de Newton pour la rotation (Henneaux, 2025, p.~89) oppose $C_m$ à la charge $C_{ch}$ et au frottement $C_{frott} = C_f + b\omega$ (partie sèche et partie visqueuse). Le frottement visqueux et le freinage électromagnétique $(k k_e/R)\,\omega$ sont tous deux proportionnels à la vitesse ; nous les regroupons dans $K_{eq} = b + k k_e/R$ :
 \begin{equation}\label{eq:b17}
 J\frac{\mathrm{d}\omega}{\mathrm{d}t} = C_m - C_{frott} - C_{ch} \qquad \Longleftrightarrow \qquad J\frac{\mathrm{d}\omega}{\mathrm{d}t} + K_{eq}\,\omega = \frac{k U'}{R} - C_f - C_{ch}
 \end{equation}
+\demo{ann_meca}
 Quand le moteur a fini d’accélérer ($\mathrm{d}\omega/\mathrm{d}t = 0$), il atteint la vitesse de régime $\omega_\infty$. Sans charge ni frottement, c’est la vitesse à vide $\omega_0$ :
 \begin{equation}\label{eq:b18}
 \omega_\infty = \frac{1}{K_{eq}}\left(\frac{kU'}{R} - C_f - C_{ch}\right), \qquad \omega_0 = \frac{U'}{k_e}
@@ -225,6 +255,7 @@ Après les frottements et le réducteur, seule $P_t = m g v = \eta\, C_{ch}\,\om
 \begin{equation}\label{eq:zt}
 \omega(t) = \omega_\infty\left(1 - e^{-t/\tau}\right), \qquad z(t) = \frac{r_t\,\omega_\infty}{\gamma}\left[t - \tau\left(1 - e^{-t/\tau}\right)\right], \qquad \tau = \frac{J}{K_{eq}}
 \end{equation}
+\demo{ann_zt}
 
 \textbf{Question 1 – démarrage.} La position de départ peut être choisie. À l’arrêt, $e = 0$ et $I = U'/R$ : le moteur démarre si $k_{max}\,|\cos\theta_0|\,U'/R > C_f + C_{ch}$, et nous démarrons à $\theta_0 = 0$, où le couple est maximal. Une fois lancé, il ne monte la charge que si $\omega_\infty > 0$. D’où :
 \begin{equation}\label{eq:umin}
@@ -236,6 +267,7 @@ Comme $k = (2/\pi)\,k_{max} < k_{max}$, on a $U_{min} > U_d$ : c’est $U_{min}$
 \begin{equation}\label{eq:tlev}
 t_l \approx \frac{\gamma\, h}{r_t\,\omega_\infty} + \tau
 \end{equation}
+\demo{ann_tlev}
 C’est la durée à vitesse constante \eqref{eq:tl}, augmentée de $\tau$.
 
 \textbf{Question 3 – tension requise.} Pour un temps $t_l$ voulu, il faut $\omega_\infty = \gamma h / \bigl(r_t (t_l - \tau)\bigr)$. En inversant \eqref{eq:b18}, la tension requise, à garder sous $U_{max}$, vaut :

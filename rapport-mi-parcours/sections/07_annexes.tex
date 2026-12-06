@@ -1,1 +1,86 @@
 \section{Annexes}\label{sec_7}
+
+Cette annexe rassemble les démonstrations des équations du modèle qui ne sont pas immédiates. Chacune est appelée depuis la section~\ref{sec_form} par un lien cliquable.
+
+% =====================================================================
+\subsection{Force contre-électromotrice moyenne : de $\varphi(t)$ à $E = k\omega$}\label{ann_fem}
+Cette démonstration justifie l’équation~\eqref{eq:b8}.
+
+\textbf{1. Flux dans une spire.} Pour une spire de surface $A$ qui tourne à vitesse constante dans un champ uniforme, le flux vaut (MIT OpenCourseWare, 2005, éq.~10.4.1, p.~11) :
+\[ \Phi_B = B A\cos\theta = B A\cos(\omega t) \]
+où $\theta$ est l’angle entre $\vec B$ et la normale à la spire, avec $t = 0$ quand le plan de la spire est perpendiculaire au champ (flux maximal). Ici, la bobine tourne à vitesse $\omega$ constante entre les aimants, avec $t = 0$ quand le plan de la bobine est parallèle au champ (flux nul). Donc $\theta = \omega t - \pi/2$ et, comme $\cos(x - \pi/2) = \sin x$, le flux dans une spire est :
+\[ \varphi(t) = \Phi \sin(\omega t) \qquad \text{avec} \qquad \Phi = B A \]
+où $\Phi$ est le flux maximal dans une spire (Wb), $B$ le champ entre les aimants, supposé uniforme (T), $A = \ell w = 2 r \ell$ la surface d’une spire (m²), $r$ le rayon moyen de la bobine et $\ell$ la longueur active (m).
+
+\textbf{2. Loi de Faraday.} La f.é.m. induite dans une bobine de $N$ spires vaut (Henneaux, 2025, éq.~2.27, p.~14 ; MIT OpenCourseWare, 2005, éq.~10.4.3, p.~12) :
+\[ e(t) = -N\,\frac{\mathrm{d}\varphi}{\mathrm{d}t} = -N\Phi\,\omega\cos(\omega t) \]
+C’est la même f.é.m. que $\varepsilon = NBA\omega\sin(\omega t)$ (MIT OpenCourseWare, 2005, éq.~10.4.3, p.~12), décalée d’un quart de tour : même amplitude $N\Phi\omega$.
+
+\textbf{3. Redressement par le collecteur.} Le collecteur inverse les connexions quand le flux est maximal ($\varphi = \pm\Phi$, donc $e = 0$), c’est-à-dire à $\omega t = \pi/2,\ 3\pi/2, \dots$ (balais sur l’axe neutre). La tension aux balais est donc toujours positive :
+\[ u(t) = |e(t)| = N\Phi\,\omega\,|\cos(\omega t)| \]
+
+\textbf{4. Valeur moyenne.} La valeur moyenne d’une fonction sur une durée $T'$ vaut (IREM de Limoges, s.d.) :
+\[ \langle u\rangle = \frac{1}{T'}\int_{t_0}^{t_0+T'} u(t)\,\mathrm{d}t \]
+Ici, $u$ se répète tous les demi-tours : on moyenne donc sur un demi-tour, de $\omega t = \pi/2$ à $3\pi/2$. L’angle parcouru vaut $\pi$, donc $\omega T' = \pi$ et $T' = \pi/\omega$. En posant $x = \omega t$ (donc $\mathrm{d}t = \mathrm{d}x/\omega$) :
+\[ \int_{\pi/(2\omega)}^{3\pi/(2\omega)} |\cos(\omega t)|\,\mathrm{d}t = \frac{1}{\omega}\int_{\pi/2}^{3\pi/2} |\cos x|\,\mathrm{d}x = \frac{2}{\omega} \]
+ce qui correspond à $\langle |A_0\cos\omega t|\rangle = 2A_0/\pi$ (IREM de Limoges, s.d.). Alors :
+\[ E = \frac{\omega}{\pi}\int_{\pi/(2\omega)}^{3\pi/(2\omega)} N\Phi\,\omega\,|\cos(\omega t)|\,\mathrm{d}t = \frac{\omega}{\pi}\cdot N\Phi\omega\cdot\frac{2}{\omega} = \frac{2N}{\pi}\,\Phi\,\omega \]
+Donc :
+\[ E = K\Phi\,\omega \qquad \text{avec} \qquad K = \frac{2N}{\pi} \]
+où $K$ est la constante de la machine (sans unité) et $E$ la f.é.m. moyenne aux balais (V). La f.é.m. instantanée varie entre $0$ et $N\Phi\omega = \frac{\pi}{2}E$. Avec $\Phi = BA$, on retrouve $k = K\Phi = \frac{2}{\pi}NAB$, la constante de l’équation~\eqref{eq:b4}.
+
+\textbf{5. Hypothèses.} Le cours obtient $e = K\,\Omega_r\,\Phi$ en supposant un induit infiniment divisé : beaucoup de sections décalées en angle, et la moyenne est faite sur les spires à un instant donné (Henneaux, 2025, éq.~6.5 à 6.7, p.~160-161). Notre induit n’a qu’une section de $N = 290$ spires concentrées (collecteur à deux lames) : toutes les spires voient le même angle, donc le même flux. Nous ne pouvons pas moyenner sur les spires, et nous moyennons donc dans le temps sur un demi-tour. Cela suppose :
+\begin{itemize}[nosep]
+\item $\omega$ constant pendant un tour : le couple pulse (deux zéros par tour), mais l’inertie du rotor limite la variation de vitesse à environ $\Delta\omega/\omega \approx 0{,}66\,C/(J\omega^2) \approx 3~\%$ (avec $J \approx 3\cdot 10^{-5}$~kg·m², $C \approx 0{,}02$~N·m, $\omega \approx 126$~rad/s) ;
+\item un champ $B$ uniforme entre les aimants (pour que $\varphi$ soit un sinus) ;
+\item les balais sur l’axe neutre : commutation quand $\varphi = \pm\Phi$.
+\end{itemize}
+
+% =====================================================================
+\subsection{Couple moyen et constante $k_e$}\label{ann_cm}
+Cette démonstration justifie l’équation~\eqref{eq:cm}. Nous partons du couple et du courant en fonction de $\theta$, donnés par les équations~\eqref{eq:b2} et~\eqref{eq:b10} :
+\[ C(\theta) = k(\theta)\,I(\theta), \qquad k(\theta) = k_{max}\,|\cos\theta|, \qquad I(\theta) = \frac{U' - k(\theta)\,\omega}{R} \]
+Nous prenons la moyenne sur un tour (H9), la vitesse $\omega$ étant considérée constante pendant ce tour :
+\[ C_m = \langle k(\theta)\,I(\theta)\rangle = \frac{1}{R}\left(U'\langle k(\theta)\rangle - \omega\langle k(\theta)^2\rangle\right) \]
+\textbf{Moyenne de $k(\theta)$.} Grâce au collecteur, il suffit de moyenner sur un demi-tour :
+\[ \langle k(\theta)\rangle = \frac{k_{max}}{\pi}\int_{-\pi/2}^{\pi/2}\cos\theta\,\mathrm{d}\theta = \frac{k_{max}}{\pi}\bigl[\sin\theta\bigr]_{-\pi/2}^{\pi/2} = \frac{2}{\pi}\,k_{max} = k \]
+\textbf{Moyenne de $k(\theta)^2$.} Avec $\cos^2\theta = \frac{1 + \cos 2\theta}{2}$ :
+\[ \int_{-\pi/2}^{\pi/2}\cos^2\theta\,\mathrm{d}\theta = \left[\frac{\theta}{2} + \frac{\sin 2\theta}{4}\right]_{-\pi/2}^{\pi/2} = \frac{\pi}{2}, \qquad \langle k(\theta)^2\rangle = \frac{k_{max}^2}{\pi}\cdot\frac{\pi}{2} = \frac{k_{max}^2}{2} \]
+\textbf{Factorisation.} En mettant $k = \langle k(\theta)\rangle$ en facteur :
+\[ C_m = \frac{k}{R}\left(U' - \frac{\langle k(\theta)^2\rangle}{k}\,\omega\right) = \frac{k}{R}\left(U' - k_e\,\omega\right) \qquad \text{avec} \qquad k_e = \frac{\langle k(\theta)^2\rangle}{k} = \frac{k_{max}^2/2}{(2/\pi)\,k_{max}} = \frac{\pi}{4}\,k_{max} \]
+
+% =====================================================================
+\subsection{Équation mécanique}\label{ann_meca}
+Cette démonstration justifie l’équation~\eqref{eq:b17}. La loi de Newton pour la rotation s’écrit :
+\[ J\frac{\mathrm{d}\omega}{\mathrm{d}t} = C_m - C_{frott} - C_{ch}, \qquad C_{frott} = C_f + b\,\omega \]
+En remplaçant $C_m$ par l’équation~\eqref{eq:cm} :
+\[ J\frac{\mathrm{d}\omega}{\mathrm{d}t} = \frac{k}{R}\left(U' - k_e\,\omega\right) - C_f - b\,\omega - C_{ch} \]
+En regroupant à gauche tous les termes proportionnels à $\omega$ :
+\[ J\frac{\mathrm{d}\omega}{\mathrm{d}t} + \left(b + \frac{k\,k_e}{R}\right)\omega = \frac{k\,U'}{R} - C_f - C_{ch} \]
+Avec $K_{eq} = b + k\,k_e/R$, nous obtenons l’équation~\eqref{eq:b17} :
+\[ J\frac{\mathrm{d}\omega}{\mathrm{d}t} + K_{eq}\,\omega = \frac{k\,U'}{R} - C_f - C_{ch} \]
+\textbf{Remarque.} Cette équation n’est valable qu’une fois le moteur lancé ($\omega > 0$) : c’est alors que le frottement sec $C_f$ s’oppose au mouvement.
+
+% =====================================================================
+\subsection{Vitesse et hauteur en fonction du temps}\label{ann_zt}
+Cette démonstration justifie l’équation~\eqref{eq:zt}. À tension et charge constantes, le membre de droite de~\eqref{eq:b17} est une constante :
+\[ F = \frac{k\,U'}{R} - C_f - C_{ch} \qquad \Longrightarrow \qquad J\frac{\mathrm{d}\omega}{\mathrm{d}t} + K_{eq}\,\omega = F \]
+\textbf{Régime permanent.} Quand $\mathrm{d}\omega/\mathrm{d}t = 0$, la vitesse vaut :
+\[ \omega_\infty = \frac{F}{K_{eq}} = \frac{1}{K_{eq}}\left(\frac{k\,U'}{R} - C_f - C_{ch}\right) \]
+C’est l’équation~\eqref{eq:b18}. Le moteur ne monte la charge que si $\omega_\infty > 0$.
+
+\textbf{Régime transitoire.} Posons $u = \omega - \omega_\infty$. Comme $\omega_\infty$ est constant, $\mathrm{d}u/\mathrm{d}t = \mathrm{d}\omega/\mathrm{d}t$. En remplaçant $F = K_{eq}\,\omega_\infty$ dans l’équation :
+\[ J\frac{\mathrm{d}u}{\mathrm{d}t} + K_{eq}\,u = 0 \qquad \Longrightarrow \qquad \frac{\mathrm{d}u}{\mathrm{d}t} = -\frac{u}{\tau}, \qquad \tau = \frac{J}{K_{eq}} \]
+La solution de cette équation est $u(t) = u_0\,e^{-t/\tau}$.
+
+\textbf{Condition initiale.} Le départ se fait à l’arrêt, donc $\omega(0) = 0$ et $u_0 = -\omega_\infty$ :
+\[ \omega(t) = \omega_\infty + u(t) = \omega_\infty\left(1 - e^{-t/\tau}\right) \]
+\textbf{Hauteur atteinte.} D’après l’équation~\eqref{eq:red}, la vitesse de montée vaut $v = r_t\,\omega/\gamma$. En intégrant depuis $z(0) = 0$ :
+\[ z(t) = \int_0^t \frac{r_t\,\omega_\infty}{\gamma}\left(1 - e^{-t'/\tau}\right)\mathrm{d}t' = \frac{r_t\,\omega_\infty}{\gamma}\Bigl[t' + \tau\,e^{-t'/\tau}\Bigr]_0^t = \frac{r_t\,\omega_\infty}{\gamma}\left[t - \tau\left(1 - e^{-t/\tau}\right)\right] \]
+C’est l’équation~\eqref{eq:zt}.
+
+% =====================================================================
+\subsection{Temps de levage}\label{ann_tlev}
+Cette démonstration justifie l’équation~\eqref{eq:tlev}. Nous cherchons le temps $t_l$ tel que $z(t_l) = h$. Si la mise en vitesse est courte ($t_l \gg \tau$), alors $e^{-t_l/\tau} \approx 0$ et l’équation~\eqref{eq:zt} devient :
+\[ h \approx \frac{r_t\,\omega_\infty}{\gamma}\,(t_l - \tau) \qquad \Longrightarrow \qquad t_l \approx \frac{\gamma\,h}{r_t\,\omega_\infty} + \tau \]
+C’est l’équation~\eqref{eq:tlev}. Le premier terme est la durée de montée à la vitesse constante $v = r_t\,\omega_\infty/\gamma$, et $\tau$ est le retard dû à la mise en vitesse.
