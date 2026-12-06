@@ -186,19 +186,19 @@ Cette valeur reste une estimation : elle est environ 40 fois plus grande que l�
 
 Avec cette valeur, nous avons tracé la vitesse angulaire et la hauteur en fonction du temps (éq.~\eqref{eq:zt}) :
 
-% Paramètres de la simulation (code du dépôt) : m = 100 g, U = 6 V
-% omega_inf = 55,6 rad/s ; tau = J R / <k^2> = 4,69 s ; v = r_t omega_inf / gamma = 0,0695 m/s
+% Paramètres de la simulation (code du dépôt, r_t = 2,5 mm) : m = 100 g, U = 6 V
+% omega_inf = 59,0 rad/s ; tau = J R / <k^2> = 4,69 s ; v = r_t omega_inf / gamma = 0,0369 m/s
 \begin{figure}[!htbp]\centering
 \begin{tikzpicture}
 \begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.8cm}, width=7.2cm, height=5.6cm,
-  xlabel={$t$ (s)}, xmin=0, xmax=15, grid=major, grid style={gray!25},
+  xlabel={$t$ (s)}, xmin=0, xmax=25, grid=major, grid style={gray!25},
   y tick label style={/pgf/number format/.cd, use comma}]
 \nextgroupplot[ylabel={$\omega$ (rad/s)}, ymin=0, ymax=70]
-\addplot[domain=0:15, samples=100, thick, titre] {55.614*(1-exp(-x/4.6876))};
-\addplot[domain=0:15, samples=2, dashed, gray] {55.614} node[pos=0.25, above, font=\footnotesize, black] {$\omega_\infty$};
+\addplot[domain=0:25, samples=100, thick, titre] {59.036*(1-exp(-x/4.6876))};
+\addplot[domain=0:25, samples=2, dashed, gray] {59.036} node[pos=0.25, above, font=\footnotesize, black] {$\omega_\infty$};
 \nextgroupplot[ylabel={$z$ (cm)}, ymin=0, ymax=80]
-\addplot[domain=0:15, samples=100, thick, red!70!black] {100*0.069517*(x - 4.6876*(1-exp(-x/4.6876)))};
-\addplot[domain=0:15, samples=2, dashed, gray] {66.1} node[pos=0.2, above, font=\footnotesize, black] {$h = 66{,}1$~cm};
+\addplot[domain=0:25, samples=100, thick, red!70!black] {100*0.036897*(x - 4.6876*(1-exp(-x/4.6876)))};
+\addplot[domain=0:25, samples=2, dashed, gray] {66.1} node[pos=0.2, above, font=\footnotesize, black] {$h = 66{,}1$~cm};
 \end{groupplot}
 \end{tikzpicture}
 \caption{Vitesse angulaire et hauteur en fonction du temps selon le modèle (éq.~\eqref{eq:zt}), avec $J = 1{,}2\cdot 10^{-3}$~kg$\cdot$m², pour une masse de 100~g sous 6~V.}\label{fig:omega_z}
@@ -255,51 +255,51 @@ Comme prévu par l’équation~\eqref{eq:umin}, la tension minimale augmente ave
 \begin{tabular}{|c|c|c|c|c|c|c|}
 \hline
 \rowcolor[HTML]{D9E2F3}Masse (g) & $U$ (V) & $t_i$ (s) & $t_f$ (s) & $t_{exp}$ (s) & $t_{mod\grave{e}le}$ (s) & Écart (s) \\ \hline
-\multirow{3}{*}{100} & 6 & 0,67 & 12,71 & 12,04 & 13,58 & 1,54 \\ \cline{2-7}
- & 8 & 1,30 & 8,72 & 7,42 & 8,59 & 1,17 \\ \cline{2-7}
- & 10 & 1,45 & 7,10 & 5,65 & 6,35 & 0,70 \\ \hline
-\multirow{3}{*}{50} & 6 & 4,50 & 14,97 & 10,47 & 12,95 & 2,48 \\ \cline{2-7}
- & 8 & 1,57 & 8,92 & 7,35 & 8,35 & 1,00 \\ \cline{2-7}
- & 10 & 3,30 & 8,73 & 5,43 & 6,22 & 0,79 \\ \hline
-\multirow{3}{*}{25} & 6 & 1,25 & 10,57 & 9,32 & 12,66 & 3,34 \\ \cline{2-7}
- & 8 & 0,89 & 7,46 & 6,57 & 8,24 & 1,67 \\ \cline{2-7}
- & 10 & 1,25 & 6,56 & 5,31 & 6,15 & 0,84 \\ \hline
+\multirow{3}{*}{100} & 6 & 0,67 & 12,71 & 12,04 & 22,50 & 10,46 \\ \cline{2-7}
+ & 8 & 1,30 & 8,72 & 7,42 & 14,59 & 7,17 \\ \cline{2-7}
+ & 10 & 1,45 & 7,10 & 5,65 & 11,05 & 5,40 \\ \hline
+\multirow{3}{*}{50} & 6 & 4,50 & 14,97 & 10,47 & 21,98 & 11,51 \\ \cline{2-7}
+ & 8 & 1,57 & 8,92 & 7,35 & 14,40 & 7,05 \\ \cline{2-7}
+ & 10 & 3,30 & 8,73 & 5,43 & 10,94 & 5,51 \\ \hline
+\multirow{3}{*}{25} & 6 & 1,25 & 10,57 & 9,32 & 21,74 & 12,42 \\ \cline{2-7}
+ & 8 & 0,89 & 7,46 & 6,57 & 14,31 & 7,74 \\ \cline{2-7}
+ & 10 & 1,25 & 6,56 & 5,31 & 10,89 & 5,58 \\ \hline
 \end{tabular}}
 \end{table}
 
-% Courbes du modèle : code de simulation du dépôt (simus), sans modification des paramètres
+% Courbes du modèle : code de simulation du dépôt (simus), avec r_t = 2,5 mm (autres paramètres inchangés)
 \begin{figure}[!htbp]\centering
 \begin{tikzpicture}
-\begin{axis}[width=11cm, height=7cm, xlabel={$U$ (V)}, ylabel={$t_l$ (s)}, xmin=4.8, xmax=10.2, ymin=0, ymax=22,
+\begin{axis}[width=11cm, height=7cm, xlabel={$U$ (V)}, ylabel={$t_l$ (s)}, xmin=4.8, xmax=10.2, ymin=0, ymax=35,
   grid=major, grid style={gray!25}, legend style={at={(0.5,-0.2)}, anchor=north, font=\footnotesize}, legend cell align=left, legend columns=2,
   x tick label style={/pgf/number format/.cd, use comma}]
 \addplot[thick, red!70!black] table {
-5.00 19.906
-5.20 18.134
-5.40 16.690
-5.60 15.485
-5.80 14.462
-6.00 13.579
-6.20 12.808
-6.40 12.128
-6.60 11.521
-6.80 10.977
-7.00 10.485
-7.20 10.038
-7.40 9.630
-7.60 9.255
-7.80 8.910
-8.00 8.591
-8.20 8.294
-8.40 8.018
-8.60 7.761
-8.80 7.520
-9.00 7.294
-9.20 7.081
-9.40 6.881
-9.60 6.692
-9.80 6.514
-10.00 6.345
+5.00 32.676
+5.20 29.832
+5.40 27.505
+5.60 25.564
+5.80 23.917
+6.00 22.500
+6.20 21.266
+6.40 20.180
+6.60 19.216
+6.80 18.354
+7.00 17.576
+7.20 16.871
+7.40 16.227
+7.60 15.638
+7.80 15.094
+8.00 14.592
+8.20 14.126
+8.40 13.692
+8.60 13.287
+8.80 12.908
+9.00 12.551
+9.20 12.216
+9.40 11.899
+9.60 11.600
+9.80 11.317
+10.00 11.048
 };
 \addlegendentry{modèle, 100 g}
 \addplot[only marks, mark=*, red!70!black, error bars/.cd, y dir=both, y fixed=0.07] table {
@@ -309,32 +309,32 @@ Comme prévu par l’équation~\eqref{eq:umin}, la tension minimale augmente ave
 };
 \addlegendentry{mesure, 100 g}
 \addplot[thick, titre] table {
-5.00 18.451
-5.20 16.951
-5.40 15.705
-5.60 14.650
-5.80 13.742
-6.00 12.951
-6.20 12.254
-6.40 11.635
-6.60 11.079
-6.80 10.578
-7.00 10.123
-7.20 9.707
-7.40 9.326
-7.60 8.975
-7.80 8.651
-8.00 8.350
-8.20 8.071
-8.40 7.810
-8.60 7.566
-8.80 7.337
-9.00 7.122
-9.20 6.919
-9.40 6.728
-9.60 6.548
-9.80 6.377
-10.00 6.215
+5.00 31.459
+5.20 28.843
+5.40 26.684
+5.60 24.870
+5.80 23.322
+6.00 21.983
+6.20 20.813
+6.40 19.779
+6.60 18.858
+6.80 18.031
+7.00 17.284
+7.20 16.605
+7.40 15.984
+7.60 15.414
+7.80 14.888
+8.00 14.401
+8.20 13.948
+8.40 13.526
+8.60 13.132
+8.80 12.762
+9.00 12.414
+9.20 12.086
+9.40 11.777
+9.60 11.484
+9.80 11.207
+10.00 10.944
 };
 \addlegendentry{modèle, 50 g}
 \addplot[only marks, mark=square*, titre, error bars/.cd, y dir=both, y fixed=0.07] table {
@@ -344,32 +344,32 @@ Comme prévu par l’équation~\eqref{eq:umin}, la tension minimale augmente ave
 };
 \addlegendentry{mesure, 50 g}
 \addplot[thick, green!50!black] table {
-5.00 17.812
-5.20 16.423
-5.40 15.260
-5.60 14.269
-5.80 13.412
-6.00 12.661
-6.20 11.997
-6.40 11.404
-6.60 10.871
-6.80 10.389
-7.00 9.951
-7.20 9.550
-7.40 9.182
-7.60 8.842
-7.80 8.527
-8.00 8.236
-8.20 7.964
-8.40 7.710
-8.60 7.472
-8.80 7.249
-9.00 7.039
-9.20 6.841
-9.40 6.654
-9.60 6.478
-9.80 6.311
-10.00 6.152
+5.00 30.889
+5.20 28.376
+5.40 26.294
+5.60 24.539
+5.80 23.037
+6.00 21.736
+6.20 20.595
+6.40 19.585
+6.60 18.685
+6.80 17.875
+7.00 17.142
+7.20 16.476
+7.40 15.865
+7.60 15.305
+7.80 14.787
+8.00 14.307
+8.20 13.861
+8.40 13.445
+8.60 13.055
+8.80 12.690
+9.00 12.346
+9.20 12.023
+9.40 11.717
+9.60 11.427
+9.80 11.153
+10.00 10.892
 };
 \addlegendentry{modèle, 25 g}
 \addplot[only marks, mark=triangle*, mark size=2.6pt, green!50!black, error bars/.cd, y dir=both, y fixed=0.07] table {
@@ -383,10 +383,10 @@ Comme prévu par l’équation~\eqref{eq:umin}, la tension minimale augmente ave
 \caption{Temps de levage prédit et mesuré en fonction de la tension.}\label{fig:tlev}
 \end{figure}
 
-Le modèle reproduit bien les tendances : la montée est plus rapide quand la tension augmente. En revanche, il prévoit pour les neuf essais une montée plus longue que la mesure, de 1,5~s en moyenne (de 0,7 à 3,3~s).
+Le modèle reproduit bien les tendances : la montée est plus rapide quand la tension augmente. En revanche, il prévoit pour les neuf essais une montée plus longue que la mesure, de 8,1~s en moyenne (de 5,4 à 12,4~s).
 
 \textbf{Vérification du rayon du tambour.} Pendant la montée, la vitesse moyenne du moteur vaut, d’après l’équation~\eqref{eq:red} :
 \[ \omega_{moy} = \frac{\gamma\,h}{r_t\,t_{exp}} \]
 Pour 25~g sous 10~V : $\omega_{moy} = \frac{4\cdot 0{,}661}{0{,}0025\cdot 5{,}31} \approx 199$~rad/s, alors que le moteur à vide ne dépasse pas 128,8~rad/s sous 10~V (tableau~\ref{tab:vide}). C’est impossible : le rayon réel d’enroulement est donc plus grand que 2,5~mm. Pour que $\omega_{moy}$ reste sous la vitesse à vide, il faut au moins $r_t = \gamma h/(\omega_0\,t_{exp}) = 4\cdot 0{,}661/(128{,}8\cdot 5{,}31) \approx 3{,}9$~mm. L’explication la plus probable est que la corde (66~cm, soit environ 40 tours) s’enroule sur plusieurs couches, ce qui contredit l’hypothèse H4.
 
-\textbf{Conclusion.} Notre outil de prédiction reproduit les tendances observées (effet de la tension et de la masse), mais pas encore les valeurs : il surestime le temps de levage de 1,5~s en moyenne et sous-estime la tension minimale. Pour l’améliorer, il faut mesurer $J$, le rendement $\eta$ et le rayon réel d’enroulement de la corde.
+\textbf{Conclusion.} Notre outil de prédiction reproduit les tendances observées (effet de la tension et de la masse), mais pas encore les valeurs : il surestime le temps de levage de 8,1~s en moyenne et sous-estime la tension minimale. Pour l’améliorer, il faut mesurer $J$, le rendement $\eta$ et le rayon réel d’enroulement de la corde.
