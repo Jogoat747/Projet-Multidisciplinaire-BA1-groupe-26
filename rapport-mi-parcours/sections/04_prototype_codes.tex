@@ -197,3 +197,13 @@ Le remontage se fait dans l’ordre inverse.
 
 
 \subsection{Codes}\label{sec_4_3}
+
+Nous avons écrit deux codes Python, disponibles sur le dépôt GitHub du groupe et reproduits en annexe (\lien{ann_code_simu}{section~\ref*{ann_code_simu}} et \lien{ann_code_plot}{section~\ref*{ann_code_plot}}). Ils reprennent les constantes mesurées au chapitre~\ref{sec_3} ($R$, $\Delta V_b$, $k$, $\langle k^2\rangle$, $C_f$, $\gamma$, $\eta$).
+
+\textbf{Simulation.} Ce code a pour but de prédire le temps de levage et la tension à partir de différents paramètres. Ce code prend en entrée ce que l'utilisateur souhaite prédire, la masse à soulever, la hauteur et la tension ou le temps voulu. Afin de calculer le temps de levage, nous utilisons le couple résistant, nous vérifions que la tension est assez élevée pour soulever la charge puis nous calculons l'inertie, t0, tau et delta, qui permettent de trouver le temps total de levage. Pour calculer la tension nécessaire nous commençons par calculer la tension minimale pour soulever la charge. Puis nous vérifions si la charge peut être soulevée par au moins 10V. La tension minimale est ensuite déterminée par dichotomie.
+
+\textit{Structure :} après la définition des constantes, le code contient deux fonctions. \texttt{calculer\_temps\_levage(m, h, V)} renvoie le temps de levage, et \texttt{calculer\_tension(m, h, t\_cible)} renvoie la tension nécessaire en appelant la première fonction à chaque itération de la dichotomie (100 itérations entre $U_{min}$ et 10~V). Un petit menu en fin de fichier demande à l'utilisateur de choisir l'option 1 (temps) ou 2 (tension), lit la masse, la hauteur et la tension ou le temps, puis affiche le résultat.
+
+\textbf{Plot.} Nous avons créé un graphique de la vitesse angulaire et de la hauteur en fonction du temps. Ce graphique a pour but de visualiser nos modèles et de vérifier plus aisément les résultats de nos expériences. Ce code utilise les librairies matplotlib et numpy. Nous utilisons la fonction \texttt{numpy.linspace(début,fin,intervalle)} afin de générer un tableau de nombres correspondant à nos différentes valeurs de temps. Nous calculons ensuite $\omega(t)$ à partir de ces valeurs. La hauteur en fonction du temps est calculée grâce à la vitesse angulaire. Nous avons ensuite généré des graphiques (plots) avec ces variables.
+
+\textit{Structure :} après les mêmes constantes (plus les inerties $J_m$ et $J_s$), une seule fonction \texttt{omega\_h\_t(V, m)} calcule le couple résistant, $\omega_\infty$, l'inertie équivalente et $\tau$, puis trace $\omega(t)$ (en bleu) et $h(t)$ (en rouge) sur le même graphique. La dernière ligne appelle cette fonction pour une tension et une masse données.

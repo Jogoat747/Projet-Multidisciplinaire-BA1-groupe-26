@@ -13,6 +13,14 @@
 \usepackage{placeins}
 \usepackage{float}
 \usepackage{needspace}
+
+% Codes Python en annexe (tout en noir)
+\usepackage{listings}
+\lstset{language=Python, basicstyle=\ttfamily\footnotesize, keywordstyle=\bfseries, commentstyle=\itshape, stringstyle=\ttfamily,
+  showstringspaces=false, columns=fullflexible, keepspaces=true, breaklines=true, breakatwhitespace=true,
+  numbers=left, numberstyle=\tiny, numbersep=6pt, frame=single, rulecolor=\color{black}, xleftmargin=1.5em, framexleftmargin=1.5em,
+  upquote=true, extendedchars=true,
+  literate={é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {à}{{\`a}}1 {ç}{{\c c}}1 {É}{{\'E}}1 {²}{{\textsuperscript{2}}}1 {ô}{{\^o}}1 {î}{{\^i}}1 {ù}{{\`u}}1}
 \usepackage[most]{tcolorbox}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
@@ -41,9 +49,9 @@
 \titleformat{\subsubsection}{\normalsize\bfseries\color{titre}}{\thesubsubsection}{0.8em}{}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{Projet BA1 - Rapport}
+\fancyhead[L]{\rmfamily\mdseries\upshape Projet BA1 - Rapport}
 \fancyhead[R]{\includegraphics[height=1.1cm]{img/logo_epb.png}}
-\fancyfoot[C]{\thepage}
+\fancyfoot[C]{\rmfamily\mdseries\upshape\thepage}
 \renewcommand{\headrulewidth}{0pt}
 \captionsetup{font=small,labelfont=bf,labelsep=colon}
 \captionsetup[table]{name=Tableau}
