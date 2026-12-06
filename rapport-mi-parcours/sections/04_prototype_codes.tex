@@ -2,7 +2,7 @@
 
 \subsection{Structure et fonctionnement du prototype}\label{sec_4_1}
 
-La figure~\ref{fig:ensemble} présente le prototype final. Les composants sont numérotés avec la même convention sur toutes les photos : stator (1 à 4), rotor (5 à 10), alimentation et commutation (11 à 17), transmission et support (18 à 21). Le tableau~\ref{tab:composants} donne la légende complète.
+La figure~\ref{fig:ensemble} présente le prototype final. Les composants sont numérotés avec la même convention sur toutes les photos : stator (1 à 4), rotor (5 à 10), alimentation et commutation (11 à 16), transmission et support (17 à 20). Le tableau~\ref{tab:composants} donne la légende complète.
 
 \begin{figure}[!htbp]\centering
 \begin{tikzpicture}
@@ -15,21 +15,21 @@ La figure~\ref{fig:ensemble} présente le prototype final. Les composants sont n
 \fill[white, draw=black, line width=0.4pt] (0.415,0.520) circle (1.3pt);
 \draw[annot] (0.470,0.500) -- (-0.030,0.600) -- (-0.050,0.600) node[anchor=east, etiq] {Flasque 1~\numc{3}};
 \fill[white, draw=black, line width=0.4pt] (0.470,0.500) circle (1.3pt);
-\draw[annot] (0.055,0.295) -- (-0.030,0.440) -- (-0.050,0.440) node[anchor=east, etiq] {Douille banane 2~\numc{17}};
+\draw[annot] (0.055,0.295) -- (-0.030,0.440) -- (-0.050,0.440) node[anchor=east, etiq] {Douille banane 2~\numc{16}};
 \fill[white, draw=black, line width=0.4pt] (0.055,0.295) circle (1.3pt);
-\draw[annot] (0.170,0.210) -- (-0.030,0.260) -- (-0.050,0.260) node[anchor=east, etiq] {Support en bois~\numc{21}};
+\draw[annot] (0.170,0.210) -- (-0.030,0.260) -- (-0.050,0.260) node[anchor=east, etiq] {Support en bois~\numc{20}};
 \fill[white, draw=black, line width=0.4pt] (0.170,0.210) circle (1.3pt);
-\draw[annot] (0.285,0.140) -- (-0.030,0.070) -- (-0.050,0.070) node[anchor=east, etiq] {Douille banane 1~\numc{17}};
+\draw[annot] (0.285,0.140) -- (-0.030,0.070) -- (-0.050,0.070) node[anchor=east, etiq] {Douille banane 1~\numc{16}};
 \fill[white, draw=black, line width=0.4pt] (0.285,0.140) circle (1.3pt);
-\draw[annot] (0.830,0.950) -- (1.030,0.960) -- (1.050,0.960) node[anchor=west, etiq] {\numc{19}~Engrenage 40 dents};
+\draw[annot] (0.830,0.950) -- (1.030,0.960) -- (1.050,0.960) node[anchor=west, etiq] {\numc{18}~Engrenage 40 dents};
 \fill[white, draw=black, line width=0.4pt] (0.830,0.950) circle (1.3pt);
-\draw[annot] (0.775,0.925) -- (1.030,0.840) -- (1.050,0.840) node[anchor=west, etiq] {\numc{18}~Flasque 2};
+\draw[annot] (0.775,0.925) -- (1.030,0.840) -- (1.050,0.840) node[anchor=west, etiq] {\numc{17}~Flasque 2};
 \fill[white, draw=black, line width=0.4pt] (0.775,0.925) circle (1.3pt);
 \draw[annot] (0.720,0.670) -- (1.030,0.680) -- (1.050,0.680) node[anchor=west, etiq] {\numc{1}~Culasse};
 \fill[white, draw=black, line width=0.4pt] (0.720,0.670) circle (1.3pt);
 \draw[annot] (0.555,0.610) -- (1.030,0.540) -- (1.050,0.540) node[anchor=west, etiq] {\numc{5}~Bobine};
 \fill[white, draw=black, line width=0.4pt] (0.555,0.610) circle (1.3pt);
-\draw[annot] (0.510,0.445) -- (1.030,0.380) -- (1.050,0.380) node[anchor=west, etiq] {\numc{16}~Connexion alimentation};
+\draw[annot] (0.510,0.445) -- (1.030,0.380) -- (1.050,0.380) node[anchor=west, etiq] {\numc{15}~Connexion alimentation};
 \fill[white, draw=black, line width=0.4pt] (0.510,0.445) circle (1.3pt);
 \end{scope}
 \end{tikzpicture}
@@ -46,14 +46,13 @@ N° & Composant & N° & Composant \\ \hline
 \numc{2} & Aimants NdFeB : 8 par côté, sur support en bois & \numc{12} & Scotch de cuivre (1 et 2) \\ \hline
 \numc{3} & Flasque 1, côté collecteur (imprimée en PLA) & \numc{13} & Balais en laiton, 5~mm de largeur (1 et 2) \\ \hline
 \numc{4} & Roulements à billes (4 au total) & \numc{14} & Porte-balais (1 et 2) \\ \hline
-\multicolumn{2}{|l||}{\textit{Rotor}} & \numc{15} & Écrous M5 \\ \hline
-\numc{5} & Bobine de 290 spires, fil de cuivre de 0,35~mm & \numc{16} & Connexion à l’alimentation \\ \cline{3-4}
- & (0,39~mm émail compris) & \numc{17} & Douilles banane (1 et 2), vissées à la plaque \\ \hline
+\multicolumn{2}{|l||}{\textit{Rotor}} & \numc{15} & Connexion à l’alimentation \\ \hline
+\numc{5} & \begin{tabular}[t]{@{}l@{}}Bobine de 290 spires, fil de cuivre de 0,35~mm\\(0,39~mm émail compris)\end{tabular} & \numc{16} & Douilles banane (1 et 2), vissées à la plaque \\ \hline
 \numc{6} & Support de bobine imprimé en PLA & \multicolumn{2}{l|}{\textit{Transmission et support}} \\ \hline
-\numc{7} & Arbre moteur : tige filetée de 5~mm & \numc{18} & Flasque 2, côté transmission (PLA) \\ \hline
-\numc{8} & Écrous M3 de fixation & \numc{19} & Engrenage de 40 dents \\ \hline
-\numc{9} & Vis de fixation (absentes du prototype final) & \numc{20} & Arbre de sortie et fil de levage \\ \hline
-\numc{10} & Scotch plastique de maintien des spires & \numc{21} & Support du moteur en bois \\ \hline
+\numc{7} & Arbre moteur : tige filetée de 5~mm & \numc{17} & Flasque 2, côté transmission (PLA) \\ \hline
+\numc{8} & Écrous M5 de fixation & \numc{18} & Engrenage de 40 dents \\ \hline
+\numc{9} & Vis de fixation (absentes du prototype final) & \numc{19} & Arbre de sortie et fil de levage \\ \hline
+\numc{10} & Scotch plastique de maintien des spires & \numc{20} & Support du moteur en bois \\ \hline
 \end{tabular}}
 \end{figure}
 
@@ -117,7 +116,7 @@ N° & Composant & N° & Composant \\ \hline
 \fill[white, draw=black, line width=0.4pt] (0.720,0.720) circle (1.3pt);
 \draw[annot] (0.450,0.580) -- (1.030,0.620) -- (1.050,0.620) node[anchor=west, etiq] {\numc{6}~Support PLA};
 \fill[white, draw=black, line width=0.4pt] (0.450,0.580) circle (1.3pt);
-\draw[annot] (0.900,0.410) -- (1.030,0.440) -- (1.050,0.440) node[anchor=west, etiq] {\numc{8}~Écrou M3};
+\draw[annot] (0.900,0.410) -- (1.030,0.440) -- (1.050,0.440) node[anchor=west, etiq] {\numc{8}~Écrou M5};
 \fill[white, draw=black, line width=0.4pt] (0.900,0.410) circle (1.3pt);
 \draw[annot] (0.770,0.300) -- (1.030,0.260) -- (1.050,0.260) node[anchor=west, etiq] {\numc{9}~Vis de fixation};
 \fill[white, draw=black, line width=0.4pt] (0.770,0.300) circle (1.3pt);
@@ -135,7 +134,7 @@ N° & Composant & N° & Composant \\ \hline
 \fill[white, draw=black, line width=0.4pt] (0.400,0.760) circle (1.3pt);
 \draw[annot] (0.180,0.670) -- (-0.030,0.680) -- (-0.050,0.680) node[anchor=east, etiq] {Flasque 1~\numc{3}};
 \fill[white, draw=black, line width=0.4pt] (0.180,0.670) circle (1.3pt);
-\draw[annot] (0.070,0.470) -- (-0.030,0.500) -- (-0.050,0.500) node[anchor=east, etiq] {Écrous M5~\numc{15}};
+\draw[annot] (0.070,0.470) -- (-0.030,0.500) -- (-0.050,0.500) node[anchor=east, etiq] {Écrous M5~\numc{8}};
 \fill[white, draw=black, line width=0.4pt] (0.070,0.470) circle (1.3pt);
 \draw[annot] (0.420,0.440) -- (-0.030,0.340) -- (-0.050,0.340) node[anchor=east, etiq] {Scotch de cuivre 2~\numc{12}};
 \fill[white, draw=black, line width=0.4pt] (0.420,0.440) circle (1.3pt);
@@ -149,13 +148,13 @@ N° & Composant & N° & Composant \\ \hline
 \fill[white, draw=black, line width=0.4pt] (0.460,0.375) circle (1.3pt);
 \draw[annot] (0.520,0.280) -- (1.030,0.300) -- (1.050,0.300) node[anchor=west, etiq] {\numc{14}~Porte-balai 2};
 \fill[white, draw=black, line width=0.4pt] (0.520,0.280) circle (1.3pt);
-\draw[annot] (0.500,0.160) -- (1.030,0.160) -- (1.050,0.160) node[anchor=west, etiq] {\numc{16}~Connexion alimentation};
+\draw[annot] (0.500,0.160) -- (1.030,0.160) -- (1.050,0.160) node[anchor=west, etiq] {\numc{15}~Connexion alimentation};
 \fill[white, draw=black, line width=0.4pt] (0.500,0.160) circle (1.3pt);
 \end{scope}
 \end{tikzpicture}
 \caption{Alimentation et commutation : collecteur, balais et porte-balais, connexion à l’alimentation.}\label{fig:commutation}
 \end{figure}
-\item La transmission est assurée par un train d’engrenages \numc{19} relié à l’arbre (figure~\ref{fig:transmission}). Le moteur tourne vite avec un couple faible : les engrenages réduisent la vitesse et multiplient le couple, ce qui permet de soulever la charge.
+\item La transmission est assurée par un train d’engrenages \numc{18} relié à l’arbre (figure~\ref{fig:transmission}). Le moteur tourne vite avec un couple faible : les engrenages réduisent la vitesse et multiplient le couple, ce qui permet de soulever la charge.
 \begin{figure}[!htbp]\centering
 \begin{tikzpicture}
 \node[anchor=south west, inner sep=0] (ph) at (0,0) {\includegraphics[width=5.8cm]{img/prototype/transmission.jpg}};
@@ -163,19 +162,19 @@ N° & Composant & N° & Composant \\ \hline
 \begin{scope}[x={(ph.south east)}, y={(ph.north west)}]
 \draw[annot] (0.150,0.750) -- (-0.030,0.750) -- (-0.050,0.750) node[anchor=east, etiq] {Culasse~\numc{1}};
 \fill[white, draw=black, line width=0.4pt] (0.150,0.750) circle (1.3pt);
-\draw[annot] (0.320,0.350) -- (-0.030,0.380) -- (-0.050,0.380) node[anchor=east, etiq] {Flasque 2~\numc{18}};
+\draw[annot] (0.320,0.350) -- (-0.030,0.380) -- (-0.050,0.380) node[anchor=east, etiq] {Flasque 2~\numc{17}};
 \fill[white, draw=black, line width=0.4pt] (0.320,0.350) circle (1.3pt);
-\draw[annot] (0.550,0.100) -- (-0.030,0.120) -- (-0.050,0.120) node[anchor=east, etiq] {Support en bois~\numc{21}};
+\draw[annot] (0.550,0.100) -- (-0.030,0.120) -- (-0.050,0.120) node[anchor=east, etiq] {Support en bois~\numc{20}};
 \fill[white, draw=black, line width=0.4pt] (0.550,0.100) circle (1.3pt);
 \draw[annot] (0.470,0.600) -- (1.030,0.840) -- (1.050,0.840) node[anchor=west, etiq] {\numc{4}~Roulements 3 et 4};
 \fill[white, draw=black, line width=0.4pt] (0.470,0.600) circle (1.3pt);
-\draw[annot] (0.640,0.550) -- (1.030,0.680) -- (1.050,0.680) node[anchor=west, etiq] {\numc{19}~Engrenage 40 dents};
+\draw[annot] (0.640,0.550) -- (1.030,0.680) -- (1.050,0.680) node[anchor=west, etiq] {\numc{18}~Engrenage 40 dents};
 \fill[white, draw=black, line width=0.4pt] (0.640,0.550) circle (1.3pt);
-\draw[annot] (0.850,0.405) -- (1.030,0.520) -- (1.050,0.520) node[anchor=west, etiq] {\numc{8}~Écrou M3};
+\draw[annot] (0.850,0.405) -- (1.030,0.520) -- (1.050,0.520) node[anchor=west, etiq] {\numc{8}~Écrou M5};
 \fill[white, draw=black, line width=0.4pt] (0.850,0.405) circle (1.3pt);
-\draw[annot] (0.940,0.360) -- (1.030,0.380) -- (1.050,0.380) node[anchor=west, etiq] {\numc{20}~Arbre de sortie};
+\draw[annot] (0.940,0.360) -- (1.030,0.380) -- (1.050,0.380) node[anchor=west, etiq] {\numc{19}~Arbre de sortie};
 \fill[white, draw=black, line width=0.4pt] (0.940,0.360) circle (1.3pt);
-\draw[annot] (0.790,0.240) -- (1.030,0.220) -- (1.050,0.220) node[anchor=west, etiq] {\numc{20}~Fil de levage};
+\draw[annot] (0.790,0.240) -- (1.030,0.220) -- (1.050,0.220) node[anchor=west, etiq] {\numc{19}~Fil de levage};
 \fill[white, draw=black, line width=0.4pt] (0.790,0.240) circle (1.3pt);
 \end{scope}
 \end{tikzpicture}
