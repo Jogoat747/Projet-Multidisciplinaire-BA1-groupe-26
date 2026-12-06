@@ -1,0 +1,46 @@
+\section{Présentation de votre prototype final et de vos codes}\label{sec_4}
+
+\subsection{Structure et fonctionnement du prototype}\label{sec_4_1}
+
+
+% \captionof{figure}{}
+
+% \begin{center}
+% \includegraphics[width=8.5cm]{img/ensemble.jpg}
+% \end{center}
+% \vspace{-8pt}
+% \captionof{figure}{}
+
+% \begin{center}
+% \includegraphics[width=5.5cm]{img/rotor.jpg}
+% \end{center}
+% \vspace{-8pt}
+% \captionof{figure}{}
+
+% \begin{center}
+% \includegraphics[width=4cm]{img/balais.jpg}
+% \end{center}
+% \vspace{-8pt}
+% \captionof{figure}{}
+
+
+\begin{itemize}
+\item Le prototype est un moteur à courant continu à aimants permanents, conçu pour soulever une charge via des engrenages. Il se compose d’un stator fixe et d’un rotor mobile.
+\item Le stator crée le champ magnétique. Il est formé d’une culasse carrée en acier (1). Sur deux côtés opposés sont fixés deux murs d’aimants permanents (2), orientés avec des pôles opposés face à face. Les aimants produisent un champ B dans l’entrefer central. Après quelques recherches, nous nous sommes rendu compte que la culasse en acier referme le circuit magnétique : elle canalise le flux d’un aimant à l’autre, ce qui renforce le champ dans l’entrefer et limite les fuites vers l’extérieur. À défaut de savoir calculer cet effet à l’avance, nous avons évalué son impact après coup.
+\item Le rotor est constitué d’une bobine rectangulaire de 300 spires (3), montée sur un arbre en acier (tige filetée) (4) guidé par des roulements (5) qui limitent les frottements. La bobine est placée dans l’entrefer. Lorsqu’elle est parcourue par un courant I, chacune de ses deux longueurs subit une force de Laplace F = NIℓB. Ces deux forces sont de sens opposés de part et d’autre de l’axe : elles forment un couple qui fait tourner la bobine.
+\item L’alimentation et la commutation se font par le collecteur et les balais. Le collecteur (6) est formé de deux lames de scotch de cuivre collées sur un moyeu imprimé fixé à l’arbre. Les deux balais (7), en feuille de laiton, frottent sur le collecteur et amènent le courant de la source vers la bobine en rotation. Leur force de rappel permet un contact permanent. À chaque demi-tour, chaque balai passe d’une lame du collecteur à l’autre et le courant s’inverse dans la bobine. Le couple conserve ainsi toujours le même sens, et la rotation se poursuit.
+\item La transmission est assurée par un train d’engrenages (8) relié à l’arbre. Le moteur tourne vite avec un couple faible : les engrenages réduisent la vitesse et multiplient le couple, ce qui permet de soulever la charge.
+\end{itemize}
+
+\textbf{Limites :}
+
+\begin{itemize}
+\item Avec une seule bobine, il existe une position où le couple est nul.
+\item Le frottement des balais sur le collecteur provoque des pertes et de l’usure.
+\end{itemize}
+\subsection{Pièce critique et démontabilité}\label{sec_4_2}
+
+Les pièces les plus critiques sont les balais car ils font le lien entre les fils fixes et la partie qui tourne en frottant en permanence. S’ils appuient trop fort, le frottement devient trop important et bloque le moteur. S’ils n’appuient pas assez, le contact se fait mal, le courant passe de façon irrégulière et le moteur s’arrête ou perd de la puissance. C’est pourquoi il faut pouvoir les régler et les démonter facilement si besoin.
+
+
+\subsection{Codes}\label{sec_4_3}

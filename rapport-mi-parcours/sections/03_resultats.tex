@@ -1,0 +1,96 @@
+\section{Présentation des résultats clés}\label{sec_3}
+
+
+\subsection{Induction dans l’entrefer et dimensionnement du rotor}\label{res_rotor}
+
+
+
+
+
+
+\subsection{Couple et vitesse requis pour le levage}\label{res_meca}
+
+
+Avec \textit{m} = 0,15 kg, \textit{r}\textsubscript{\textit{t}} = 0,008 m et \textit{g} = 9,81 m·s⁻², nous avons (éq.~\eqref{eq:ct}) :
+
+\[ {C}_{t} =0{,}15\cdot 9{,}81\cdot 0{,}008\approx 1{,}177\cdot 10^{-2}\,\mathrm{N}\cdot \mathrm{m}\approx 11{,}8\,\mathrm{mN}\cdot \mathrm{m} \]
+
+Nous avons choisi un réducteur de rapport 1/4 : un pignon de 10 dents sur l’arbre du moteur et une roue de 40 dents sur le tambour (éq.~\eqref{eq:red}) :
+
+\[ \gamma  = \frac{40}{10} =4 \]
+
+Le moteur tourne donc 4 fois plus vite que le tambour : \textit{ω} = 4 \textit{ω}\textsubscript{\textit{t}}.
+
+Sans pertes (éq.~\eqref{eq:ct} avec η = 1) :
+
+\[ {C}_{ch} = \frac{{C}_{t}}{4} = \frac{11{,}77}{4} \approx 2{,}94\,\mathrm{mN}\cdot \mathrm{m} \]
+
+Ce que le réducteur fait gagner en couple, il le fait perdre en vitesse : le moteur fournit 4 fois moins de couple mais tourne 4 fois plus vite.
+
+Avec η = 0,7 (éq.~\eqref{eq:ct}) :
+
+\[ {C}_{ch} = \frac{{C}_{t}}{4\eta } = \frac{11{,}77}{4\cdot 0{,}7} \approx 4{,}20\,\mathrm{mN}\cdot \mathrm{m} \]
+
+C’est cette valeur que le moteur doit pouvoir fournir en régime permanent. Elle est plus grande que le cas sans pertes, car le moteur doit aussi compenser les frottements.
+
+Le moteur est limité à \textit{n} = 1500 tr/min, soit :
+
+\[ \omega  = \frac{2\pi \cdot 1500}{60} \approx 157{,}1\,\mathrm{rad}/\mathrm{s} \]
+
+Le tambour tourne 4 fois moins vite :
+
+\[ {\omega }_{t} = \frac{\omega }{4} \approx 39{,}3\,\mathrm{rad}/\mathrm{s} \]
+
+\textbf{Vitesse de montée de la masse} (éq.~\eqref{eq:red}) :
+
+\[ v = {\omega }_{t} {r}_{t} =39{,}3\cdot 0{,}008\approx 0{,}31\,\mathrm{m}/\mathrm{s} \]
+
+Pour monter la masse d’une hauteur \textit{h} = 0,5 m à vitesse constante (éq.~\eqref{eq:tl}) :
+
+\[ {t}_{l} = \frac{h}{v} = \frac{0{,}5}{0{,}31} \approx 1{,}6\,\mathrm{s} \]
+
+Comme nous avons négligé la phase d’accélération, cette durée est un minimum : en pratique, la montée est un peu plus longue.
+
+\textbf{Vérification par la puissance} :
+
+\[ {P}_{t} = {C}_{t} {\omega }_{t} = m g v =0{,}15\cdot 9{,}81\cdot 0{,}31\approx 0{,}46\,\mathrm{W} \]
+
+Le moteur doit fournir \textit{P}\textsubscript{\textit{m}} = \textit{C}\textsubscript{\textit{ch}}\textit{ω} = 4,20·10⁻³ · 157,1 ≈ 0,66 W, et nous retrouvons bien \textit{P}\textsubscript{\textit{t}} = η \textit{P}\textsubscript{\textit{m}} = 0,7 · 0,66 ≈ 0,46 W. Les deux calculs sont cohérents.
+
+\subsection{Détermination expérimentale de la constante k}\label{res_k}
+
+Pour trouver la valeur de la constante \textit{k} de notre prototype en pratique, nous mesurons la force contre-électromotrice \textit{E} pour différentes vitesses de rotation \textit{ω}, par exemple en faisant tourner le moteur à vide. En traçant un graphique de \textit{E} en fonction de \textit{ω}, nous vérifions si le comportement est bien linéaire et extrayons la valeur de \textit{k} à partir de la pente de la droite (éq.~\eqref{eq:b8}).
+
+
+
+
+\subsection{Moment d’inertie et couple de frottement}\label{res_J}
+
+
+
+
+\subsection{Choix des matériaux et des composants}\label{res_mat}
+
+
+
+% \captionof{table}{}
+
+{\footnotesize
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.53cm}|>{\raggedright\arraybackslash}p{1.82cm}|>{\raggedright\arraybackslash}p{1.82cm}|>{\raggedright\arraybackslash}p{7.94cm}|}
+\hline
+\cellcolor[HTML]{D9E2F3}\textbf{Composant} & \cellcolor[HTML]{D9E2F3}\textbf{Matériau} & \cellcolor[HTML]{D9E2F3}\textbf{Fabrication (imprimé en 3D ou non)} & \cellcolor[HTML]{D9E2F3}\textbf{Justification du choix du matériau et de la méthode de fabrication} \\ \hline
+\endhead
+Bobinage de l’induit & Cuivre émaillé & Non & Très bonne conductivité électrique pour limiter les pertes par effet Joule (R · I²) \\ \hline
+Culasse (stator) & Acier (tube 70 mm, Bricorama) & Non &  \\ \hline
+Balais & Laiton & Non & Alliage conducteur qui offre une bonne élasticité (effet ressort) et une bonne résistance à l’usure par frottement sur le collecteur \\ \hline
+Collecteur & Ruban adhésif de cuivre (2 lames) sur moyeu en PLA & Moyeu : oui ; ruban : non & Assure le contact électrique tournant avec les balais grâce à la bonne conductivité du cuivre ; le ruban adhésif se colle facilement sur le moyeu imprimé \\ \hline
+Arbre du rotor & Acier (tige filetée) & Non & Le plastique imprimé en 3D serait trop souple et risquerait de casser sous la tension de la poulie. L’acier garantit la solidité de l’arbre \\ \hline
+Roulements à billes & Acier & Non & Réduisent considérablement les frottements mécaniques par rapport à un frottement direct sur du plastique 3D, ce qui limite les pertes de couple \\ \hline
+Douille banane & Métal / Plastique isolant & Non & Permet de brancher facilement et de façon sécurisée l’alimentation \\ \hline
+Support du rotor et stator & Plastique & Oui & Permet de créer des formes sur mesure pour maintenir précisément les aimants, les roulements et les balais, tout en facilitant le montage/démontage rapide et la réutilisation des pièces \\ \hline
+Engrenages & Plastique & Oui & Permet d’adapter exactement le rapport de réduction et le diamètre de la poulie selon nos calculs mécaniques ; moins cher et plus rapidement modifiable en cas de besoin. Le poids de la charge reste suffisamment faible pour que le plastique résiste sans casser \\ \hline
+Aimants permanents (×20 achetés) & NdFeB N42, nickelé (Q-20-10-05-N, 20 × 10 × 5 mm) & Non & Bon rapport entre surface de contact et épaisseur \\ \hline
+\end{longtable}
+}
+
+\subsection{Validation de l’outil de prédiction : essais de levage}\label{res_valid}
