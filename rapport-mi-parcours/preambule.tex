@@ -132,3 +132,7 @@ VÉRIFIER LE PRIX DES PETITES PIÈCES : VIS, ÉCROUS, COLLE, ETC.\par
 \end{tcolorbox}}
 
 \setlength{\emergencystretch}{3em}
+
+% Photos annotées du prototype : numéro de composant (même numéro dans tout le rapport)
+\newcommand{\numc}[1]{{\setlength{\fboxsep}{1.2pt}\colorbox{titre}{\makebox[1.1em]{\textcolor{white}{\bfseries\scriptsize #1}}}}}
+\tikzset{annot/.style={line width=0.5pt, black}, etiq/.style={font=\footnotesize, inner sep=1pt}}
