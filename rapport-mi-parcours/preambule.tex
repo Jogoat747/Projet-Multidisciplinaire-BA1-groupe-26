@@ -11,6 +11,8 @@
 \usepackage{array,longtable,colortbl}
 \usepackage{caption}
 \usepackage{placeins}
+\usepackage{float}
+\usepackage{needspace}
 \usepackage[most]{tcolorbox}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
@@ -22,6 +24,9 @@
 \usepackage{tikz}
 \usepackage[european]{circuitikz}
 \usetikzlibrary{arrows.meta,calc,positioning,babel}
+% Flèches de rotation du DCL (section 3.3)
+\newcommand{\rotp}[2]{\draw[rot] ($(#1,#2)+(-120:0.13 and 0.32)$) arc (-120:120:0.13 and 0.32);}
+\newcommand{\rotm}[2]{\draw[rot] ($(#1,#2)+(120:0.13 and 0.32)$) arc (120:-120:0.13 and 0.32);}
 \pgfplotsset{compat=1.18}
 \usepgfplotslibrary{groupplots}
 % Liens encadrés en rouge (cadres visibles à l’écran, pas à l’impression)
