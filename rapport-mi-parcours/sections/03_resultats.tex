@@ -11,7 +11,7 @@ Nous cherchons à maximiser le couple, tout en limitant la vitesse, pour rester 
 \textbf{Rayon moyen et longueur active.} Les spires occupent l’espace compris entre 19 et 25 mm de l’axe. Pour le rayon de l’éq.~\eqref{eq:b2}, nous prenons donc la moyenne : $r = (25 + 19)/2 = 22$~mm, soit une largeur de bobine $w = 2r = 44$~mm. Avec le support des aimants en bois, les aimants occupent une longueur d’environ 45 mm : nous avons donc choisi une longueur active $\ell = 45$~mm.
 
 En résumé, notre rotor est caractérisé par :
-\[ N = 290, \qquad r = 22\,\mathrm{mm}, \qquad w = 44\,\mathrm{mm}, \qquad \ell = 45\,\mathrm{mm} \]
+\[ \boxed{N = 290, \qquad r = 22\,\mathrm{mm}, \qquad w = 44\,\mathrm{mm}, \qquad \ell = 45\,\mathrm{mm}} \]
 
 \subsection{Induction dans l’entrefer et dimensionnement du rotor}\label{res_rotor}
 
@@ -22,7 +22,7 @@ avec $N = 290$ spires, $r = 22$~mm et $\ell = 45$~mm (section~\ref{res_dim}), et
 \textbf{A.N.} : $k_{th} = \frac{2}{\pi}\cdot 290\cdot(2\cdot 0{,}022\cdot 0{,}045)\cdot B_{th} = 0{,}3655\,B_{th}$.
 
 Au centre de l’entrefer ($x = \delta/2 = 30$~mm, taux de remplissage $\alpha = 0{,}828$, $B_r = 1{,}3$~T), l’équation~\eqref{eq:bmoy} donne :
-\[ B_{th} \approx 0{,}048\,\mathrm{T} \qquad \Longrightarrow \qquad k_{th} = 0{,}3655\cdot 0{,}048 \approx 0{,}0175\,\mathrm{V\cdot s/rad} \]
+\[ \boxed{B_{th} \approx 0{,}048\,\mathrm{T}} \qquad \Longrightarrow \qquad \boxed{k_{th} = 0{,}3655\cdot 0{,}048 \approx 0{,}0175\,\mathrm{V\cdot s/rad}} \]
 C’est la valeur que prévoit notre modèle sans culasse ; nous la comparons au $k$ mesuré en section~\ref{res_k}.
 {\par\hfill\small\itshape\lien{ann_bth}{\textcolor{titre}{$\triangleright$ Démonstration de $B_{th}$ : annexe~\ref*{ann_bth}}}\par}
 
@@ -34,7 +34,7 @@ Avec \textit{m} = 0,15 kg, \textit{r}\textsubscript{\textit{t}} = 0,0025 m (rayo
 
 Nous avons choisi un réducteur de rapport 1/4 : un pignon de 10 dents sur l’arbre du moteur et une roue de 40 dents sur le tambour (éq.~\eqref{eq:red}) :
 
-\[ \gamma  = \frac{40}{10} =4 \]
+\[ \boxed{\gamma  = \frac{40}{10} =4} \]
 
 Le moteur tourne donc 4 fois plus vite que le tambour : \textit{ω} = 4 \textit{ω}\textsubscript{\textit{t}}.
 
@@ -46,7 +46,7 @@ Ce que le réducteur fait gagner en couple, il le fait perdre en vitesse : le mo
 
 Avec η = 0,7 (éq.~\eqref{eq:ct}) :
 
-\[ {C}_{ch} = \frac{{C}_{t}}{4\eta } = \frac{3{,}68}{4\cdot 0{,}7} \approx 1{,}31\,\mathrm{mN}\cdot \mathrm{m} \]
+\[ \boxed{{C}_{ch} = \frac{{C}_{t}}{4\eta } = \frac{3{,}68}{4\cdot 0{,}7} \approx 1{,}31\,\mathrm{mN}\cdot \mathrm{m}} \]
 
 C’est cette valeur que le moteur doit pouvoir fournir en régime permanent. Elle est plus grande que le cas sans pertes, car le moteur doit aussi compenser les frottements.
 
@@ -64,13 +64,13 @@ Le tambour tourne 4 fois moins vite :
 
 Pour monter la masse d’une hauteur \textit{h} = 0,5 m à vitesse constante (éq.~\eqref{eq:tl}) :
 
-\[ {t}_{l} = \frac{h}{v} = \frac{0{,}5}{0{,}098} \approx 5{,}1\,\mathrm{s} \]
+\[ \boxed{{t}_{l} = \frac{h}{v} = \frac{0{,}5}{0{,}098} \approx 5{,}1\,\mathrm{s}} \]
 
 Comme nous avons négligé la phase d’accélération, cette durée est un minimum : en pratique, la montée est un peu plus longue.
 
 \textbf{Vérification par la puissance} :
 
-\[ {P}_{t} = {C}_{t} {\omega }_{t} = m g v =0{,}15\cdot 9{,}81\cdot 0{,}098\approx 0{,}14\,\mathrm{W} \]
+\[ \boxed{{P}_{t} = {C}_{t} {\omega }_{t} = m g v =0{,}15\cdot 9{,}81\cdot 0{,}098\approx 0{,}14\,\mathrm{W}} \]
 
 Le moteur doit fournir \textit{P}\textsubscript{\textit{m}} = \textit{C}\textsubscript{\textit{ch}}\textit{ω} = 1,31·10⁻³ · 157,1 ≈ 0,21 W, et nous retrouvons bien \textit{P}\textsubscript{\textit{t}} = η \textit{P}\textsubscript{\textit{m}} = 0,7 · 0,21 ≈ 0,14 W. Les deux calculs sont cohérents.
 
@@ -126,7 +126,7 @@ Pour trouver $k$, il faut d’abord connaître $R$ et $\Delta V_b$. Nous avons d
 \end{figure}
 
 Les 15 points sont bien alignés, comme prévu, et ne changent pas quand on tourne le rotor. Une régression linéaire (fonction \texttt{polyfit} de NumPy) donne :
-\[ R = 8{,}59 \pm 0{,}01\,\Omega, \qquad \Delta V_b = 0{,}035 \pm 0{,}003\,\mathrm{V} \]
+\[ \boxed{R = 8{,}59 \pm 0{,}01\,\Omega}, \qquad \boxed{\Delta V_b = 0{,}035 \pm 0{,}003\,\mathrm{V}} \]
 $\Delta V_b$ est négligeable devant $R\,I$ (moins de 1~\%) : nous utilisons $\Delta V_b \approx 0{,}03$~V dans la suite. $R$ est un peu plus grand que la résistance de la bobine seule (environ 8,2~$\Omega$), ce qui peut venir des fils et des contacts des balais.
 
 \textbf{Constante $k$ (moteur à vide).} Nous avons retiré les engrenages pour que le moteur tourne sans charge. Pour quatre tensions, nous avons attendu que la vitesse soit stable, puis relevé le courant à vide $I_0$ et la vitesse $n$ au tachymètre. En isolant $k$ dans l’équation~\eqref{eq:b10} :
@@ -147,10 +147,10 @@ $\Delta V_b$ est négligeable devant $R\,I$ (moins de 1~\%) : nous utilisons $\D
 \end{table}
 
 Nous retenons la moyenne :
-\[ k = 0{,}0468\,\mathrm{V\cdot s/rad} \]
+\[ \boxed{k = 0{,}0468\,\mathrm{V\cdot s/rad}} \]
 
 \textbf{Comparaison avec la valeur théorique.} Le $k$ mesuré est environ 2,7 fois plus grand que le $k$ prédit en section~\ref{res_rotor} ($0{,}0468/0{,}0175 \approx 2{,}7$). Avec la même relation $k = 0{,}3655\,B$, il correspond à un champ moyen équivalent :
-\[ B_{exp} = \frac{k_{exp}}{0{,}3655} = \frac{0{,}0468}{0{,}3655} \approx 0{,}128\,\mathrm{T} \qquad \text{contre} \qquad B_{th} \approx 0{,}048\,\mathrm{T} \]
+\[ \boxed{B_{exp} = \frac{k_{exp}}{0{,}3655} = \frac{0{,}0468}{0{,}3655} \approx 0{,}128\,\mathrm{T}} \qquad \text{contre} \qquad B_{th} \approx 0{,}048\,\mathrm{T} \]
 Ce n’est pas une mesure directe du champ, mais le champ qu’il faudrait dans le modèle pour retrouver le $k$ mesuré. Nous en déduisons que la culasse en acier, absente du calcul (\hyperlink{hyp:H1}{H1}), a un impact sur notre moteur : elle referme le circuit magnétique et renforce le champ dans l’entrefer. Cela reste une hypothèse : nos mesures ne permettent pas d’affirmer que la culasse est la seule cause de l’écart.
 
 \textbf{Vérifications.} À 10~V, un second relevé au tachymètre donne 1200~tr/min, soit 2,4~\% d’écart avec l’essai à vide (1230~tr/min) : les deux mesures sont cohérentes. Nous avons aussi essayé de mesurer $k$ en faisant tourner le moteur comme générateur ($k = E/\omega$, éq.~\eqref{eq:b8}), mais les valeurs obtenues étaient environ deux fois trop faibles et incohérentes entre elles : cet essai n’est pas retenu.
@@ -178,7 +178,7 @@ Nous avons réutilisé les mesures de l’essai à vide (tableau~\ref{tab:vide})
 \end{table}
 
 Nous retenons :
-\[ C_f \approx 0{,}0165\,\mathrm{N\cdot m} \]
+\[ \boxed{C_f \approx 0{,}0165\,\mathrm{N\cdot m}} \]
 Le frottement augmente avec la vitesse, ce qui va dans le sens du modèle, qui distingue un frottement sec $C_f$ et un frottement visqueux $b\,\omega$.
 
 \textbf{Moment d’inertie.} Nous n’avons pas encore pu réaliser l’expérience permettant de mesurer $J$ (essai de lâcher : couper l’alimentation et filmer le ralentissement). La seule valeur dont nous disposons est l’inertie du rotor seul, estimée en annexe~\ref{ann_fem} ($3\cdot 10^{-5}$~kg$\cdot$m²) ; elle ne tient compte ni des engrenages, ni de l’arbre de sortie, ni de la charge ramenée au moteur, et sous-estime donc fortement $J$. Plutôt que de choisir une valeur arbitraire, nous préférons ne pas tracer pour l’instant la vitesse angulaire et la hauteur en fonction du temps (éq.~\eqref{eq:zt}) : ces courbes dépendent directement de $J$ (par $\tau$) et seront tracées une fois $J$ mesuré.
