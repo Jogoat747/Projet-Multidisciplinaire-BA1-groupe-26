@@ -19,7 +19,8 @@
 \usepackage{multirow}
 \usepackage{pgfplots}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,calc,babel}
+\usepackage[european]{circuitikz}
+\usetikzlibrary{arrows.meta,calc,positioning,babel}
 \pgfplotsset{compat=1.18}
 \usepackage[hidelinks]{hyperref}
 
@@ -109,6 +110,10 @@
 \newcommand{\flag}[1]{\,{\setlength{\fboxsep}{1pt}\colorbox{flagback}{\textcolor{flagframe}{\scriptsize\bfseries\ding{43}#1}}}\,}
 \newcommand{\hl}[1]{{\setlength{\fboxsep}{1pt}\colorbox{yellow}{#1}}}
 \newcommand{\hllong}[1]{{\color{orange!75!black}#1}}
+% Désactive les césures (utilisé dans la figure de la boucle de conception)
+\newcommand{\sanscesure}{\hyphenpenalty=10000 \exhyphenpenalty=10000 }
+% Lien cliquable vers une section : \lien{label}{texte}
+\newcommand{\lien}[2]{\hyperref[#1]{#2}}
 \newcommand{\biblioentry}[1]{\par\noindent\hangindent=1.5em\hangafter=1 #1\par}
 \newcommand{\culasse}{\begin{tcolorbox}[enhanced,breakable,colback=culback,colframe=culframe,boxrule=2.5pt,arc=2pt,fontupper=\large\bfseries]
 CULASSE = ACCIDENT CHANCEUX. Elle n’était PAS prévue : nous l’avons prise uniquement parce que son diamètre (70 mm, Bricorama, au lieu des 60 mm prévus) nous convenait à peu près et qu’elle permettait de coller facilement les aimants. C’est SEULEMENT PAR L’EXPÉRIENCE que nous avons déterminé à quel point elle augmente le champ de base. LE CHAMP EST DONC CALCULÉ SANS LA CULASSE.\par

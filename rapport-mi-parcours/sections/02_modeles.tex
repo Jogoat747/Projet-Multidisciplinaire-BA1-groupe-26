@@ -90,9 +90,7 @@ C(\theta) = 2\,N I \ell B\, r\cos\theta = k_{max}\, I \cos\theta \qquad \text{av
 Le couple est maximal pour $\theta = 0$ et nul aux points morts $\theta = \pm\pi/2$.
 
 % ---------------- Schéma : champ vu par un côté de la bobine et couple ----------------
-\textbf{Champ vu par un côté de la bobine et couple -- vue dans l'axe de l'arbre}
-
-\begin{center}
+\begin{figure}[!htbp]\centering
 \begin{tikzpicture}[scale=0.74, >={Stealth[length=2.6mm]}]
   \def\r{2.4}   % rayon
   \def\t{40}    % angle theta
@@ -143,8 +141,9 @@ Le couple est maximal pour $\theta = 0$ et nul aux points morts $\theta = \pm\pi
     \node[right] at (1.1,-3.6) {côtés de bobine ($\odot$ $I$ sort, $\otimes$ $I$ rentre)};
   \end{scope}
 \end{tikzpicture}
-\end{center}
-{\small $\theta$ : position du côté de bobine, mesurée depuis la direction de $\vec B$ (horizontale). Les conducteurs sont perpendiculaires à la feuille, sur la longueur active $l$. La décomposition de $\vec B$ est dessinée sur le côté $\odot$, celle de la force sur le côté $\otimes$ ; $C$ : sens du couple.}
+\caption{Champ vu par un côté de la bobine et couple, vue dans l'axe de l'arbre. $\theta$ : position du côté de bobine, mesurée depuis la direction de $\vec B$ (horizontale). Les conducteurs sont perpendiculaires à la feuille, sur la longueur active $l$. La décomposition de $\vec B$ est dessinée sur le côté $\odot$, celle de la force sur le côté $\otimes$ ; $C$ : sens du couple.}
+\label{fig:champ}
+\end{figure}
 
 
 \textbf{Étape 2 – Effet du collecteur.} Le collecteur inverse le courant à chaque point mort (H7), donc le couple garde le même signe : tout se passe comme si la constante valait $k(\theta) = k_{max}\,|\cos\theta|$. Comme la moyenne de $|\cos\theta|$ sur un demi-tour vaut $\frac{1}{\pi}\int_{-\pi/2}^{\pi/2}\cos\theta\,\mathrm{d}\theta = 2/\pi$, le couple moyen à courant constant est :
@@ -163,6 +162,34 @@ La même constante $k$ apparaît dans \eqref{eq:b4} et \eqref{eq:b8}, ce qui tra
 I(\theta) = \frac{U' - k(\theta)\,\omega}{R}, \qquad \langle I\rangle = \frac{U' - k\omega}{R} \quad\Longleftrightarrow\quad U = R\langle I\rangle + \Delta V_b + k\omega
 \end{equation}
 Avec une longueur de fil d’environ $N p$, où $p = 2(\ell + w)$ est le périmètre d’une spire, la résistance vaut $R = \rho N p/s_f + R_{contacts}$ (Henneaux, 2025, p.~387).
+
+% ---------------- Schéma électrique équivalent (étape 4) ----------------
+\begin{figure}[!htbp]\centering
+\begin{circuitikz}[>={Stealth[length=2mm]}, fl/.style={->, thin}]
+% circuit
+\draw (0,0) to[V, invert, name=su] (0,3)
+      to[short, i=$I$] (1.6,3)
+      to[generic, name=vb] (3.6,3)
+      to[R, name=r] (5.6,3)
+      -- (7,3)
+      to[V, name=se] (7,0) -- (0,0);
+% noms des dipôles
+\node at (2.6,3) {$\Delta V_b$};
+\node at (4.6,3) {$R$};
+% polarités
+\node[font=\small] at (-0.45,2.15) {$+$};
+\node[font=\small] at (-0.45,0.85) {$-$};
+\node[font=\small] at (7.45,2.15) {$+$};
+\node[font=\small] at (7.45,0.85) {$-$};
+% tensions (convention : la flèche pointe vers la borne +)
+\draw[fl] (-1.0,0.6) -- node[left]{$U$} (-1.0,2.4);
+\draw[fl] (3.2,3.7) -- node[above]{$\Delta V_b$} (2.0,3.7);
+\draw[fl] (5.2,3.7) -- node[above]{$R\,I$} (4.0,3.7);
+\draw[fl] (8.0,0.6) -- node[right]{$E = k\,\omega$} (8.0,2.4);
+\end{circuitikz}
+\caption{Schéma électrique équivalent du moteur en régime permanent : alimentation $U$, chute de tension aux balais $\Delta V_b$, résistance du bobinage $R$ et force contre-électromotrice $E = k\,\omega$. L'inductance du bobinage est négligée.}
+\label{fig:circuit}
+\end{figure}
 
 \textbf{Étape 5 – Équation mécanique.} Le réducteur devait être fourni par l’ULB ; ce n’est finalement pas le cas, et nous avons conçu nos propres engrenages imprimés en 3D. Au contact, les dents des deux roues ont la même vitesse linéaire, et leur rayon est proportionnel à leur nombre de dents. Le fil s’enroule sur le tambour (l’arbre de sortie), d’où :
 \begin{equation}\label{eq:red}
