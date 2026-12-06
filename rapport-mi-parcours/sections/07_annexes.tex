@@ -6,20 +6,20 @@ Cette annexe rassemble les démonstrations des équations du modèle qui ne sont
 \subsection{Force contre-électromotrice moyenne : de $\varphi(t)$ à $E = k\omega$}\label{ann_fem}
 Cette démonstration justifie l’équation~\eqref{eq:b8}.
 
-\textbf{1. Flux dans une spire.} Pour une spire de surface $A$ qui tourne à vitesse constante dans un champ uniforme, le flux vaut (\source{bib:mit}{MIT OpenCourseWare, 2005}, éq.~10.4.1, p.~11) :
+\textbf{Flux dans une spire.} Pour une spire de surface $A$ qui tourne à vitesse constante dans un champ uniforme, le flux vaut (\source{bib:mit}{MIT OpenCourseWare, 2005}, éq.~10.4.1, p.~11) :
 \[ \Phi_B = B A\cos\theta = B A\cos(\omega t) \]
 où $\theta$ est l’angle entre $\vec B$ et la normale à la spire, avec $t = 0$ quand le plan de la spire est perpendiculaire au champ (flux maximal). Ici, la bobine tourne à vitesse $\omega$ constante entre les aimants, avec $t = 0$ quand le plan de la bobine est parallèle au champ (flux nul). Donc $\theta = \omega t - \pi/2$ et, comme $\cos(x - \pi/2) = \sin x$, le flux dans une spire est :
 \[ \varphi(t) = \Phi \sin(\omega t) \qquad \text{avec} \qquad \Phi = B A \]
 où $\Phi$ est le flux maximal dans une spire (Wb), $B$ le champ entre les aimants, supposé uniforme (T), $A = \ell w = 2 r \ell$ la surface d’une spire (m²), $r$ le rayon moyen de la bobine et $\ell$ la longueur active (m).
 
-\textbf{2. Loi de Faraday.} La f.é.m. induite dans une bobine de $N$ spires vaut (\source{bib:henneaux}{Henneaux, 2025}, éq.~2.27, p.~14 ; \source{bib:mit}{MIT OpenCourseWare, 2005}, éq.~10.4.3, p.~12) :
+\textbf{Loi de Faraday.} La f.é.m. induite dans une bobine de $N$ spires vaut (\source{bib:henneaux}{Henneaux, 2025}, éq.~2.27, p.~14 ; \source{bib:mit}{MIT OpenCourseWare, 2005}, éq.~10.4.3, p.~12) :
 \[ e(t) = -N\,\frac{\mathrm{d}\varphi}{\mathrm{d}t} = -N\Phi\,\omega\cos(\omega t) \]
 C’est la même f.é.m. que $\varepsilon = NBA\omega\sin(\omega t)$ (\source{bib:mit}{MIT OpenCourseWare, 2005}, éq.~10.4.3, p.~12), décalée d’un quart de tour : même amplitude $N\Phi\omega$.
 
-\textbf{3. Redressement par le collecteur.} Le collecteur inverse les connexions quand le flux est maximal ($\varphi = \pm\Phi$, donc $e = 0$), c’est-à-dire à $\omega t = \pi/2,\ 3\pi/2, \dots$ (balais sur l’axe neutre). La tension aux balais est donc toujours positive :
+\textbf{Redressement par le collecteur.} Le collecteur inverse les connexions quand le flux est maximal ($\varphi = \pm\Phi$, donc $e = 0$), c’est-à-dire à $\omega t = \pi/2,\ 3\pi/2, \dots$ (balais sur l’axe neutre). La tension aux balais est donc toujours positive :
 \[ u(t) = |e(t)| = N\Phi\,\omega\,|\cos(\omega t)| \]
 
-\textbf{4. Valeur moyenne.} La valeur moyenne d’une fonction sur une durée $T'$ vaut (\source{bib:irem}{IREM de Limoges, s.d.}) :
+\textbf{Valeur moyenne.} La valeur moyenne d’une fonction sur une durée $T'$ vaut (\source{bib:irem}{IREM de Limoges, s.d.}) :
 \[ \langle u\rangle = \frac{1}{T'}\int_{t_0}^{t_0+T'} u(t)\,\mathrm{d}t \]
 Ici, $u$ se répète tous les demi-tours : on moyenne donc sur un demi-tour, de $\omega t = \pi/2$ à $3\pi/2$. L’angle parcouru vaut $\pi$, donc $\omega T' = \pi$ et $T' = \pi/\omega$. En posant $x = \omega t$ (donc $\mathrm{d}t = \mathrm{d}x/\omega$) :
 \[ \int_{\pi/(2\omega)}^{3\pi/(2\omega)} |\cos(\omega t)|\,\mathrm{d}t = \frac{1}{\omega}\int_{\pi/2}^{3\pi/2} |\cos x|\,\mathrm{d}x = \frac{2}{\omega} \]
@@ -29,7 +29,7 @@ Donc :
 \[ E = K\Phi\,\omega \qquad \text{avec} \qquad K = \frac{2N}{\pi} \]
 où $K$ est la constante de la machine (sans unité) et $E$ la f.é.m. moyenne aux balais (V). La f.é.m. instantanée varie entre $0$ et $N\Phi\omega = \frac{\pi}{2}E$. Avec $\Phi = BA$, on retrouve $k = K\Phi = \frac{2}{\pi}NAB$, la constante de l’équation~\eqref{eq:b4}.
 
-\textbf{5. Hypothèses.} Le cours obtient $e = K\,\Omega_r\,\Phi$ en supposant un induit infiniment divisé : beaucoup de sections décalées en angle, et la moyenne est faite sur les spires à un instant donné (\source{bib:henneaux}{Henneaux, 2025}, éq.~6.5 à 6.7, p.~160-161). Notre induit n’a qu’une section de $N = 290$ spires concentrées (collecteur à deux bandes de scotch de cuivre) : toutes les spires voient le même angle, donc le même flux. Nous ne pouvons pas moyenner sur les spires, et nous moyennons donc dans le temps sur un demi-tour. Cela suppose :
+\textbf{Hypothèses.} Le cours obtient $e = K\,\Omega_r\,\Phi$ en supposant un induit infiniment divisé : beaucoup de sections décalées en angle, et la moyenne est faite sur les spires à un instant donné (\source{bib:henneaux}{Henneaux, 2025}, éq.~6.5 à 6.7, p.~160-161). Notre induit n’a qu’une section de $N = 290$ spires concentrées (collecteur à deux bandes de scotch de cuivre) : toutes les spires voient le même angle, donc le même flux. Nous ne pouvons pas moyenner sur les spires, et nous moyennons donc dans le temps sur un demi-tour. Cela suppose :
 \begin{itemize}[nosep]
 \item $\omega$ constant pendant un tour : le couple pulse (deux zéros par tour), mais l’inertie du rotor limite la variation de vitesse à environ $\Delta\omega/\omega \approx 0{,}66\,C/(J\omega^2) \approx 3~\%$ (avec $J \approx 3\cdot 10^{-5}$~kg·m², $C \approx 0{,}02$~N·m, $\omega \approx 126$~rad/s) ;
 \item un champ $B$ uniforme entre les aimants (pour que $\varphi$ soit un sinus) ;
@@ -114,29 +114,29 @@ avec :
 \item \textbf{Champ uniforme (\hyperlink{hyp:H1}{H1}).} Nous prenons la valeur sur l’axe des aimants et la supposons identique sur toute la surface de la bobine.
 \end{itemize}
 
-\textbf{1. Taux de remplissage.}
+\textbf{Taux de remplissage.}
 \begin{itemize}[nosep]
 \item $S_{aimants} = 8\cdot(20\cdot 10) = 1600$~mm² : surface des 8 aimants de $20\times 10$~mm ;
 \item $S_{mur} = a_m b_m = 42\cdot 46 = 1932$~mm² : surface du mur.
 \end{itemize}
 \textbf{A.N.} : $\alpha = \dfrac{1600}{1932} \approx 0{,}828$.
 
-\textbf{2. Point de calcul.} La f.c.é.m. dépend du flux maximal $\Phi = BA$ dans une spire (annexe~\ref{ann_fem}). Ce flux est atteint quand la bobine se trouve dans le plan médian de l’entrefer, perpendiculaire au champ. Nous calculons donc le champ au centre :
+\textbf{Point de calcul.} La f.c.é.m. dépend du flux maximal $\Phi = BA$ dans une spire (annexe~\ref{ann_fem}). Ce flux est atteint quand la bobine se trouve dans le plan médian de l’entrefer, perpendiculaire au champ. Nous calculons donc le champ au centre :
 \[ x = \frac{\delta}{2} = 30\,\mathrm{mm} \]
 Ce point est aussi à $\delta - x = 30$~mm de l’autre mur, donc l’équation~\eqref{eq:bmoy} devient :
 \[ B = B_p(30\,\mathrm{mm}) + B_p(30\,\mathrm{mm}) = 2\,B_p(30\,\mathrm{mm}) \]
 
-\textbf{3. Premier terme.} Le rapport dans l’arctangente est sans unité : nous travaillons en millimètres. Avec $x = 30$~mm :
+\textbf{Premier terme.} Le rapport dans l’arctangente est sans unité : nous travaillons en millimètres. Avec $x = 30$~mm :
 \[ 4x^2 + a_m^2 + b_m^2 = 3600 + 1764 + 2116 = 7480\,\mathrm{mm^2} \qquad\Longrightarrow\qquad \sqrt{7480} \approx 86{,}49\,\mathrm{mm} \]
 \[ \frac{a_m b_m}{2x\sqrt{4x^2 + a_m^2 + b_m^2}} = \frac{1932}{60\cdot 86{,}49} \approx 0{,}3723 \qquad\Longrightarrow\qquad \arctan(0{,}3723) \approx 0{,}3564\,\mathrm{rad} \]
 
-\textbf{4. Second terme.} Même calcul avec $x + l_m = 35$~mm :
+\textbf{Second terme.} Même calcul avec $x + l_m = 35$~mm :
 \[ 4(x + l_m)^2 + a_m^2 + b_m^2 = 4900 + 3880 = 8780\,\mathrm{mm^2} \qquad\Longrightarrow\qquad \sqrt{8780} \approx 93{,}70\,\mathrm{mm} \]
 \[ \frac{a_m b_m}{2(x + l_m)\sqrt{4(x + l_m)^2 + a_m^2 + b_m^2}} = \frac{1932}{70\cdot 93{,}70} \approx 0{,}2946 \qquad\Longrightarrow\qquad \arctan(0{,}2946) \approx 0{,}2865\,\mathrm{rad} \]
 
-\textbf{5. Champ d’un mur.}
+\textbf{Champ d’un mur.}
 \[ B_p(30\,\mathrm{mm}) = \frac{0{,}828\cdot 1{,}3}{\pi}\,\bigl(0{,}3564 - 0{,}2865\bigr) \approx 0{,}3427\cdot 0{,}0700 \approx 0{,}0240\,\mathrm{T} \]
 
-\textbf{6. Champ des deux murs.}
+\textbf{Champ des deux murs.}
 \[ B_{th} = 2\cdot 0{,}0240 \approx 0{,}048\,\mathrm{T} \]
 Le champ théorique au centre de l’entrefer, sans culasse, vaut donc $B_{th} \approx 0{,}048$~T. Il est bien plus faible que $B_r = 1{,}3$~T, car le champ des aimants diminue fortement avec la distance : le centre de l’entrefer est à 30~mm de chaque mur.
