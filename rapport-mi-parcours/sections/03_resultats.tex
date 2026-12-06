@@ -193,7 +193,7 @@ Le frottement augmente avec la vitesse, ce qui va dans le sens du modèle, qui d
 \cellcolor[HTML]{D9E2F3}\textbf{Composant} & \cellcolor[HTML]{D9E2F3}\textbf{Matériau} & \cellcolor[HTML]{D9E2F3}\textbf{Fabrication (imprimé en 3D ou non)} & \cellcolor[HTML]{D9E2F3}\textbf{Justification du choix du matériau et de la méthode de fabrication} \\ \hline
 \endhead
 Bobinage de l’induit & Cuivre émaillé & Non & Très bonne conductivité électrique pour limiter les pertes par effet Joule (R · I²) \\ \hline
-Culasse (stator) & Acier (tube 70 mm, Bricorama) & Non &  \\ \hline
+Culasse (stator) & Acier (tube 70 mm, Bricorama) & Non & Nous avons choisi une culasse en acier pour pouvoir poser nos aimants proches les uns des autres sans qu’ils ne se happent et se cassent potentiellement. C’est une conséquence de notre choix de plusieurs aimants plutôt que deux grands, qui nous auraient évité de devoir prendre une culasse \\ \hline
 Balais & Laiton & Non & Alliage conducteur qui offre une bonne élasticité (effet ressort) et une bonne résistance à l’usure par frottement sur le collecteur \\ \hline
 Collecteur & Scotch de cuivre (2 bandes) sur moyeu en PLA & Moyeu : oui ; scotch : non & Assure le contact électrique tournant avec les balais grâce à la bonne conductivité du cuivre ; le scotch de cuivre se colle facilement sur le moyeu imprimé \\ \hline
 Arbre du rotor & Acier (tige filetée) & Non & Le plastique imprimé en 3D serait trop souple et risquerait de casser sous la tension de la poulie. L’acier garantit la solidité de l’arbre \\ \hline
@@ -201,7 +201,7 @@ Roulements à billes & Acier & Non & Réduisent considérablement les frottement
 Douille banane & Métal / Plastique isolant & Non & Permet de brancher facilement et de façon sécurisée l’alimentation \\ \hline
 Support du rotor et stator & Plastique & Oui & Permet de créer des formes sur mesure pour maintenir précisément les aimants, les roulements et les balais, tout en facilitant le montage/démontage rapide et la réutilisation des pièces \\ \hline
 Engrenages & Plastique & Oui & Permet d’adapter exactement le rapport de réduction et le diamètre de la poulie selon nos calculs mécaniques ; moins cher et plus rapidement modifiable en cas de besoin. Le poids de la charge reste suffisamment faible pour que le plastique résiste sans casser \\ \hline
-Aimants permanents (×20 achetés) & NdFeB N42, nickelé (Q-20-10-05-N, 20 × 10 × 5 mm) & Non & Bon rapport entre surface de contact et épaisseur \\ \hline
+Aimants permanents (×20 achetés) & NdFeB N42, nickelé (Q-20-10-05-N, 20 × 10 × 5 mm) & Non & Nous voulions avoir la plus grande surface d’aimants et la plus large pour le meilleur prix : ces aimants étaient de parfaits candidats \\ \hline
 \end{longtable}
 }
 \addtocounter{table}{-1} % tableau sans légende : ne compte pas dans la numérotation
@@ -295,7 +295,7 @@ Les mesures montrent les tendances attendues : le temps de levage diminue quand 
 
 \textbf{Limites.}
 \begin{itemize}[nosep]
-\item Notre outil ne prédit pour l’instant que la tension minimale de levage, et la sous-estime de 0,7 à 1,3~V.
+\item Notre outil ne prédit pour l’instant que la tension minimale de levage.
 \item Le temps de levage ne peut pas encore être prédit : l’hypothèse \hyperlink{hyp:H4}{H4} (enroulement sur une seule couche) n’est pas vérifiée, et $J$ n’est pas mesuré.
 \end{itemize}
 
