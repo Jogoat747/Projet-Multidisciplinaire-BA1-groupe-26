@@ -43,7 +43,7 @@ La figure~\ref{fig:ensemble} présente le prototype final. Les composants sont n
 N° & Composant & N° & Composant \\ \hline
 \multicolumn{2}{|l||}{\textit{Stator}} & \multicolumn{2}{l|}{\textit{Alimentation et commutation}} \\ \hline
 \numc{1} & Culasse en acier ($70\times70\times150$~mm) & \numc{11} & Collecteur (2~cm de diamètre) \\ \hline
-\numc{2} & Aimants NdFeB : 8 par côté, sur support en bois & \numc{12} & Lames en scotch de cuivre (1 et 2) \\ \hline
+\numc{2} & Aimants NdFeB : 8 par côté, sur support en bois & \numc{12} & Scotch de cuivre (1 et 2) \\ \hline
 \numc{3} & Flasque 1, côté collecteur (imprimée en PLA) & \numc{13} & Balais en laiton, 5~mm de largeur (1 et 2) \\ \hline
 \numc{4} & Roulements à billes (4 au total) & \numc{14} & Porte-balais (1 et 2) \\ \hline
 \multicolumn{2}{|l||}{\textit{Rotor}} & \numc{15} & Écrous M5 \\ \hline
@@ -111,7 +111,7 @@ N° & Composant & N° & Composant \\ \hline
 \fill[white, draw=black, line width=0.4pt] (0.040,0.655) circle (1.3pt);
 \draw[annot] (0.075,0.500) -- (-0.030,0.500) -- (-0.050,0.500) node[anchor=east, etiq] {Vis de fixation~\numc{9}};
 \fill[white, draw=black, line width=0.4pt] (0.075,0.500) circle (1.3pt);
-\draw[annot] (0.470,0.440) -- (-0.030,0.180) -- (-0.050,0.180) node[anchor=east, etiq] {Scotch~\numc{10}};
+\draw[annot] (0.470,0.440) -- (-0.030,0.180) -- (-0.050,0.180) node[anchor=east, etiq] {Scotch plastique~\numc{10}};
 \fill[white, draw=black, line width=0.4pt] (0.470,0.440) circle (1.3pt);
 \draw[annot] (0.720,0.720) -- (1.030,0.820) -- (1.050,0.820) node[anchor=west, etiq] {\numc{5}~Bobine (290 spires)};
 \fill[white, draw=black, line width=0.4pt] (0.720,0.720) circle (1.3pt);
@@ -125,7 +125,7 @@ N° & Composant & N° & Composant \\ \hline
 \end{tikzpicture}
 \caption{Rotor : bobine de 290 spires sur son support imprimé en PLA.}\label{fig:rotor}
 \end{figure}
-\item L’alimentation et la commutation se font par le collecteur et les balais (figure~\ref{fig:commutation}). Le collecteur \numc{11} est formé de deux lames de scotch de cuivre \numc{12} collées sur un moyeu imprimé fixé à l’arbre. Les deux balais \numc{13}, en feuille de laiton, frottent sur le collecteur et amènent le courant de la source vers la bobine en rotation. Leur force de rappel permet un contact permanent. À chaque demi-tour, chaque balai passe d’une lame du collecteur à l’autre et le courant s’inverse dans la bobine. Le couple conserve ainsi toujours le même sens, et la rotation se poursuit.
+\item L’alimentation et la commutation se font par le collecteur et les balais (figure~\ref{fig:commutation}). Le collecteur \numc{11} est formé de deux bandes de scotch de cuivre \numc{12} collées sur un moyeu imprimé fixé à l’arbre. Les deux balais \numc{13}, en feuille de laiton, frottent sur le collecteur et amènent le courant de la source vers la bobine en rotation. Leur force de rappel permet un contact permanent. À chaque demi-tour, chaque balai passe d’un scotch de cuivre à l’autre et le courant s’inverse dans la bobine. Le couple conserve ainsi toujours le même sens, et la rotation se poursuit.
 \begin{figure}[!htbp]\centering
 \begin{tikzpicture}
 \node[anchor=south west, inner sep=0] (ph) at (0,0) {\includegraphics[width=5.6cm]{img/prototype/commutation.jpg}};
@@ -137,11 +137,11 @@ N° & Composant & N° & Composant \\ \hline
 \fill[white, draw=black, line width=0.4pt] (0.180,0.670) circle (1.3pt);
 \draw[annot] (0.070,0.470) -- (-0.030,0.500) -- (-0.050,0.500) node[anchor=east, etiq] {Écrous M5~\numc{15}};
 \fill[white, draw=black, line width=0.4pt] (0.070,0.470) circle (1.3pt);
-\draw[annot] (0.420,0.440) -- (-0.030,0.340) -- (-0.050,0.340) node[anchor=east, etiq] {Lame 2~\numc{12}};
+\draw[annot] (0.420,0.440) -- (-0.030,0.340) -- (-0.050,0.340) node[anchor=east, etiq] {Scotch de cuivre 2~\numc{12}};
 \fill[white, draw=black, line width=0.4pt] (0.420,0.440) circle (1.3pt);
 \draw[annot] (0.495,0.710) -- (1.030,0.820) -- (1.050,0.820) node[anchor=west, etiq] {\numc{14}~Porte-balai 1};
 \fill[white, draw=black, line width=0.4pt] (0.495,0.710) circle (1.3pt);
-\draw[annot] (0.580,0.660) -- (1.030,0.690) -- (1.050,0.690) node[anchor=west, etiq] {\numc{12}~Lame 1};
+\draw[annot] (0.580,0.660) -- (1.030,0.690) -- (1.050,0.690) node[anchor=west, etiq] {\numc{12}~Scotch de cuivre 1};
 \fill[white, draw=black, line width=0.4pt] (0.580,0.660) circle (1.3pt);
 \draw[annot] (0.600,0.550) -- (1.030,0.560) -- (1.050,0.560) node[anchor=west, etiq] {\numc{11}~Collecteur};
 \fill[white, draw=black, line width=0.4pt] (0.600,0.550) circle (1.3pt);
