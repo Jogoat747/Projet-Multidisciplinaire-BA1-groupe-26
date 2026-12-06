@@ -2,36 +2,183 @@
 
 \subsection{Structure et fonctionnement du prototype}\label{sec_4_1}
 
+La figure~\ref{fig:ensemble} présente le prototype final. Les composants sont numérotés avec la même convention sur toutes les photos : stator (1 à 5), rotor (6 à 10), alimentation et commutation (11 à 16), transmission et support (17 à 20). Le tableau~\ref{tab:composants} donne la légende complète.
 
-% \captionof{figure}{}
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}
+\node[anchor=south west, inner sep=0] (ph) at (0,0) {\includegraphics[width=8cm]{img/prototype/ensemble.jpg}};
+\draw[line width=0.6pt] (ph.south west) rectangle (ph.north east);
+\begin{scope}[x={(ph.south east)}, y={(ph.north west)}]
+\draw[annot] (0.470,0.570) -- (-0.030,0.920) -- (-0.050,0.920) node[anchor=east, etiq] {Collecteur~\numc{11}};
+\fill[white, draw=black, line width=0.4pt] (0.470,0.570) circle (1.3pt);
+\draw[annot] (0.415,0.520) -- (-0.030,0.760) -- (-0.050,0.760) node[anchor=east, etiq] {Roulement 1~\numc{5}};
+\fill[white, draw=black, line width=0.4pt] (0.415,0.520) circle (1.3pt);
+\draw[annot] (0.470,0.500) -- (-0.030,0.600) -- (-0.050,0.600) node[anchor=east, etiq] {Flasque 1~\numc{4}};
+\fill[white, draw=black, line width=0.4pt] (0.470,0.500) circle (1.3pt);
+\draw[annot] (0.055,0.295) -- (-0.030,0.440) -- (-0.050,0.440) node[anchor=east, etiq] {Douille banane 2~\numc{16}};
+\fill[white, draw=black, line width=0.4pt] (0.055,0.295) circle (1.3pt);
+\draw[annot] (0.170,0.210) -- (-0.030,0.260) -- (-0.050,0.260) node[anchor=east, etiq] {Support en bois~\numc{20}};
+\fill[white, draw=black, line width=0.4pt] (0.170,0.210) circle (1.3pt);
+\draw[annot] (0.285,0.140) -- (-0.030,0.070) -- (-0.050,0.070) node[anchor=east, etiq] {Douille banane 1~\numc{16}};
+\fill[white, draw=black, line width=0.4pt] (0.285,0.140) circle (1.3pt);
+\draw[annot] (0.830,0.950) -- (1.030,0.960) -- (1.050,0.960) node[anchor=west, etiq] {\numc{18}~Engrenage 40 dents};
+\fill[white, draw=black, line width=0.4pt] (0.830,0.950) circle (1.3pt);
+\draw[annot] (0.775,0.925) -- (1.030,0.840) -- (1.050,0.840) node[anchor=west, etiq] {\numc{17}~Flasque 2};
+\fill[white, draw=black, line width=0.4pt] (0.775,0.925) circle (1.3pt);
+\draw[annot] (0.720,0.670) -- (1.030,0.680) -- (1.050,0.680) node[anchor=west, etiq] {\numc{1}~Culasse};
+\fill[white, draw=black, line width=0.4pt] (0.720,0.670) circle (1.3pt);
+\draw[annot] (0.555,0.610) -- (1.030,0.540) -- (1.050,0.540) node[anchor=west, etiq] {\numc{6}~Bobine};
+\fill[white, draw=black, line width=0.4pt] (0.555,0.610) circle (1.3pt);
+\draw[annot] (0.510,0.445) -- (1.030,0.380) -- (1.050,0.380) node[anchor=west, etiq] {\numc{15}~Connexion alimentation};
+\fill[white, draw=black, line width=0.4pt] (0.510,0.445) circle (1.3pt);
+\end{scope}
+\end{tikzpicture}
+\caption{Vue d’ensemble du moteur. Les douilles banane sont vissées à la plaque.}\label{fig:ensemble}
 
-% \begin{center}
-% \includegraphics[width=8.5cm]{img/ensemble.jpg}
-% \end{center}
-% \vspace{-8pt}
-% \captionof{figure}{}
-
-% \begin{center}
-% \includegraphics[width=5.5cm]{img/rotor.jpg}
-% \end{center}
-% \vspace{-8pt}
-% \captionof{figure}{}
-
-% \begin{center}
-% \includegraphics[width=4cm]{img/balais.jpg}
-% \end{center}
-% \vspace{-8pt}
-% \captionof{figure}{}
-
+\vspace{1.2em}
+\captionof{table}{Légende des composants. Chaque composant garde le même numéro sur toutes les photos.}\label{tab:composants}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}\begin{tabular}{|c|l||c|l|}
+\hline
+N° & Composant & N° & Composant \\ \hline
+\multicolumn{2}{|l||}{\textit{Stator}} & \multicolumn{2}{l|}{\textit{Alimentation et commutation}} \\ \hline
+\numc{1} & Culasse en acier ($70\times70\times150$~mm) & \numc{11} & Collecteur (2~cm de diamètre) \\ \hline
+\numc{2} & Aimants NdFeB $20\times10\times5$~mm (8 par côté) & \numc{12} & Scotch de cuivre (1 et 2) \\ \hline
+\numc{3} & Supports des aimants en bois ($50\times60$~mm) & \numc{13} & Balais en laiton, 5~mm de largeur (1 et 2) \\ \hline
+\numc{4} & Flasque 1, côté collecteur (imprimée en PLA) & \numc{14} & Porte-balais (1 et 2) \\ \hline
+\numc{5} & Roulements à billes (4 au total) & \numc{15} & Connexion à l’alimentation \\ \hline
+\multicolumn{2}{|l||}{\textit{Rotor}} & \numc{16} & Douilles banane (1 et 2), vissées à la plaque \\ \hline
+\numc{6} & \begin{tabular}[t]{@{}l@{}}Bobine de 290 spires, fil de cuivre de 0,35~mm\\(0,39~mm émail compris)\end{tabular} & \multicolumn{2}{l|}{\textit{Transmission et support}} \\ \hline
+\numc{7} & \begin{tabular}[t]{@{}l@{}}Support de bobine imprimé en PLA (rayon 25~mm,\\rigole de $45\times10\times60$~mm)\end{tabular} & \numc{17} & Flasque 2, côté transmission (PLA) \\ \hline
+\numc{8} & Arbre moteur : tige filetée de 5~mm de diamètre & \numc{18} & Engrenage de 40 dents \\ \hline
+\numc{9} & Écrous M5 de fixation & \numc{19} & Arbre de sortie \\ \hline
+\numc{10} & Scotch plastique de maintien des spires & \numc{20} & Support du moteur en bois \\ \hline
+\end{tabular}}
+\end{figure}
 
 \begin{itemize}
 \item Le prototype est un moteur à courant continu à aimants permanents, conçu pour soulever une charge via des engrenages. Il se compose d’un stator fixe et d’un rotor mobile.
-\item Le stator crée le champ magnétique. Il est formé d’une culasse carrée en acier (1). Sur deux côtés opposés sont fixés deux murs d’aimants permanents (2), orientés avec des pôles opposés face à face. Les aimants produisent un champ B dans l’entrefer central. Après quelques recherches, nous nous sommes rendu compte que la culasse en acier referme le circuit magnétique : elle canalise le flux d’un aimant à l’autre, ce qui renforce le champ dans l’entrefer et limite les fuites vers l’extérieur. À défaut de savoir calculer cet effet à l’avance, nous avons évalué son impact après coup.
-\item Le rotor est constitué d’une bobine rectangulaire de 300 spires (3), montée sur un arbre en acier (tige filetée) (4) guidé par des roulements (5) qui limitent les frottements. La bobine est placée dans l’entrefer. Lorsqu’elle est parcourue par un courant I, chacune de ses deux longueurs subit une force de Laplace F = NIℓB. Ces deux forces sont de sens opposés de part et d’autre de l’axe : elles forment un couple qui fait tourner la bobine.
-\item L’alimentation et la commutation se font par le collecteur et les balais. Le collecteur (6) est formé de deux lames de scotch de cuivre collées sur un moyeu imprimé fixé à l’arbre. Les deux balais (7), en feuille de laiton, frottent sur le collecteur et amènent le courant de la source vers la bobine en rotation. Leur force de rappel permet un contact permanent. À chaque demi-tour, chaque balai passe d’une lame du collecteur à l’autre et le courant s’inverse dans la bobine. Le couple conserve ainsi toujours le même sens, et la rotation se poursuit.
-\item La transmission est assurée par un train d’engrenages (8) relié à l’arbre. Le moteur tourne vite avec un couple faible : les engrenages réduisent la vitesse et multiplient le couple, ce qui permet de soulever la charge.
+\item Le stator crée le champ magnétique (figure~\ref{fig:stator}). Il est formé d’une culasse carrée en acier \numc{1}. Sur deux côtés opposés sont fixés deux murs d’aimants permanents \numc{2}, orientés avec des pôles opposés face à face. Les aimants produisent un champ B dans l’entrefer central. Après quelques recherches, nous nous sommes rendu compte que la culasse en acier referme le circuit magnétique : elle canalise le flux d’un aimant à l’autre, ce qui renforce le champ dans l’entrefer et limite les fuites vers l’extérieur. À défaut de savoir calculer cet effet à l’avance, nous avons évalué son impact après coup.
+\begin{figure}[!htbp]\centering
+\begin{tabular}{@{}c@{\hspace{0.6cm}}c@{}}
+\begin{tikzpicture}
+\node[anchor=south west, inner sep=0] (ph) at (0,0) {\includegraphics[width=2.6cm]{img/prototype/culasse.jpg}};
+\draw[line width=0.6pt] (ph.south west) rectangle (ph.north east);
+\begin{scope}[x={(ph.south east)}, y={(ph.north west)}]
+\draw[annot] (0.700,0.550) -- (1.030,0.550) -- (1.050,0.550) node[anchor=west, etiq] {\numc{1}~Culasse};
+\fill[white, draw=black, line width=0.4pt] (0.700,0.550) circle (1.3pt);
+\end{scope}
+\end{tikzpicture} & \begin{tikzpicture}
+\node[anchor=south west, inner sep=0] (ph) at (0,0) {\includegraphics[width=4.6cm]{img/prototype/stator.jpg}};
+\draw[line width=0.6pt] (ph.south west) rectangle (ph.north east);
+\begin{scope}[x={(ph.south east)}, y={(ph.north west)}]
+\draw[annot] (0.450,0.750) -- (-0.030,0.920) -- (-0.050,0.920) node[anchor=east, etiq] {Support PLA~\numc{7}};
+\fill[white, draw=black, line width=0.4pt] (0.450,0.750) circle (1.3pt);
+\draw[annot] (0.200,0.680) -- (-0.030,0.780) -- (-0.050,0.780) node[anchor=east, etiq] {Aimants~\numc{2}};
+\fill[white, draw=black, line width=0.4pt] (0.200,0.680) circle (1.3pt);
+\draw[annot] (0.140,0.580) -- (-0.030,0.640) -- (-0.050,0.640) node[anchor=east, etiq] {Support des aimants~\numc{3}};
+\fill[white, draw=black, line width=0.4pt] (0.140,0.580) circle (1.3pt);
+\draw[annot] (0.360,0.600) -- (-0.030,0.500) -- (-0.050,0.500) node[anchor=east, etiq] {Balai 2~\numc{13}};
+\fill[white, draw=black, line width=0.4pt] (0.360,0.600) circle (1.3pt);
+\draw[annot] (0.430,0.390) -- (-0.030,0.350) -- (-0.050,0.350) node[anchor=east, etiq] {Roulement 1~\numc{5}};
+\fill[white, draw=black, line width=0.4pt] (0.430,0.390) circle (1.3pt);
+\draw[annot] (0.530,0.220) -- (-0.030,0.180) -- (-0.050,0.180) node[anchor=east, etiq] {Arbre~\numc{8}};
+\fill[white, draw=black, line width=0.4pt] (0.530,0.220) circle (1.3pt);
+\draw[annot] (0.850,0.900) -- (1.030,0.950) -- (1.050,0.950) node[anchor=west, etiq] {\numc{1}~Culasse};
+\fill[white, draw=black, line width=0.4pt] (0.850,0.900) circle (1.3pt);
+\draw[annot] (0.660,0.710) -- (1.030,0.810) -- (1.050,0.810) node[anchor=west, etiq] {\numc{6}~Bobine};
+\fill[white, draw=black, line width=0.4pt] (0.660,0.710) circle (1.3pt);
+\draw[annot] (0.790,0.650) -- (1.030,0.680) -- (1.050,0.680) node[anchor=west, etiq] {\numc{2}~Aimants};
+\fill[white, draw=black, line width=0.4pt] (0.790,0.650) circle (1.3pt);
+\draw[annot] (0.640,0.620) -- (1.030,0.560) -- (1.050,0.560) node[anchor=west, etiq] {\numc{13}~Balai 1};
+\fill[white, draw=black, line width=0.4pt] (0.640,0.620) circle (1.3pt);
+\draw[annot] (0.520,0.570) -- (1.030,0.440) -- (1.050,0.440) node[anchor=west, etiq] {\numc{11}~Collecteur};
+\fill[white, draw=black, line width=0.4pt] (0.520,0.570) circle (1.3pt);
+\draw[annot] (0.750,0.400) -- (1.030,0.300) -- (1.050,0.300) node[anchor=west, etiq] {\numc{4}~Flasque 1};
+\fill[white, draw=black, line width=0.4pt] (0.750,0.400) circle (1.3pt);
+\end{scope}
+\end{tikzpicture} \\[2pt]
+{\small (a) culasse seule} & {\small (b) stator monté, flasque 1 au premier plan}
+\end{tabular}
+\caption{Stator : culasse en acier et murs d’aimants. La bobine du rotor est visible dans l’entrefer.}\label{fig:stator}
+\end{figure}
+\item Le rotor est constitué d’une bobine rectangulaire de 290 spires \numc{6} (figure~\ref{fig:rotor}), montée sur un arbre en acier (tige filetée) \numc{8} guidé par des roulements \numc{5} qui limitent les frottements. La bobine est placée dans l’entrefer. Lorsqu’elle est parcourue par un courant I, chacune de ses deux longueurs subit une force de Laplace F = NIℓB. Ces deux forces sont de sens opposés de part et d’autre de l’axe : elles forment un couple qui fait tourner la bobine.
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}
+\node[anchor=south west, inner sep=0] (ph) at (0,0) {\includegraphics[width=6.8cm]{img/prototype/rotor.jpg}};
+\draw[line width=0.6pt] (ph.south west) rectangle (ph.north east);
+\begin{scope}[x={(ph.south east)}, y={(ph.north west)}]
+\draw[annot] (0.040,0.655) -- (-0.030,0.750) -- (-0.050,0.750) node[anchor=east, etiq] {Arbre~\numc{8}};
+\fill[white, draw=black, line width=0.4pt] (0.040,0.655) circle (1.3pt);
+\draw[annot] (0.470,0.440) -- (-0.030,0.180) -- (-0.050,0.180) node[anchor=east, etiq] {Scotch plastique~\numc{10}};
+\fill[white, draw=black, line width=0.4pt] (0.470,0.440) circle (1.3pt);
+\draw[annot] (0.720,0.720) -- (1.030,0.820) -- (1.050,0.820) node[anchor=west, etiq] {\numc{6}~Bobine (290 spires)};
+\fill[white, draw=black, line width=0.4pt] (0.720,0.720) circle (1.3pt);
+\draw[annot] (0.450,0.580) -- (1.030,0.620) -- (1.050,0.620) node[anchor=west, etiq] {\numc{7}~Support PLA};
+\fill[white, draw=black, line width=0.4pt] (0.450,0.580) circle (1.3pt);
+\draw[annot] (0.900,0.410) -- (1.030,0.440) -- (1.050,0.440) node[anchor=west, etiq] {\numc{9}~Écrou M5};
+\fill[white, draw=black, line width=0.4pt] (0.900,0.410) circle (1.3pt);
+\end{scope}
+\end{tikzpicture}
+\caption{Rotor : bobine de 290 spires sur son support imprimé en PLA.}\label{fig:rotor}
+\end{figure}
+\item L’alimentation et la commutation se font par le collecteur et les balais (figure~\ref{fig:commutation}). Le collecteur \numc{11} est formé de deux bandes de scotch de cuivre \numc{12} collées sur un moyeu imprimé fixé à l’arbre. Les deux balais \numc{13}, en feuille de laiton, frottent sur le collecteur et amènent le courant de la source vers la bobine en rotation. Leur force de rappel permet un contact permanent. À chaque demi-tour, chaque balai passe d’un scotch de cuivre à l’autre et le courant s’inverse dans la bobine. Le couple conserve ainsi toujours le même sens, et la rotation se poursuit.
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}
+\node[anchor=south west, inner sep=0] (ph) at (0,0) {\includegraphics[width=5.6cm]{img/prototype/commutation.jpg}};
+\draw[line width=0.6pt] (ph.south west) rectangle (ph.north east);
+\begin{scope}[x={(ph.south east)}, y={(ph.north west)}]
+\draw[annot] (0.400,0.760) -- (-0.030,0.860) -- (-0.050,0.860) node[anchor=east, etiq] {Balai 1~\numc{13}};
+\fill[white, draw=black, line width=0.4pt] (0.400,0.760) circle (1.3pt);
+\draw[annot] (0.180,0.670) -- (-0.030,0.680) -- (-0.050,0.680) node[anchor=east, etiq] {Flasque 1~\numc{4}};
+\fill[white, draw=black, line width=0.4pt] (0.180,0.670) circle (1.3pt);
+\draw[annot] (0.070,0.470) -- (-0.030,0.500) -- (-0.050,0.500) node[anchor=east, etiq] {Écrous M5~\numc{9}};
+\fill[white, draw=black, line width=0.4pt] (0.070,0.470) circle (1.3pt);
+\draw[annot] (0.420,0.440) -- (-0.030,0.340) -- (-0.050,0.340) node[anchor=east, etiq] {Scotch de cuivre 2~\numc{12}};
+\fill[white, draw=black, line width=0.4pt] (0.420,0.440) circle (1.3pt);
+\draw[annot] (0.495,0.710) -- (1.030,0.820) -- (1.050,0.820) node[anchor=west, etiq] {\numc{14}~Porte-balai 1};
+\fill[white, draw=black, line width=0.4pt] (0.495,0.710) circle (1.3pt);
+\draw[annot] (0.580,0.660) -- (1.030,0.690) -- (1.050,0.690) node[anchor=west, etiq] {\numc{12}~Scotch de cuivre 1};
+\fill[white, draw=black, line width=0.4pt] (0.580,0.660) circle (1.3pt);
+\draw[annot] (0.600,0.550) -- (1.030,0.560) -- (1.050,0.560) node[anchor=west, etiq] {\numc{11}~Collecteur};
+\fill[white, draw=black, line width=0.4pt] (0.600,0.550) circle (1.3pt);
+\draw[annot] (0.460,0.375) -- (1.030,0.430) -- (1.050,0.430) node[anchor=west, etiq] {\numc{13}~Balai 2};
+\fill[white, draw=black, line width=0.4pt] (0.460,0.375) circle (1.3pt);
+\draw[annot] (0.520,0.280) -- (1.030,0.300) -- (1.050,0.300) node[anchor=west, etiq] {\numc{14}~Porte-balai 2};
+\fill[white, draw=black, line width=0.4pt] (0.520,0.280) circle (1.3pt);
+\draw[annot] (0.500,0.160) -- (1.030,0.160) -- (1.050,0.160) node[anchor=west, etiq] {\numc{15}~Connexion alimentation};
+\fill[white, draw=black, line width=0.4pt] (0.500,0.160) circle (1.3pt);
+\end{scope}
+\end{tikzpicture}
+\caption{Alimentation et commutation : collecteur, balais et porte-balais, connexion à l’alimentation.}\label{fig:commutation}
+\end{figure}
+\item La transmission est assurée par un train d’engrenages \numc{18} relié à l’arbre (figure~\ref{fig:transmission}). Le moteur tourne vite avec un couple faible : les engrenages réduisent la vitesse et multiplient le couple, ce qui permet de soulever la charge.
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}
+\node[anchor=south west, inner sep=0] (ph) at (0,0) {\includegraphics[width=5.8cm]{img/prototype/transmission.jpg}};
+\draw[line width=0.6pt] (ph.south west) rectangle (ph.north east);
+\begin{scope}[x={(ph.south east)}, y={(ph.north west)}]
+\draw[annot] (0.150,0.750) -- (-0.030,0.750) -- (-0.050,0.750) node[anchor=east, etiq] {Culasse~\numc{1}};
+\fill[white, draw=black, line width=0.4pt] (0.150,0.750) circle (1.3pt);
+\draw[annot] (0.320,0.350) -- (-0.030,0.380) -- (-0.050,0.380) node[anchor=east, etiq] {Flasque 2~\numc{17}};
+\fill[white, draw=black, line width=0.4pt] (0.320,0.350) circle (1.3pt);
+\draw[annot] (0.550,0.100) -- (-0.030,0.120) -- (-0.050,0.120) node[anchor=east, etiq] {Support en bois~\numc{20}};
+\fill[white, draw=black, line width=0.4pt] (0.550,0.100) circle (1.3pt);
+\draw[annot] (0.470,0.600) -- (1.030,0.840) -- (1.050,0.840) node[anchor=west, etiq] {\numc{5}~Roulements 3 et 4};
+\fill[white, draw=black, line width=0.4pt] (0.470,0.600) circle (1.3pt);
+\draw[annot] (0.640,0.550) -- (1.030,0.680) -- (1.050,0.680) node[anchor=west, etiq] {\numc{18}~Engrenage 40 dents};
+\fill[white, draw=black, line width=0.4pt] (0.640,0.550) circle (1.3pt);
+\draw[annot] (0.850,0.405) -- (1.030,0.520) -- (1.050,0.520) node[anchor=west, etiq] {\numc{9}~Écrou M5};
+\fill[white, draw=black, line width=0.4pt] (0.850,0.405) circle (1.3pt);
+\draw[annot] (0.940,0.360) -- (1.030,0.380) -- (1.050,0.380) node[anchor=west, etiq] {\numc{19}~Arbre de sortie};
+\fill[white, draw=black, line width=0.4pt] (0.940,0.360) circle (1.3pt);
+\end{scope}
+\end{tikzpicture}
+\caption{Transmission : engrenage de 40 dents et arbre de sortie, sur lequel s’enroule le fil de levage.}\label{fig:transmission}
+\end{figure}
 \end{itemize}
 
+\FloatBarrier
 \textbf{Limites :}
 
 \begin{itemize}
@@ -40,7 +187,21 @@
 \end{itemize}
 \subsection{Pièce critique et démontabilité}\label{sec_4_2}
 
-Les pièces les plus critiques sont les balais car ils font le lien entre les fils fixes et la partie qui tourne en frottant en permanence. S’ils appuient trop fort, le frottement devient trop important et bloque le moteur. S’ils n’appuient pas assez, le contact se fait mal, le courant passe de façon irrégulière et le moteur s’arrête ou perd de la puissance. C’est pourquoi il faut pouvoir les régler et les démonter facilement si besoin.
+Pour faciliter la maintenance, nous avons choisi de ne pas utiliser de colle : toutes les pièces sont assemblées par vis et écrous, ce qui les rend démontables et remplaçables facilement. La pièce critique de notre moteur est le collecteur, et plus précisément le ruban adhésif de cuivre qui forme ses lames. Il s’use par frottement contre les balais et doit être changé avec le temps. Son remplacement se fait en trois étapes :
+\begin{enumerate}
+\item dévisser les vis du flasque ;
+\item desserrer les écrous qui bloquent le collecteur sur l’arbre ;
+\item retirer le collecteur pour en changer le ruban de cuivre.
+\end{enumerate}
+Le remontage se fait dans l’ordre inverse.
 
 
 \subsection{Codes}\label{sec_4_3}
+
+\textbf{Simulation.} Ce code a pour but de prédire le temps de levage et la tension à partir de différents paramètres. Ce code prend en entrée ce que l'utilisateur souhaite prédire, la masse à soulever, la hauteur et la tension ou le temps voulu. Afin de calculer le temps de levage, nous utilisons le couple résistant, nous vérifions que la tension est assez élevée pour soulever la charge puis nous calculons l'inertie, t0, tau et delta, qui permettent de trouver le temps total de levage.
+
+Pour calculer la tension nécessaire nous commençons par calculer la tension minimale pour soulever la charge. Puis nous vérifions si la charge peut être soulevée par au moins 10V. La tension minimale est ensuite déterminée par dichotomie. Le code est reproduit en \lien{ann_code_simu}{annexe~\ref*{ann_code_simu}}.
+
+\textbf{Plot.} Nous avons créé un graphique de la vitesse angulaire et de la hauteur en fonction du temps. Ce graphique a pour but de visualiser nos modèles et de vérifier plus aisément les résultats de nos expériences.
+
+Ce code utilise les librairies matplotlib et numpy. Nous utilisons la fonction numpy.linspace(début,fin,intervalle) afin de générer un tableau de nombres correspondant à nos différentes valeurs de temps. Nous calculons ensuite $\omega(t)$ à partir de ces valeurs. La hauteur en fonction du temps est calculée grâce à la vitesse angulaire. Nous avons ensuite généré des graphiques (plots) avec ces variables. Le code est reproduit en \lien{ann_code_plot}{annexe~\ref*{ann_code_plot}}.

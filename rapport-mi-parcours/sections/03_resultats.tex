@@ -1,15 +1,68 @@
 \section{Présentation des résultats clés}\label{sec_3}
 
+\subsection{Dimensionnement du rotor et du bobinage}\label{res_dim}
+
+La culasse mesure 70 × 70 × 150 mm. Nos aimants ont une épaisseur de 5 mm : l’entrefer vaut donc $\delta = 70 - 2\cdot 5 = 60$~mm.
+
+Nous cherchons à maximiser le couple, tout en limitant la vitesse, pour rester dans le cahier des charges. D’après l’éq.~\eqref{eq:b4}, le couple moyen $C_m = kI$ augmente avec $k$ ; d’après l’éq.~\eqref{eq:b2}, $k$ est directement proportionnel au rayon $r$ de la bobine. Nous prenons donc le plus grand rayon possible. Par sécurité, nous laissons un jeu de 5 mm de chaque côté : il reste $60 - 2\cdot 5 = 50$~mm, soit un rotor de 25 mm de rayon.
+
+\textbf{Place occupée par le bobinage.} Chaque fil mesure 0,39 mm de diamètre, émail compris, soit une section de $\pi\cdot 0{,}39^2/4 \approx 0{,}12$~mm². Pour 300 spires, cela représente environ 36 mm². Mais, rangés côte à côte, les fils ne remplissent pas tout l’espace : chacun occupe en pratique un carré de $0{,}39 \times 0{,}39 \approx 0{,}152$~mm², soit environ 46 mm² pour 300 fils. Comme le bobinage est fait à la main, il y a forcément une marge d’erreur : c’est pourquoi nous avons prévu un logement de 10 × 6 mm (60 mm²) pour accueillir la bobine. Nous n’avons pu y mettre que 290 spires, ce qui montre que notre marge de sécurité était raisonnable.
+
+\textbf{Rayon moyen et longueur active.} Les spires occupent l’espace compris entre 19 et 25 mm de l’axe. Pour le rayon de l’éq.~\eqref{eq:b2}, nous prenons donc la moyenne : $r = (25 + 19)/2 = 22$~mm, soit une largeur de bobine $w = 2r = 44$~mm. Avec le support des aimants en bois, les aimants occupent une longueur d’environ 45 mm : nous avons donc choisi une longueur active $\ell = 45$~mm.
+
+En résumé, notre rotor est caractérisé par :
+\[ \boxed{N = 290, \qquad r = 22\,\mathrm{mm}, \qquad w = 44\,\mathrm{mm}, \qquad \ell = 45\,\mathrm{mm}} \]
 
 \subsection{Induction dans l’entrefer et dimensionnement du rotor}\label{res_rotor}
 
+Nous savons que la constante du moteur dépend du champ vu par la bobine (éq.~\eqref{eq:b4}) :
+\[ k = \frac{2}{\pi}\,N A B \qquad \text{avec} \qquad A = 2 r \ell \]
+avec $N = 290$ spires, $r = 22$~mm et $\ell = 45$~mm (section~\ref{res_dim}), et $B$ le champ dans l’entrefer, calculé avec les équations~\eqref{eq:bpole} et~\eqref{eq:bmoy}, sans la culasse (\hyperlink{hyp:H1}{H1}).
 
+\textbf{A.N.} : $k_{th} = \frac{2}{\pi}\cdot 290\cdot(2\cdot 0{,}022\cdot 0{,}045)\cdot B_{th} = 0{,}3655\,B_{th}$.
 
+Au centre de l’entrefer ($x = \delta/2 = 30$~mm, taux de remplissage $\alpha = 0{,}828$, $B_r = 1{,}3$~T), l’équation~\eqref{eq:bmoy} donne :
+\[ \boxed{B_{th} \approx 0{,}048\,\mathrm{T}} \qquad \Longrightarrow \qquad \boxed{k_{th} = 0{,}3655\cdot 0{,}048 \approx 0{,}0175\,\mathrm{V\cdot s/rad}} \]
+C’est la valeur que prévoit notre modèle sans culasse ; nous la comparons au $k$ mesuré en section~\ref{res_k}.
+{\par\hfill\small\itshape\lien{ann_bth}{\textcolor{titre}{$\triangleright$ Démonstration de $B_{th}$ : annexe~\ref*{ann_bth}}}\par}
 
-
-
+\needspace{0.5\textheight}
 \subsection{Couple et vitesse requis pour le levage}\label{res_meca}
 
+\begin{figure}[H]\centering
+\begin{tikzpicture}[>={Stealth[length=1.6mm,width=1.2mm]},
+  arbre/.style={draw, thick, fill=white},
+  rot/.style={->, semithick},
+  force/.style={->, semithick},
+  lab/.style={font=\small}]
+% ---- arbre de sortie (haut)
+\draw[arbre] (0,-0.07) rectangle (6.6,0.07);
+\draw[arbre] (1.9,-1.52) rectangle (2.15,1.52);            % grand engrenage (vu de profil)
+\node[lab, above] at (2.03,1.52) {grand engrenage};
+\draw[arbre] (5.95,-0.14) rectangle (6.6,0.14);
+\node[lab, above] at (6.28,0.14) {tambour};
+% ---- arbre moteur (bas)
+\draw[arbre] (-1.2,-1.97) rectangle (2.6,-1.83);
+\draw[arbre] (1.9,-2.28) rectangle (2.15,-1.52);           % pignon
+\node[lab, below] at (2.03,-2.28) {pignon};
+\draw[arbre] (-2.6,-2.5) rectangle (-1.2,-1.3);
+\node[lab] at (-1.9,-1.9) {moteur};
+% ---- corde et charge
+\draw[thin] (6.3,-0.14) -- (6.3,-3.3);
+\draw[thick] (5.85,-4.2) rectangle (6.75,-3.3);
+\fill (6.3,-3.75) circle (1pt);
+% ---- rotations et couples
+\rotp{-0.6}{-1.9}  \node[lab, above] at (-0.6,-1.55) {$C_m,\ \omega$};
+\rotm{1.0}{-1.9}   \node[lab, above] at (1.0,-1.55) {$C_{ch}$};
+\rotm{1.0}{0}      \node[lab, above] at (1.0,0.35) {$\omega_t$};
+\rotp{4.9}{0}      \node[lab, above] at (4.9,0.35) {$C_t$};
+% ---- forces sur la charge
+\draw[force] (6.3,-3.3) -- (6.3,-2.5) node[right, lab] {$\vec{T}$};
+\draw[force] (6.3,-3.75) -- (6.3,-4.8) node[right, lab] {$m\vec{g}$};
+\end{tikzpicture}
+\caption{Diagramme du corps libre du système de levage. Le moteur applique le couple $C_m$ sur l'arbre moteur, qui tourne à la vitesse $\omega$. Le pignon entraîne le grand engrenage (rapport $\gamma$) : l'arbre de sortie tourne en sens inverse, à $\omega_t = \omega/\gamma$. La corde s'enroule sur le tambour et soulève la charge, soumise à la tension $\vec{T}$ et à son poids $m\vec{g}$. La charge exerce sur le tambour le couple résistant $C_t = T\,r_t$, ramené sur l'arbre moteur en $C_{ch} = C_t/(\gamma\eta)$ (éq.~\eqref{eq:ct}) ; à vitesse constante, $T = mg$.}
+\label{fig:dcl}
+\end{figure}
 
 Avec \textit{m} = 0,15 kg, \textit{r}\textsubscript{\textit{t}} = 0,0025 m (rayon de l’arbre de sortie, 2,5 mm) et \textit{g} = 9,81 m·s⁻², nous avons (éq.~\eqref{eq:ct}) :
 
@@ -17,7 +70,7 @@ Avec \textit{m} = 0,15 kg, \textit{r}\textsubscript{\textit{t}} = 0,0025 m (rayo
 
 Nous avons choisi un réducteur de rapport 1/4 : un pignon de 10 dents sur l’arbre du moteur et une roue de 40 dents sur le tambour (éq.~\eqref{eq:red}) :
 
-\[ \gamma  = \frac{40}{10} =4 \]
+\[ \boxed{\gamma  = \frac{40}{10} =4} \]
 
 Le moteur tourne donc 4 fois plus vite que le tambour : \textit{ω} = 4 \textit{ω}\textsubscript{\textit{t}}.
 
@@ -29,7 +82,7 @@ Ce que le réducteur fait gagner en couple, il le fait perdre en vitesse : le mo
 
 Avec η = 0,7 (éq.~\eqref{eq:ct}) :
 
-\[ {C}_{ch} = \frac{{C}_{t}}{4\eta } = \frac{3{,}68}{4\cdot 0{,}7} \approx 1{,}31\,\mathrm{mN}\cdot \mathrm{m} \]
+\[ \boxed{{C}_{ch} = \frac{{C}_{t}}{4\eta } = \frac{3{,}68}{4\cdot 0{,}7} \approx 1{,}31\,\mathrm{mN}\cdot \mathrm{m}} \]
 
 C’est cette valeur que le moteur doit pouvoir fournir en régime permanent. Elle est plus grande que le cas sans pertes, car le moteur doit aussi compenser les frottements.
 
@@ -47,44 +100,126 @@ Le tambour tourne 4 fois moins vite :
 
 Pour monter la masse d’une hauteur \textit{h} = 0,5 m à vitesse constante (éq.~\eqref{eq:tl}) :
 
-\[ {t}_{l} = \frac{h}{v} = \frac{0{,}5}{0{,}098} \approx 5{,}1\,\mathrm{s} \]
+\[ \boxed{{t}_{l} = \frac{h}{v} = \frac{0{,}5}{0{,}098} \approx 5{,}1\,\mathrm{s}} \]
 
 Comme nous avons négligé la phase d’accélération, cette durée est un minimum : en pratique, la montée est un peu plus longue.
 
 \textbf{Vérification par la puissance} :
 
-\[ {P}_{t} = {C}_{t} {\omega }_{t} = m g v =0{,}15\cdot 9{,}81\cdot 0{,}098\approx 0{,}14\,\mathrm{W} \]
+\[ \boxed{{P}_{t} = {C}_{t} {\omega }_{t} = m g v =0{,}15\cdot 9{,}81\cdot 0{,}098\approx 0{,}14\,\mathrm{W}} \]
 
 Le moteur doit fournir \textit{P}\textsubscript{\textit{m}} = \textit{C}\textsubscript{\textit{ch}}\textit{ω} = 1,31·10⁻³ · 157,1 ≈ 0,21 W, et nous retrouvons bien \textit{P}\textsubscript{\textit{t}} = η \textit{P}\textsubscript{\textit{m}} = 0,7 · 0,21 ≈ 0,14 W. Les deux calculs sont cohérents.
 
-\subsection{Dimensionnement du rotor et du bobinage}\label{res_dim}
+\subsection{Détermination expérimentale de la constante $k$}\label{res_k}
 
-La culasse mesure 70 × 70 × 150 mm. Nos aimants ont une épaisseur de 5 mm : l’entrefer vaut donc $\delta = 70 - 2\cdot 5 = 60$~mm.
+\textbf{Résistance et chute aux balais (rotor bloqué).} Nous savons que l’équation électrique s’écrit (éq.~\eqref{eq:b10}) :
+\[ U = R\,I + \Delta V_b + k\,\omega \]
+Pour trouver $k$, il faut d’abord connaître $R$ et $\Delta V_b$. Nous avons donc bloqué le rotor ($\omega = 0$, pas de f.c.é.m.) et relevé le courant $I$ pour des tensions de 0,3 à 4~V. L’équation devient $U = R\,I + \Delta V_b$ : une droite dont la pente est $R$ et l’ordonnée à l’origine $\Delta V_b$.
 
-Nous cherchons à maximiser le couple, tout en limitant la vitesse, pour rester dans le cahier des charges. D’après l’éq.~\eqref{eq:b4}, le couple moyen $C_m = kI$ augmente avec $k$ ; d’après l’éq.~\eqref{eq:b2}, $k$ est directement proportionnel au rayon $r$ de la bobine. Nous prenons donc le plus grand rayon possible. Par sécurité, nous laissons un jeu de 5 mm de chaque côté : il reste $60 - 2\cdot 5 = 50$~mm, soit un rotor de 25 mm de rayon.
+\begin{table}[!htbp]\centering
+\caption{Essai du rotor bloqué : courant mesuré pour chaque tension.}\label{tab:bloque}
+{\small
+\begin{tabular}{|c|c||c|c||c|c|}
+\hline
+\rowcolor[HTML]{D9E2F3}$I$ (A) & $U$ (V) & $I$ (A) & $U$ (V) & $I$ (A) & $U$ (V) \\ \hline
+0,030 & 0,30 & 0,159 & 1,40 & 0,321 & 2,80 \\ \hline
+0,065 & 0,60 & 0,183 & 1,60 & 0,346 & 3,00 \\ \hline
+0,089 & 0,80 & 0,206 & 1,80 & 0,404 & 3,50 \\ \hline
+0,113 & 1,00 & 0,252 & 2,20 & 0,439 & 3,80 \\ \hline
+0,136 & 1,20 & 0,299 & 2,60 & 0,460 & 4,00 \\ \hline
+\end{tabular}}
+\end{table}
 
-\textbf{Place occupée par le bobinage.} Chaque fil mesure 0,39 mm de diamètre, émail compris, soit une section de $\pi\cdot 0{,}39^2/4 \approx 0{,}12$~mm². Pour 300 spires, cela représente environ 36 mm². Mais, rangés côte à côte, les fils ne remplissent pas tout l’espace : chacun occupe en pratique un carré de $0{,}39 \times 0{,}39 \approx 0{,}152$~mm², soit environ 46 mm² pour 300 fils. Comme le bobinage est fait à la main, il y a forcément une marge d’erreur : c’est pourquoi nous avons prévu un logement de 10 × 6 mm (60 mm²) pour accueillir la bobine. Nous n’avons pu y mettre que 290 spires, ce qui montre que notre marge de sécurité était raisonnable.
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=12cm, height=7.5cm, xlabel={$I$ (A)}, ylabel={$U$ (V)}, xmin=0, xmax=0.5, ymin=0, ymax=4.5,
+  grid=major, grid style={gray!25}, legend pos=north west, legend cell align=left,
+  x tick label style={/pgf/number format/.cd, use comma, fixed, precision=2},
+  y tick label style={/pgf/number format/.cd, use comma}]
+\addplot[only marks, mark=*, mark size=1.8pt, titre] table {
+0.030 0.30
+0.065 0.60
+0.089 0.80
+0.113 1.00
+0.136 1.20
+0.159 1.40
+0.183 1.60
+0.206 1.80
+0.252 2.20
+0.299 2.60
+0.321 2.80
+0.346 3.00
+0.404 3.50
+0.439 3.80
+0.460 4.00
+};
+\addlegendentry{mesures}
+\addplot[domain=0:0.5, samples=2, thick, red!70!black] {8.59*x + 0.035};
+\addlegendentry{droite ajustée $U = 8{,}59\,I + 0{,}035$}
+\end{axis}
+\end{tikzpicture}
+\caption{Essai du rotor bloqué : tension en fonction du courant.}\label{fig:bloque}
+\end{figure}
 
-\textbf{Rayon moyen et longueur active.} Les spires occupent l’espace compris entre 19 et 25 mm de l’axe. Pour le rayon de l’éq.~\eqref{eq:b2}, nous prenons donc la moyenne : $r = (25 + 19)/2 = 22$~mm, soit une largeur de bobine $w = 2r = 44$~mm. Avec le support des aimants en bois, les aimants occupent une longueur d’environ 45 mm : nous avons donc choisi une longueur active $\ell = 45$~mm.
+Les 15 points sont bien alignés, comme prévu, et ne changent pas quand on tourne le rotor. Une régression linéaire (fonction \texttt{polyfit} de NumPy) donne :
+\[ \boxed{R = 8{,}59 \pm 0{,}01\,\Omega}, \qquad \boxed{\Delta V_b = 0{,}035 \pm 0{,}003\,\mathrm{V}} \]
+$\Delta V_b$ est négligeable devant $R\,I$ (moins de 1~\%) : nous utilisons $\Delta V_b \approx 0{,}03$~V dans la suite. $R$ est un peu plus grand que la résistance de la bobine seule (environ 8,2~$\Omega$), ce qui peut venir des fils et des contacts des balais.
 
-En résumé, notre rotor est caractérisé par :
-\[ N = 290, \qquad r = 22\,\mathrm{mm}, \qquad w = 44\,\mathrm{mm}, \qquad \ell = 45\,\mathrm{mm} \]
+\textbf{Constante $k$ (moteur à vide).} Nous avons retiré les engrenages pour que le moteur tourne sans charge. Pour quatre tensions, nous avons attendu que la vitesse soit stable, puis relevé le courant à vide $I_0$ et la vitesse $n$ au tachymètre. En isolant $k$ dans l’équation~\eqref{eq:b10} :
+\[ k = \frac{U - R\,I_0 - \Delta V_b}{\omega} \qquad \text{avec} \qquad \omega = \frac{2\pi n}{60} \]
 
-\subsection{Détermination expérimentale de la constante k}\label{res_k}
+\begin{table}[!htbp]\centering
+\caption{Essai à vide et constante $k$ obtenue pour chaque tension.}\label{tab:vide}
+{\small
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\rowcolor[HTML]{D9E2F3}$U$ (V) & $I_0$ (A) & $n$ (tr/min) & $\omega$ (rad/s) & $k$ (V$\cdot$s/rad) \\ \hline
+5 & 0,315 & 504 & 52,78 & 0,0429 \\ \hline
+6 & 0,337 & 675 & 70,69 & 0,0435 \\ \hline
+8 & 0,350 & 950 & 99,48 & 0,0499 \\ \hline
+10 & 0,400 & 1230 & 128,81 & 0,0507 \\ \hline
+\multicolumn{4}{|r|}{\textbf{Moyenne}} & \textbf{0,0468} \\ \hline
+\end{tabular}}
+\end{table}
 
-Pour trouver la valeur de la constante \textit{k} de notre prototype en pratique, nous mesurons la force contre-électromotrice \textit{E} pour différentes vitesses de rotation \textit{ω}, par exemple en faisant tourner le moteur à vide. En traçant un graphique de \textit{E} en fonction de \textit{ω}, nous vérifions si le comportement est bien linéaire et extrayons la valeur de \textit{k} à partir de la pente de la droite (éq.~\eqref{eq:b8}).
+Nous retenons la moyenne :
+\[ \boxed{k = 0{,}0468\,\mathrm{V\cdot s/rad}} \]
 
+\textbf{Comparaison avec la valeur théorique.} Le $k$ mesuré est environ 2,7 fois plus grand que le $k$ prédit en section~\ref{res_rotor} ($0{,}0468/0{,}0175 \approx 2{,}7$). Avec la même relation $k = 0{,}3655\,B$, il correspond à un champ moyen équivalent :
+\[ \boxed{B_{exp} = \frac{k_{exp}}{0{,}3655} = \frac{0{,}0468}{0{,}3655} \approx 0{,}128\,\mathrm{T}} \qquad \text{contre} \qquad B_{th} \approx 0{,}048\,\mathrm{T} \]
+Ce n’est pas une mesure directe du champ, mais le champ qu’il faudrait dans le modèle pour retrouver le $k$ mesuré. Nous en déduisons que la culasse en acier, absente du calcul (\hyperlink{hyp:H1}{H1}), a un impact sur notre moteur : elle referme le circuit magnétique et renforce le champ dans l’entrefer. Cela reste une hypothèse : nos mesures ne permettent pas d’affirmer que la culasse est la seule cause de l’écart.
 
-
+\textbf{Vérifications.} À 10~V, un second relevé au tachymètre donne 1200~tr/min, soit 2,4~\% d’écart avec l’essai à vide (1230~tr/min) : les deux mesures sont cohérentes. Nous avons aussi essayé de mesurer $k$ en faisant tourner le moteur comme générateur ($k = E/\omega$, éq.~\eqref{eq:b8}), mais les valeurs obtenues étaient environ deux fois trop faibles et incohérentes entre elles : cet essai n’est pas retenu.
 
 \subsection{Moment d’inertie et couple de frottement}\label{res_J}
 
+\textbf{Couple de frottement.} Nous savons que l’équation mécanique s’écrit (éq.~\eqref{eq:b17}) :
+\[ J\frac{\mathrm{d}\omega}{\mathrm{d}t} = C_m - C_{frott} - C_{ch} \]
+À vide, il n’y a pas de charge ($C_{ch} = 0$) et, une fois la vitesse stable, $\mathrm{d}\omega/\mathrm{d}t = 0$. Le couple moteur compense alors uniquement les frottements. Avec $C_m = k\,I$ (éq.~\eqref{eq:b4}), nous obtenons :
+\[ C_{frott} \approx k\,I_0 \]
+Nous avons réutilisé les mesures de l’essai à vide (tableau~\ref{tab:vide}) :
 
+\begin{table}[!htbp]\centering
+\caption{Couple de frottement estimé à partir de l’essai à vide.}\label{tab:frott}
+{\small
+\begin{tabular}{|c|c|c|c|}
+\hline
+\rowcolor[HTML]{D9E2F3}$U$ (V) & $\omega$ (rad/s) & $I_0$ (A) & $C_{frott} = k\,I_0$ (N$\cdot$m) \\ \hline
+5 & 52,78 & 0,315 & 0,0135 \\ \hline
+6 & 70,69 & 0,337 & 0,0147 \\ \hline
+8 & 99,48 & 0,350 & 0,0175 \\ \hline
+10 & 128,81 & 0,400 & 0,0203 \\ \hline
+\multicolumn{3}{|r|}{\textbf{Moyenne}} & \textbf{0,0165} \\ \hline
+\end{tabular}}
+\end{table}
 
+Nous retenons :
+\[ \boxed{C_f \approx 0{,}0165\,\mathrm{N\cdot m}} \]
+Le frottement augmente avec la vitesse, ce qui va dans le sens du modèle, qui distingue un frottement sec $C_f$ et un frottement visqueux $b\,\omega$.
+
+\textbf{Moment d’inertie.} Nous n’avons pas encore pu réaliser l’expérience permettant de mesurer $J$ (essai de lâcher : couper l’alimentation et filmer le ralentissement). La seule valeur dont nous disposons est l’inertie du rotor seul, estimée en annexe~\ref{ann_fem} ($3\cdot 10^{-5}$~kg$\cdot$m²) ; elle ne tient compte ni des engrenages, ni de l’arbre de sortie, ni de la charge ramenée au moteur, et sous-estime donc fortement $J$. Plutôt que de choisir une valeur arbitraire, nous préférons ne pas tracer pour l’instant la vitesse angulaire et la hauteur en fonction du temps (éq.~\eqref{eq:zt}) : ces courbes dépendent directement de $J$ (par $\tau$) et seront tracées une fois $J$ mesuré.
 
 \subsection{Choix des matériaux et des composants}\label{res_mat}
-
-
 
 % \captionof{table}{}
 
@@ -94,16 +229,132 @@ Pour trouver la valeur de la constante \textit{k} de notre prototype en pratique
 \cellcolor[HTML]{D9E2F3}\textbf{Composant} & \cellcolor[HTML]{D9E2F3}\textbf{Matériau} & \cellcolor[HTML]{D9E2F3}\textbf{Fabrication (imprimé en 3D ou non)} & \cellcolor[HTML]{D9E2F3}\textbf{Justification du choix du matériau et de la méthode de fabrication} \\ \hline
 \endhead
 Bobinage de l’induit & Cuivre émaillé & Non & Très bonne conductivité électrique pour limiter les pertes par effet Joule (R · I²) \\ \hline
-Culasse (stator) & Acier (tube 70 mm, Bricorama) & Non &  \\ \hline
+Culasse (stator) & Acier (tube 70 mm, Bricorama) & Non & Nous avons choisi une culasse en acier pour pouvoir poser nos aimants proches les uns des autres sans qu’ils ne se happent et se cassent potentiellement. C’est une conséquence de notre choix de plusieurs aimants plutôt que deux grands, qui nous auraient évité de devoir prendre une culasse \\ \hline
 Balais & Laiton & Non & Alliage conducteur qui offre une bonne élasticité (effet ressort) et une bonne résistance à l’usure par frottement sur le collecteur \\ \hline
-Collecteur & Ruban adhésif de cuivre (2 lames) sur moyeu en PLA & Moyeu : oui ; ruban : non & Assure le contact électrique tournant avec les balais grâce à la bonne conductivité du cuivre ; le ruban adhésif se colle facilement sur le moyeu imprimé \\ \hline
+Collecteur & Scotch de cuivre (2 bandes) sur moyeu en PLA & Moyeu : oui ; scotch : non & Assure le contact électrique tournant avec les balais grâce à la bonne conductivité du cuivre ; le scotch de cuivre se colle facilement sur le moyeu imprimé \\ \hline
 Arbre du rotor & Acier (tige filetée) & Non & Le plastique imprimé en 3D serait trop souple et risquerait de casser sous la tension de la poulie. L’acier garantit la solidité de l’arbre \\ \hline
 Roulements à billes & Acier & Non & Réduisent considérablement les frottements mécaniques par rapport à un frottement direct sur du plastique 3D, ce qui limite les pertes de couple \\ \hline
 Douille banane & Métal / Plastique isolant & Non & Permet de brancher facilement et de façon sécurisée l’alimentation \\ \hline
 Support du rotor et stator & Plastique & Oui & Permet de créer des formes sur mesure pour maintenir précisément les aimants, les roulements et les balais, tout en facilitant le montage/démontage rapide et la réutilisation des pièces \\ \hline
 Engrenages & Plastique & Oui & Permet d’adapter exactement le rapport de réduction et le diamètre de la poulie selon nos calculs mécaniques ; moins cher et plus rapidement modifiable en cas de besoin. Le poids de la charge reste suffisamment faible pour que le plastique résiste sans casser \\ \hline
-Aimants permanents (×20 achetés) & NdFeB N42, nickelé (Q-20-10-05-N, 20 × 10 × 5 mm) & Non & Bon rapport entre surface de contact et épaisseur \\ \hline
+Aimants permanents (×20 achetés) & NdFeB N42, nickelé (Q-20-10-05-N, 20 × 10 × 5 mm) & Non & Nous voulions avoir la plus grande surface d’aimants et la plus large pour le meilleur prix : ces aimants étaient de parfaits candidats \\ \hline
 \end{longtable}
 }
+\addtocounter{table}{-1} % tableau sans légende : ne compte pas dans la numérotation
+
+\subsubsection{Éco-conception}\label{res_eco}
+
+\textbf{Matériaux utilisés.} Pour construire notre moteur, nous avons d’abord privilégié la réutilisation d’objets afin de limiter l’utilisation de nouvelles matières premières. Par exemple, nous avons récupéré la culasse d’un ancien poteau de rue, ce qui nous a permis de ne pas utiliser de métal neuf. Le moteur est également installé sur une planche en bois réutilisable provenant du fablab.
+
+Nous avons ensuite choisi des matériaux facilement recyclables. L’arbre est fabriqué en acier, tandis que les balais sont en laiton et la bobine est constituée de fil de cuivre. Ces différents métaux peuvent être fondus et réutilisés en fin de vie du moteur. De plus, le porte-aimant est réalisé en bois, un matériau renouvelable.
+
+Cependant, notre principal point faible concernant les matériaux reste l’utilisation des aimants. En effet, ceux-ci contiennent des terres rares (aimants NdFeB : néodyme), dont l’extraction nécessite des procédés très polluants et ayant un impact important sur l’environnement.
+
+\textbf{Fabrication.} Pour fabriquer certaines pièces du moteur, notamment le support de bobine du rotor et les porte-balais, nous avons utilisé l’impression 3D. Cette technique permet de déposer uniquement la quantité de matière nécessaire à la fabrication de chaque pièce, ce qui limite les pertes de matériaux et la production de déchets.
+
+Nous avons également choisi d’utiliser du PLA pour ces impressions. Il s’agit d’un plastique fabriqué à partir de ressources végétales, comme le maïs, ce qui le rend moins dépendant du pétrole et issu de ressources renouvelables. Enfin, si certaines pièces présentent des défauts ou ne fonctionnent pas correctement, il est possible de les réimprimer sans devoir refaire entièrement le moteur.
+
+\textbf{Achats et transports.} Pour obtenir les différentes pièces nécessaires à la construction du moteur, nous avons effectué certains achats directement en magasin et commandé d’autres éléments sur Internet (section~\ref{sec_5}). Cette méthode présente toutefois un inconvénient environnemental : les pièces commandées ont parfois parcouru de longues distances avant d’arriver jusqu’à nous, ce qui entraîne une pollution liée au transport.
+
+Afin de limiter cet impact, nous avons privilégié les achats en magasin chaque fois que cela était possible. Cette solution permet de réduire les livraisons individuelles, de limiter certains emballages supplémentaires et donc de diminuer la pollution liée au transport.
 
 \subsection{Validation de l’outil de prédiction : essais de levage}\label{res_valid}
+
+Nous voulons vérifier que notre modèle prédit correctement le levage. Nous utilisons les valeurs mesurées de $R$, $\Delta V_b$, $k$ et $C_f$ (sections~\ref{res_k} et~\ref{res_J}). Le montage a un rapport de réduction $\gamma = 4$ et une hauteur de levage $h = 66{,}1$~cm ; la corde s’enroule sur l’arbre de sortie, de rayon 2,5~mm.
+
+\textbf{Tension minimale.} Pour chaque masse, nous avons augmenté la tension par pas jusqu’à ce que la masse monte. Nous comparons avec l’équation~\eqref{eq:umin}, $U_{min} = \Delta V_b + R\,(C_f + C_{ch})/k$, où $C_{ch} = m g r_t/\gamma$ (éq.~\eqref{eq:ct}, avec $\eta = 1$ car le rendement n’a pas été mesuré, et $r_t = 2{,}5$~mm car, au démarrage, la corde est encore enroulée directement sur l’arbre) :
+
+\begin{table}[!htbp]\centering
+\caption{Tension minimale de levage : mesure et équation~\eqref{eq:umin}.}\label{tab:umin}
+{\small
+\begin{tabular}{|c|c|c|}
+\hline
+\rowcolor[HTML]{D9E2F3}Masse (g) & $U_{min}$ mesurée (V) & $U_{min}$ éq.~\eqref{eq:umin} (V) \\ \hline
+25 & 3,8 & 3,09 \\ \hline
+50 & 4,2 & 3,11 \\ \hline
+100 & 4,5 & 3,17 \\ \hline
+\end{tabular}}
+\end{table}
+
+Comme prévu par l’équation~\eqref{eq:umin}, la tension minimale augmente avec la masse. Le modèle la sous-estime cependant de 0,7 à 1,3~V : $C_f$ a été mesuré en rotation (section~\ref{res_J}), alors qu’au démarrage le frottement est probablement plus grand.
+
+\textbf{Temps de levage.} Nous avons filmé la montée de chaque masse sous 6, 8 et 10~V et relevé sur la vidéo l’instant de départ $t_i$ et d’arrivée $t_f$. Le temps de levage mesuré est $t_{exp} = t_f - t_i$, à $\pm 0{,}07$~s (deux lectures à $\pm 0{,}05$~s).
+
+\textbf{Vérification du rayon du tambour.} Pendant la montée, la vitesse moyenne du moteur vaut, d’après l’équation~\eqref{eq:red} :
+\[ \omega_{moy} = \frac{\gamma\,h}{r_t\,t_{exp}} \]
+Pour 25~g sous 10~V : $\omega_{moy} = \frac{4\cdot 0{,}661}{0{,}0025\cdot 5{,}31} \approx 199$~rad/s, alors que le moteur à vide ne dépasse pas 128,8~rad/s sous 10~V (tableau~\ref{tab:vide}). C’est impossible : le rayon réel d’enroulement est donc plus grand que 2,5~mm. Pour que $\omega_{moy}$ reste sous la vitesse à vide, il faut au moins $r_t = \gamma h/(\omega_0\,t_{exp}) = 4\cdot 0{,}661/(128{,}8\cdot 5{,}31) \approx 3{,}9$~mm. La vidéo des essais le confirme : la corde (66~cm, soit environ 40 tours sur l’arbre nu) s’enroule sur plusieurs couches. Le rayon d’enroulement vaut 2,5~mm au début de la montée seulement, puis augmente : l’hypothèse \hyperlink{hyp:H4}{H4} n’est pas vérifiée.
+
+\textbf{Pourquoi nous ne prédisons pas encore le temps de levage.} Les équations~\eqref{eq:zt} et~\eqref{eq:tlev} demandent deux grandeurs que nous n’avons pas encore mesurées :
+\begin{itemize}[nosep]
+\item le rayon d’enroulement réel de la corde, qui augmente pendant la montée puisque la corde s’enroule sur plusieurs couches ;
+\item le moment d’inertie $J$ de l’ensemble tournant (section~\ref{res_J}).
+\end{itemize}
+Ajuster ces deux paramètres sur nos propres essais permettrait de faire passer une courbe par les points, mais ce ne serait pas une prédiction : les valeurs obtenues compenseraient toutes les autres erreurs du modèle. Nous préférons donc présenter pour l’instant uniquement les temps de levage mesurés.
+
+\begin{table}[!htbp]\centering
+\caption{Temps de levage mesurés.}\label{tab:tlev}
+{\small
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\rowcolor[HTML]{D9E2F3}Masse (g) & $U$ (V) & $t_i$ (s) & $t_f$ (s) & $t_{exp}$ (s) \\ \hline
+\multirow{3}{*}{100} & 6 & 0,67 & 12,71 & 12,04 \\ \cline{2-5}
+ & 8 & 1,30 & 8,72 & 7,42 \\ \cline{2-5}
+ & 10 & 1,45 & 7,10 & 5,65 \\ \hline
+\multirow{3}{*}{50} & 6 & 4,50 & 14,97 & 10,47 \\ \cline{2-5}
+ & 8 & 1,57 & 8,92 & 7,35 \\ \cline{2-5}
+ & 10 & 3,30 & 8,73 & 5,43 \\ \hline
+\multirow{3}{*}{25} & 6 & 1,25 & 10,57 & 9,32 \\ \cline{2-5}
+ & 8 & 0,89 & 7,46 & 6,57 \\ \cline{2-5}
+ & 10 & 1,25 & 6,56 & 5,31 \\ \hline
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm, height=7cm, xlabel={$U$ (V)}, ylabel={$t_{exp}$ (s)}, xmin=5, xmax=11, ymin=0, ymax=14,
+  xtick={6,8,10}, grid=major, grid style={gray!25}, legend pos=north east, legend style={font=\footnotesize}, legend cell align=left,
+  x tick label style={/pgf/number format/.cd, use comma}]
+\addplot[only marks, mark=*, red!70!black, error bars/.cd, y dir=both, y fixed=0.07] table {
+6 12.04
+8 7.42
+10 5.65
+};
+\addlegendentry{100 g}
+\addplot[only marks, mark=square*, titre, error bars/.cd, y dir=both, y fixed=0.07] table {
+6 10.47
+8 7.35
+10 5.43
+};
+\addlegendentry{50 g}
+\addplot[only marks, mark=triangle*, mark size=2.6pt, green!50!black, error bars/.cd, y dir=both, y fixed=0.07] table {
+6 9.32
+8 6.57
+10 5.31
+};
+\addlegendentry{25 g}
+\end{axis}
+\end{tikzpicture}
+\caption{Temps de levage mesuré en fonction de la tension, pour les trois masses.}\label{fig:tlev}
+\end{figure}
+
+Les mesures montrent les tendances attendues : le temps de levage diminue quand la tension augmente, et augmente avec la masse. L’effet de la masse est net sous 6~V (de 9,3 à 12,0~s) et devient faible sous 10~V (de 5,3 à 5,7~s).
+
+\textbf{Hypothèses.}
+\begin{itemize}[nosep]
+\item Pour la tension minimale, la corde est encore enroulée directement sur l’arbre ($r_t = 2{,}5$~mm) et le rendement du réducteur vaut $\eta = 1$ (non mesuré).
+\item $R$, $\Delta V_b$, $k$ et $C_f$ sont les valeurs mesurées (sections~\ref{res_k} et~\ref{res_J}).
+\end{itemize}
+
+\textbf{Limites.}
+\begin{itemize}[nosep]
+\item Notre outil ne prédit pour l’instant que la tension minimale de levage.
+\item Le temps de levage ne peut pas encore être prédit : l’hypothèse \hyperlink{hyp:H4}{H4} (enroulement sur une seule couche) n’est pas vérifiée, et $J$ n’est pas mesuré.
+\end{itemize}
+
+\textbf{Conclusion et prochaines étapes.} Nos essais confirment le comportement attendu du moteur, mais notre outil ne permet pour l’instant de prédire que la tension minimale de levage. Pour prédire le temps de levage de manière rigoureuse, nous devons encore mesurer :
+\begin{itemize}[nosep]
+\item le rayon d’enroulement de la corde en fonction de la hauteur atteinte (diamètre de la bobine de corde mesuré à plusieurs hauteurs), pour remplacer l’hypothèse \hyperlink{hyp:H4}{H4} ;
+\item le moment d’inertie $J$, par un essai de lâcher ;
+\item le rendement $\eta$ du réducteur, et le frottement au démarrage, pour corriger la tension minimale.
+\end{itemize}
+Nous pourrons alors comparer les prédictions du modèle aux temps de levage mesurés ici, sans ajuster le modèle sur ces mêmes essais.

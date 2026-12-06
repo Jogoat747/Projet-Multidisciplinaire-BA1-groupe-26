@@ -10,6 +10,17 @@
 \usepackage[table]{xcolor}
 \usepackage{array,longtable,colortbl}
 \usepackage{caption}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage{needspace}
+
+% Codes Python en annexe (tout en noir)
+\usepackage{listings}
+\lstset{language=Python, basicstyle=\ttfamily\footnotesize, keywordstyle=\bfseries, commentstyle=\itshape, stringstyle=\ttfamily,
+  showstringspaces=false, columns=fullflexible, keepspaces=true, breaklines=true, breakatwhitespace=true,
+  numbers=left, numberstyle=\tiny, numbersep=6pt, frame=single, rulecolor=\color{black}, xleftmargin=1.5em, framexleftmargin=1.5em,
+  upquote=true, extendedchars=true,
+  literate={é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {à}{{\`a}}1 {ç}{{\c c}}1 {É}{{\'E}}1 {²}{{\textsuperscript{2}}}1 {ô}{{\^o}}1 {î}{{\^i}}1 {ù}{{\`u}}1}
 \usepackage[most]{tcolorbox}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
@@ -19,9 +30,15 @@
 \usepackage{multirow}
 \usepackage{pgfplots}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,calc,babel}
+\usepackage[european]{circuitikz}
+\usetikzlibrary{arrows.meta,calc,positioning,babel}
+% Flèches de rotation du DCL (section 3.3)
+\newcommand{\rotp}[2]{\draw[rot] ($(#1,#2)+(-120:0.13 and 0.32)$) arc (-120:120:0.13 and 0.32);}
+\newcommand{\rotm}[2]{\draw[rot] ($(#1,#2)+(120:0.13 and 0.32)$) arc (120:-120:0.13 and 0.32);}
 \pgfplotsset{compat=1.18}
-\usepackage[hidelinks]{hyperref}
+\usepgfplotslibrary{groupplots}
+% Liens encadrés en rouge (cadres visibles à l’écran, pas à l’impression)
+\usepackage[pdfborder={0 0 0.5}, linkbordercolor={1 0 0}, citebordercolor={1 0 0}, urlbordercolor={1 0 0}]{hyperref}
 
 % ---------------------------------------------------------------- mise en page
 \setlength{\parindent}{0pt}
@@ -32,11 +49,11 @@
 \titleformat{\subsubsection}{\normalsize\bfseries\color{titre}}{\thesubsubsection}{0.8em}{}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{Projet BA1 - Rapport}
+\fancyhead[L]{\rmfamily\mdseries\upshape Projet BA1 - Rapport}
 \fancyhead[R]{\includegraphics[height=1.1cm]{img/logo_epb.png}}
-\fancyfoot[C]{\thepage}
+\fancyfoot[C]{\rmfamily\mdseries\upshape\thepage}
 \renewcommand{\headrulewidth}{0pt}
-\captionsetup{font=small,labelfont=bf,labelsep=endash}
+\captionsetup{font=small,labelfont=bf,labelsep=colon}
 \captionsetup[table]{name=Tableau}
 \setlist[itemize]{topsep=2pt,itemsep=1pt}
 \setcounter{tocdepth}{2}
@@ -109,6 +126,15 @@
 \newcommand{\flag}[1]{\,{\setlength{\fboxsep}{1pt}\colorbox{flagback}{\textcolor{flagframe}{\scriptsize\bfseries\ding{43}#1}}}\,}
 \newcommand{\hl}[1]{{\setlength{\fboxsep}{1pt}\colorbox{yellow}{#1}}}
 \newcommand{\hllong}[1]{{\color{orange!75!black}#1}}
+% Désactive les césures (utilisé dans la figure de la boucle de conception)
+\newcommand{\sanscesure}{\hyphenpenalty=10000 \exhyphenpenalty=10000 }
+% Lien cliquable vers une section : \lien{label}{texte}
+\newcommand{\lien}[2]{\hyperref[#1]{#2}}
+% Lien cliquable vers une démonstration en annexe : \demo{label}
+\newcommand{\demo}[1]{{\par\hfill\small\itshape\lien{#1}{\textcolor{titre}{$\triangleright$ Démonstration : annexe~\ref*{#1}}}\par}}
+% Citation cliquable qui renvoie à la bibliographie : \source{cle}{Auteur, année}
+\newcommand{\source}[2]{\hyperlink{#1}{#2}}
+\newcommand{\bibancre}[1]{\hypertarget{#1}{}}
 \newcommand{\biblioentry}[1]{\par\noindent\hangindent=1.5em\hangafter=1 #1\par}
 \newcommand{\culasse}{\begin{tcolorbox}[enhanced,breakable,colback=culback,colframe=culframe,boxrule=2.5pt,arc=2pt,fontupper=\large\bfseries]
 CULASSE = ACCIDENT CHANCEUX. Elle n’était PAS prévue : nous l’avons prise uniquement parce que son diamètre (70 mm, Bricorama, au lieu des 60 mm prévus) nous convenait à peu près et qu’elle permettait de coller facilement les aimants. C’est SEULEMENT PAR L’EXPÉRIENCE que nous avons déterminé à quel point elle augmente le champ de base. LE CHAMP EST DONC CALCULÉ SANS LA CULASSE.\par
@@ -120,3 +146,7 @@ VÉRIFIER LE PRIX DES PETITES PIÈCES : VIS, ÉCROUS, COLLE, ETC.\par
 \end{tcolorbox}}
 
 \setlength{\emergencystretch}{3em}
+
+% Photos annotées du prototype : numéro de composant (même numéro dans tout le rapport)
+\newcommand{\numc}[1]{{\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.4pt}\fbox{\makebox[1.1em]{\bfseries\scriptsize #1}}}}
+\tikzset{annot/.style={line width=0.5pt, black}, etiq/.style={font=\footnotesize, inner sep=1pt}}
