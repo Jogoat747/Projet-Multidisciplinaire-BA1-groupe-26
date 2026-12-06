@@ -155,6 +155,7 @@ C_m = k I \qquad \text{avec} \qquad k = \langle k(\theta)\rangle = \frac{2}{\pi}
 \begin{equation}\label{eq:b8}
 e = -N\frac{\mathrm{d}\Phi}{\mathrm{d}t} = -N B A \,\omega\cos\theta \qquad \Longrightarrow \qquad E = \langle k(\theta)\rangle\,\omega = k\omega
 \end{equation}
+\demo{ann_fem}
 La même constante $k$ apparaît dans \eqref{eq:b4} et \eqref{eq:b8}, ce qui traduit la conservation de l’énergie : $E I = k\omega I = C_m\omega$ (Henneaux, 2025, p.~177).
 
 \textbf{Étape 4 – Équation électrique.} La loi des mailles, avec la chute de tension aux balais $\Delta V_b$ (Henneaux, 2025, p.~167), s’écrit à chaque instant $U = R I + \Delta V_b + L_b\,\mathrm{d}I/\mathrm{d}t + k(\theta)\,\omega$ (Henneaux, 2025, p.~214). Avec H7, le terme d’inductance disparaît. En notant $U' = U - \Delta V_b$ la tension effective (Henneaux, 2025, p.~217), le courant instantané et le courant moyen valent :
@@ -208,10 +209,12 @@ J = J_{rotor} + \frac{J_{sortie} + m r_t^2}{\gamma^2}, \qquad t_l = \frac{h}{v}
 \begin{equation}\label{eq:cm}
 C_m = \langle k(\theta)\, I(\theta)\rangle = \frac{k}{R}\left(U' - k_e\,\omega\right) \qquad \text{avec} \qquad k_e = \frac{\langle k(\theta)^2\rangle}{k} = \frac{\pi}{4}\,k_{max}
 \end{equation}
+\demo{ann_cm}
 $k_e$ dépasse $k$ parce que $k(\theta)$ varie ($\langle k^2\rangle = k_{max}^2/2$). La loi de Newton pour la rotation (Henneaux, 2025, p.~89) oppose $C_m$ à la charge $C_{ch}$ et au frottement $C_{frott} = C_f + b\omega$ (partie sèche et partie visqueuse). Le frottement visqueux et le freinage électromagnétique $(k k_e/R)\,\omega$ sont tous deux proportionnels à la vitesse ; nous les regroupons dans $K_{eq} = b + k k_e/R$ :
 \begin{equation}\label{eq:b17}
 J\frac{\mathrm{d}\omega}{\mathrm{d}t} = C_m - C_{frott} - C_{ch} \qquad \Longleftrightarrow \qquad J\frac{\mathrm{d}\omega}{\mathrm{d}t} + K_{eq}\,\omega = \frac{k U'}{R} - C_f - C_{ch}
 \end{equation}
+\demo{ann_meca}
 Quand le moteur a fini d’accélérer ($\mathrm{d}\omega/\mathrm{d}t = 0$), il atteint la vitesse de régime $\omega_\infty$. Sans charge ni frottement, c’est la vitesse à vide $\omega_0$ :
 \begin{equation}\label{eq:b18}
 \omega_\infty = \frac{1}{K_{eq}}\left(\frac{kU'}{R} - C_f - C_{ch}\right), \qquad \omega_0 = \frac{U'}{k_e}
@@ -252,6 +255,7 @@ Après les frottements et le réducteur, seule $P_t = m g v = \eta\, C_{ch}\,\om
 \begin{equation}\label{eq:zt}
 \omega(t) = \omega_\infty\left(1 - e^{-t/\tau}\right), \qquad z(t) = \frac{r_t\,\omega_\infty}{\gamma}\left[t - \tau\left(1 - e^{-t/\tau}\right)\right], \qquad \tau = \frac{J}{K_{eq}}
 \end{equation}
+\demo{ann_zt}
 
 \textbf{Question 1 – démarrage.} La position de départ peut être choisie. À l’arrêt, $e = 0$ et $I = U'/R$ : le moteur démarre si $k_{max}\,|\cos\theta_0|\,U'/R > C_f + C_{ch}$, et nous démarrons à $\theta_0 = 0$, où le couple est maximal. Une fois lancé, il ne monte la charge que si $\omega_\infty > 0$. D’où :
 \begin{equation}\label{eq:umin}
@@ -263,6 +267,7 @@ Comme $k = (2/\pi)\,k_{max} < k_{max}$, on a $U_{min} > U_d$ : c’est $U_{min}$
 \begin{equation}\label{eq:tlev}
 t_l \approx \frac{\gamma\, h}{r_t\,\omega_\infty} + \tau
 \end{equation}
+\demo{ann_tlev}
 C’est la durée à vitesse constante \eqref{eq:tl}, augmentée de $\tau$.
 
 \textbf{Question 3 – tension requise.} Pour un temps $t_l$ voulu, il faut $\omega_\infty = \gamma h / \bigl(r_t (t_l - \tau)\bigr)$. En inversant \eqref{eq:b18}, la tension requise, à garder sous $U_{max}$, vaut :

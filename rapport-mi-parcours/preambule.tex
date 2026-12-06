@@ -114,6 +114,8 @@
 \newcommand{\sanscesure}{\hyphenpenalty=10000 \exhyphenpenalty=10000 }
 % Lien cliquable vers une section : \lien{label}{texte}
 \newcommand{\lien}[2]{\hyperref[#1]{#2}}
+% Lien cliquable vers une démonstration en annexe : \demo{label}
+\newcommand{\demo}[1]{{\par\hfill\small\itshape\lien{#1}{\textcolor{titre}{$\triangleright$ Démonstration : annexe~\ref*{#1}}}\par}}
 \newcommand{\biblioentry}[1]{\par\noindent\hangindent=1.5em\hangafter=1 #1\par}
 \newcommand{\culasse}{\begin{tcolorbox}[enhanced,breakable,colback=culback,colframe=culframe,boxrule=2.5pt,arc=2pt,fontupper=\large\bfseries]
 CULASSE = ACCIDENT CHANCEUX. Elle n’était PAS prévue : nous l’avons prise uniquement parce que son diamètre (70 mm, Bricorama, au lieu des 60 mm prévus) nous convenait à peu près et qu’elle permettait de coller facilement les aimants. C’est SEULEMENT PAR L’EXPÉRIENCE que nous avons déterminé à quel point elle augmente le champ de base. LE CHAMP EST DONC CALCULÉ SANS LA CULASSE.\par
