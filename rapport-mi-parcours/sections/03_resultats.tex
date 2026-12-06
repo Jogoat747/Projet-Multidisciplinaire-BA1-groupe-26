@@ -124,7 +124,7 @@ Pour trouver $k$, il faut d’abord connaître $R$ et $\Delta V_b$. Nous avons d
 \caption{Essai du rotor bloqué : tension en fonction du courant.}\label{fig:bloque}
 \end{figure}
 
-Les 15 points sont bien alignés, comme prévu, et ne changent pas quand on tourne le rotor. La droite des moindres carrés donne :
+Les 15 points sont bien alignés, comme prévu, et ne changent pas quand on tourne le rotor. Une régression linéaire (fonction \texttt{polyfit} de NumPy) donne :
 \[ R = 8{,}59 \pm 0{,}01\,\Omega, \qquad \Delta V_b = 0{,}035 \pm 0{,}003\,\mathrm{V} \]
 $\Delta V_b$ est négligeable devant $R\,I$ (moins de 1~\%) : nous utilisons $\Delta V_b \approx 0{,}03$~V dans la suite. $R$ est un peu plus grand que la résistance de la bobine seule (environ 8,2~$\Omega$), ce qui peut venir des fils et des contacts des balais.
 
