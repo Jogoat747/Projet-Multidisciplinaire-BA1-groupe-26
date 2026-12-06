@@ -1,6 +1,6 @@
 \section{Présentation des modèles}\label{sec_2}
 
-Le modèle relie la tension d’alimentation au mouvement de la charge. Il sert à dimensionner le moteur (sections~\ref{sec_mag} et~\ref{sec_rotor}) et à prédire la tension et le temps de levage (section~\ref{sec_anal}). Les symboles sont définis dans le Tableau~\ref{tab:notations} ; les applications numériques sont en section~\ref{sec_3}.
+Le modèle relie la tension d’alimentation au mouvement de la charge. Il sert à dimensionner le moteur (section~\ref{sec_mag}) et à prédire la tension et le temps de levage (section~\ref{sec_anal}). Les symboles sont définis dans le Tableau~\ref{tab:notations} ; les applications numériques sont en section~\ref{sec_3}.
 {\small
 \begin{longtable}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{9.3cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
 \caption{Table des notations}\label{tab:notations}\\
@@ -230,13 +230,6 @@ Nous l’appliquons à un mur entier ($a_m \times b_m$ : surface du mur), en pon
 B(x) = B_p(x) + B_p(\delta - x)
 \end{equation}
 Ce calcul ne tient pas compte de la culasse (\hyperlink{hyp:H1}{H1}) : le rapport entre le $k$ mesuré et le $k$ prédit par \eqref{eq:b4} et \eqref{eq:bmoy} chiffre le renforcement du champ qu’elle apporte (section~\ref{res_k}).
-
-\subsection{Dimensionnement du rotor}\label{sec_rotor}
-Le cahier des charges impose $U \leq U_{max} = 10$~V, $n \leq 1500$~tr/min, $N \leq 300$ spires et $R \geq 1{,}5~\Omega$ (\source{bib:ulb}{Université libre de Bruxelles, 2026a}, p.~4-5). Ces limites encadrent le rayon $r$ de la bobine.
-
-\textbf{Borne inférieure (couple).} Pour soulever la masse sous $U_{max}$, la vitesse de régime \eqref{eq:b18} doit être positive : $k \geq R\,(C_f + C_{ch})/(U_{max} - \Delta V_b)$.
-
-\textbf{Borne supérieure (géométrie).} La bobine tourne entre les deux murs avec un jeu $j$ (épaisseur du paquet de spires et du support) : $r \leq r_{max} = \delta/2 - j$. Enfin, la résistance de l’étape~4 doit respecter $R \geq 1{,}5~\Omega$. Le choix du rayon est détaillé en section~\ref{res_dim}.
 
 \subsection{Bilan de puissance et pertes}\label{sec_bilan}
 En moyenne sur un tour, la puissance électrique absorbée se répartit entre la puissance convertie, les pertes Joule et les pertes aux balais (\source{bib:henneaux}{Henneaux, 2025}, p.~177) :
