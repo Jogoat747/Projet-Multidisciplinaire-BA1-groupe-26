@@ -253,7 +253,7 @@ Comme prévu par l’équation~\eqref{eq:umin}, la tension minimale augmente ave
 \[ \omega_{moy} = \frac{\gamma\,h}{r_t\,t_{exp}} \]
 Pour 25~g sous 10~V : $\omega_{moy} = \frac{4\cdot 0{,}661}{0{,}0025\cdot 5{,}31} \approx 199$~rad/s, alors que le moteur à vide ne dépasse pas 128,8~rad/s sous 10~V (tableau~\ref{tab:vide}). C’est impossible : le rayon réel d’enroulement est donc plus grand que 2,5~mm. Pour que $\omega_{moy}$ reste sous la vitesse à vide, il faut au moins $r_t = \gamma h/(\omega_0\,t_{exp}) = 4\cdot 0{,}661/(128{,}8\cdot 5{,}31) \approx 3{,}9$~mm. La vidéo des essais le confirme : la corde (66~cm, soit environ 40 tours sur l’arbre nu) s’enroule sur plusieurs couches. Le rayon d’enroulement vaut 2,5~mm au début de la montée seulement, puis augmente : l’hypothèse H4 n’est pas vérifiée.
 
-\textbf{Ajustement du modèle.} Nous remplaçons donc $r_t$ par un rayon d’enroulement effectif $r_{eff}$, constant, qui représente le rayon moyen pendant la montée. Comme $J$ n’a pas été mesuré, nous ajustons $r_{eff}$ et $J$ ensemble, par moindres carrés sur les neuf temps de levage, avec $\eta = 0{,}7$ et $\langle k(\theta)^2\rangle = \frac{\pi^2}{8}k^2$ (éq.~\eqref{eq:cm}) :
+\textbf{Ajustement du modèle.} Nous remplaçons donc $r_t$ par un rayon d’enroulement effectif $r_{eff}$, constant, qui représente le rayon moyen pendant la montée. Comme $J$ n’a pas été mesuré, nous ajustons $r_{eff}$ et $J$ ensemble avec NumPy, en cherchant le couple de valeurs qui minimise l’écart entre le modèle et les neuf temps de levage mesurés, avec $\eta = 0{,}7$ et $\langle k(\theta)^2\rangle = \frac{\pi^2}{8}k^2$ (éq.~\eqref{eq:cm}) :
 \[ r_{eff} \approx 7{,}7\,\mathrm{mm}, \qquad J \approx 1{,}0\cdot 10^{-3}\,\mathrm{kg\cdot m^2} \]
 
 \begin{table}[!htbp]\centering
