@@ -1,0 +1,640 @@
+% !TEX program = xelatex
+% =====================================================================
+%  Rapport projet BA1 — Moteurs et Compagnie — Groupe 26 (Torque & Compagnie)
+%  Compiler avec XeLaTeX (ou LuaLaTeX). Sur Overleaf : Menu > Compiler > XeLaTeX.
+%  BROUILLON : les encadrés colorés (jaune, rouge, bleu, violet, orange) et
+%  le fichier feuille_de_route.tex sont à supprimer avant l'envoi.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{french}
+\usepackage[a4paper,margin=2.5cm,headheight=1.5cm,headsep=0.6cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{array,longtable,colortbl}
+\usepackage{caption}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{pifont}
+\usepackage{newunicodechar}
+\usepackage{multirow}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------- mise en page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\definecolor{titre}{HTML}{2F5496}
+\titleformat{\section}{\Large\bfseries\color{titre}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{titre}}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{titre}}{\thesubsubsection}{0.8em}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Projet BA1 - Rapport}
+\fancyhead[R]{\includegraphics[height=1.1cm]{img/logo_epb.png}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\captionsetup{font=small,labelfont=bf,labelsep=endash}
+\captionsetup[table]{name=Tableau}
+\setlist[itemize]{topsep=2pt,itemsep=1pt}
+\setcounter{tocdepth}{2}
+
+% ---------------------------------------------------------------- caractères absents de Latin Modern
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{γ}{\ensuremath{\gamma}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{η}{\ensuremath{\eta}}
+\newunicodechar{θ}{\ensuremath{\theta}}
+\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{ν}{\ensuremath{\nu}}
+\newunicodechar{π}{\ensuremath{\pi}}
+\newunicodechar{τ}{\ensuremath{\tau}}
+\newunicodechar{φ}{\ensuremath{\varphi}}
+\newunicodechar{Φ}{\ensuremath{\Phi}}
+\newunicodechar{ω}{\ensuremath{\omega}}
+\newunicodechar{Ω}{\ensuremath{\Omega}}
+\newunicodechar{ℓ}{\ensuremath{\ell}}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{⇒}{\ensuremath{\Rightarrow}}
+\newunicodechar{⇔}{\ensuremath{\Leftrightarrow}}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{√}{\ensuremath{\surd}}
+\newunicodechar{∞}{\ensuremath{\infty}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{≠}{\ensuremath{\neq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{⟨}{\ensuremath{\langle}}
+\newunicodechar{⟩}{\ensuremath{\rangle}}
+\newunicodechar{⁻}{\textsuperscript{-}}
+\newunicodechar{⁵}{\textsuperscript{5}}
+\newunicodechar{⁷}{\textsuperscript{7}}
+\newunicodechar{ⁿ}{\textsuperscript{n}}
+\newunicodechar{₀}{\textsubscript{0}}
+\newunicodechar{₁}{\textsubscript{1}}
+\newunicodechar{₂}{\textsubscript{2}}
+\newunicodechar{▲}{\ensuremath{\blacktriangle}}
+\newunicodechar{▼}{\ensuremath{\blacktriangledown}}
+\newunicodechar{⚑}{\ding{43}}
+\newunicodechar{⚠}{\textbf{(!)}}
+\newunicodechar{✓}{\ding{51}}
+\newunicodechar{ }{\quad}
+
+% ---------------------------------------------------------------- marqueurs du brouillon (À SUPPRIMER AVANT ENVOI)
+\definecolor{todoback}{HTML}{FFF4CC}\definecolor{todoframe}{HTML}{E0A800}
+\definecolor{flagback}{HTML}{FDE2E2}\definecolor{flagframe}{HTML}{C00000}
+\definecolor{noteback}{HTML}{E8F0FB}\definecolor{noteframe}{HTML}{2F5496}
+\definecolor{aiback}{HTML}{F3E8FD}\definecolor{aiframe}{HTML}{7030A0}
+\definecolor{culback}{HTML}{FBE5D6}\definecolor{culframe}{HTML}{C55A11}
+\tcbset{brouillon/.style={breakable,enhanced,boxrule=0pt,leftrule=3pt,arc=0pt,outer arc=0pt,
+  left=6pt,right=6pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt,fontupper=\small,
+  fonttitle=\small\bfseries,coltitle=black,toptitle=2pt,bottomtitle=0pt}}
+\newtcolorbox{todobox}[1][]{brouillon,colback=todoback,colframe=todoframe,colbacktitle=todoback,coltitle=todoframe!70!black,title={#1}}
+\newtcolorbox{flagbox}[1][]{brouillon,colback=flagback,colframe=flagframe,colbacktitle=flagback,coltitle=flagframe,title={#1}}
+\newtcolorbox{notebox}[1][]{brouillon,colback=noteback,colframe=noteframe,colbacktitle=noteback,coltitle=noteframe,title={#1}}
+\newtcolorbox{aibox}{breakable,enhanced,colback=aiback,colframe=aiframe,boxrule=1.5pt,arc=0pt,fontupper=\small,
+  colbacktitle=aiframe,coltitle=white,fonttitle=\bfseries,
+  title={$\blacktriangledown$ DÉBUT — CONTENU RÉDIGÉ PAR IA (Claude) — À RÉÉCRIRE ENTIÈREMENT $\blacktriangledown$\\
+  \footnotesize Source : doc « Temps de levage — la démonstration », 19/11/2026. Ne rien garder tel quel dans la version envoyée.},
+  after upper={\par\medskip\noindent\colorbox{aiframe}{\parbox{\dimexpr\linewidth-2\fboxsep}{\centering\color{white}\bfseries
+  $\blacktriangle$ FIN DU CONTENU RÉDIGÉ PAR IA $\blacktriangle$}}}}
+\definecolor{iaback}{HTML}{F2F2F2}\definecolor{iaframe}{HTML}{8C8C8C}
+\newtcolorbox{iabox}[1][]{brouillon,colback=iaback,colframe=iaframe,colbacktitle=iaback,coltitle=iaframe!60!black,fontupper=\footnotesize\itshape,title={#1}}
+\newcommand{\aihead}[1]{\par\medskip{\color{aiframe}\bfseries\large #1}\par}
+\newcommand{\aisubhead}[1]{\par{\color{aiframe}\bfseries\itshape #1}\par}
+\newcommand{\flag}[1]{\,{\setlength{\fboxsep}{1pt}\colorbox{flagback}{\textcolor{flagframe}{\scriptsize\bfseries\ding{43}#1}}}\,}
+\newcommand{\hl}[1]{{\setlength{\fboxsep}{1pt}\colorbox{yellow}{#1}}}
+\newcommand{\hllong}[1]{{\color{orange!75!black}#1}}
+\newcommand{\biblioentry}[1]{\par\noindent\hangindent=1.5em\hangafter=1 #1\par}
+\newcommand{\culasse}{\begin{tcolorbox}[enhanced,breakable,colback=culback,colframe=culframe,boxrule=2.5pt,arc=2pt,fontupper=\large\bfseries]
+CULASSE = ACCIDENT CHANCEUX. Elle n’était PAS prévue : nous l’avons prise uniquement parce que son diamètre (70 mm, Bricorama, au lieu des 60 mm prévus) nous convenait à peu près et qu’elle permettait de coller facilement les aimants. C’est SEULEMENT PAR L’EXPÉRIENCE que nous avons déterminé à quel point elle augmente le champ de base. LE CHAMP EST DONC CALCULÉ SANS LA CULASSE.\par
+{\normalsize\mdseries [À rédiger avec vos mots aux endroits concernés — \textbf{⚑R27 ⚑R28}]}
+\end{tcolorbox}}
+\newcommand{\petitespieces}{\begin{tcolorbox}[enhanced,colback=culback,colframe=culframe,boxrule=2.5pt,arc=2pt,fontupper=\Large\bfseries,halign=center]
+VÉRIFIER LE PRIX DES PETITES PIÈCES : VIS, ÉCROUS, COLLE, ETC.\par
+{\normalsize\mdseries (déjà partiellement pris en compte dans le tableau)}
+\end{tcolorbox}}
+
+\setlength{\emergencystretch}{3em}
+\begin{document}
+% ---------------- FEUILLE DE ROUTE : SUPPRIMER LA LIGNE SUIVANTE AVANT ENVOI ----------------
+
+
+
+% =====================================================================
+%  PAGE DE GARDE (reprend le canevas officiel)
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{fancy}
+\vspace*{2.5cm}
+\begin{center}
+{\Huge\bfseries\color{titre} Rapport Projet BA1\par}
+\vspace{0.6cm}
+{\Large Projet « Moteurs et Compagnie » — Torque \& Compagnie\par}
+\vspace{0.3cm}
+{\large Année académique 2026-2027\par}
+\vspace{1.5cm}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{4.2cm}|>{\centering\arraybackslash}p{10cm}|}
+\hline
+\textbf{Groupe n° :} & 26  \\ \hline
+\textbf{Chef.fe de projet :} &  \\ \hline
+\textbf{Noms des étudiants :} & Alexandre, Charlie, Estelle, Ines, Joris, Lorenzo  \\ \hline
+\textbf{Version :} & $\boxtimes$ Intermédiaire \qquad $\square$ Finale \\ \hline
+\textbf{Date :} & 06/12/2026 \\ \hline
+\end{tabular}
+\end{center}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+\section{Résumé exécutif}\label{sec_1}
+
+
+Face aux enjeux actuels de la transition énergétique et de l’électrification des technologies, la maîtrise des systèmes électromécaniques occupe une place essentielle en ingénierie. Comprendre le fonctionnement, le dimensionnement et les limites des machines électriques fondamentales constitue une étape incontournable pour concevoir les solutions durables futures. C’est dans ce cadre que s’inscrit ce projet, qui a pour objectif l’étude théorique, la conception et la réalisation pratique d’un moteur à courant continu. Le résumé qui suit présente la méthodologie de l’ingénieur appliquée par notre équipe ainsi que les différentes étapes mises en œuvre pour répondre aux exigences du cahier des charges.
+
+
+Le point de départ du projet consiste à définir la géométrie globale du moteur. Pour des raisons d’équilibre magnétique et de simplicité d’assemblage, une architecture à deux pôles est le choix le plus judicieux. Ensuite, il s’agit de dimensionner le rotor et son bobinage, les deux principaux paramètres à déterminer étant le nombre de spires et le diamètre du fil de cuivre. Un nombre élevé de spires augmente le couple moteur, mais il accroît également la résistance électrique interne et l’encombrement. La méthode suivie consiste donc à d’abord fixer une géométrie de base pour le rotor, puis à ajuster les équations électromagnétiques afin de trouver le meilleur compromis entre puissance mécanique et échauffement par effet Joule. La \hyperref[sec_rotor]{section 2.5} reprend mathématiquement cette méthodologie et les calculs qui appuient nos choix sont présentés dans la \hyperref[res_rotor]{section 3.1}.
+
+Le prochain aspect important est la mise en place d’un système de commutation fiable et résistant permettant d’inverser le sens du courant dans le rotor au bon moment. Le choix le plus logique est l’association d’un collecteur à deux lames en ruban adhésif de cuivre et de balais en feuille de laiton, pour leur bonne conductivité et la force de rappel des balais. Des roulements à billes assurent la bonne rotation de l’arbre moteur et diminuent au maximum les pertes par frottement mécanique. Le même esprit de développement est suivi pour les autres pièces, comme le support du stator et le noyau du rotor imprimés en PLA pour garantir un alignement précis des composants et réduire l’entrefer. La vue 3D ainsi que les plans d’ensemble permettent de visualiser le prototype (\hyperref[sec_4_1]{section 4.1}).
+
+
+Bien sûr, le développement du prototype s’est fait en parallèle de la mise en équation des modèles de prédiction permettant de comparer continuellement la théorie et l’expérimental. Pour le fonctionnement à vide, un bilan de puissance (\hyperref[sec_bilan]{section 2.6}) et la loi des mailles (\hyperref[sec_form]{section 2.3}) nous permettent de caractériser les différentes grandeurs qui entrent en jeu, telles que la résistance du circuit (R ≈ 8,5 Ω), la force contre-électromotrice et la vitesse de rotation en fonction de la tension d’alimentation (\hyperref[res_k]{section 3.3}). En ce qui concerne le test en charge (jusqu’à 13 N à la sortie du réducteur sous 10 V), une démarche similaire est suivie afin de relier le couple électromagnétique au courant. C’est également sur la base de ce modèle que nous évaluerons le rendement global du moteur et les pertes thermiques. En ce qui concerne le démarrage, la seconde loi de Newton appliquée aux solides en rotation (\hyperref[sec_form]{section 2.3}) et le calcul du moment d’inertie du rotor (\hyperref[res_J]{section~\ref*{res_J}}) permettent de déterminer l’accélération angulaire initiale. Les codes Python (\hyperref[sec_4_3]{section 4.3}) de nos équations finales nous permettent de faciliter les calculs lorsque certains paramètres changent et de générer des graphes pour visualiser nos résultats.
+
+
+Confronter les résultats théoriques et les tests expérimentaux fait partie intégrante de la démarche de l’ingénieur. En effet, les équations utilisées au début du projet et les versions finales présentées sont bien différentes. Cela est dû au fait que certaines grandeurs, comme la résistance de contact des balais, le champ magnétique réel dans l’entrefer ou les coefficients de frottement, doivent être déterminées expérimentalement pour préciser les modèles. Lorsque nous introduisons ces nouvelles données dans les équations, elles fournissent de nouvelles prédictions à vérifier expérimentalement, et ainsi de suite. Cette démarche permet de converger vers des valeurs théoriques de plus en plus précises et donc vers des modèles de plus en plus justes. C’est de cette façon que nous procéderons pour l’évaluation des pertes.
+
+
+En conclusion, les difficultés principales de ce projet sont bien sûr d’établir des modèles électromécaniques corrects au niveau mathématique, mais surtout de les faire évoluer de manière à converger vers des valeurs théoriques les plus proches possibles des mesures réelles. Pour ce qui est de la partie expérimentale, suivre une méthode s’est révélé essentiel pour structurer nos essais, interpréter les écarts et aboutir à un prototype fonctionnel.
+
+
+% \begin{center}
+% \includegraphics[width=9cm]{img/mindmap.png}
+% \end{center}
+% \vspace{-8pt}
+% \captionof{figure}{}
+
+\clearpage
+
+\section{Présentation des modèles}\label{sec_2}
+
+Le modèle relie la tension d’alimentation au mouvement de la charge. Il sert à dimensionner le moteur (sections~\ref{sec_mag} et~\ref{sec_rotor}) et à prédire la tension et le temps de levage (section~\ref{sec_anal}). Les symboles sont définis dans le Tableau~\ref{tab:notations} ; les applications numériques sont en section~3.
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{9.3cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
+\caption{Table des notations}\label{tab:notations}\\
+\hline
+\rowcolor[HTML]{D9E2F3}\textbf{Symbole} & \textbf{Grandeur} & \textbf{Unité} \\ \hline
+\endfirsthead
+\hline
+\rowcolor[HTML]{D9E2F3}\textbf{Symbole} & \textbf{Grandeur} & \textbf{Unité} \\ \hline
+\endhead
+\multicolumn{3}{|l|}{\cellcolor[HTML]{F2F2F2}\textit{Électrique}} \\ \hline
+$U$, $U_{max}$ & Tension d’alimentation ; tension maximale autorisée & V \\ \hline
+$U^{\prime}$ & Tension effective ($U^{\prime} = U - \Delta V_b$) & V \\ \hline
+$U_d$, $U_{min}$ & Tension minimale de démarrage ; tension minimale de levage & V \\ \hline
+$I$, $\langle I\rangle$, $I_0$ & Courant instantané ; courant moyen ; courant à vide & A \\ \hline
+$R$, $R_{contacts}$ & Résistance totale du circuit ; résistance des contacts & $\Omega$ \\ \hline
+$\Delta V_b$ & Chute de tension totale aux deux balais & V \\ \hline
+$e$, $E$ & Force électromotrice instantanée ; force contre-électromotrice moyenne & V \\ \hline
+$L_b$, $\tau_e$ & Inductance de la bobine ; constante de temps électrique ($\tau_e = L_b/R$) & H ; s \\ \hline
+$\rho$, $s_f$ & Résistivité du cuivre ; section du fil & $\Omega\cdot$m ; m$^2$ \\ \hline
+\multicolumn{3}{|l|}{\cellcolor[HTML]{F2F2F2}\textit{Bobine et champ magnétique}} \\ \hline
+$N$ & Nombre de spires & -- \\ \hline
+$\ell$, $w$, $r$ & Longueur active, largeur ($w = 2r$) et demi-largeur de la bobine & m \\ \hline
+$A$, $p$ & Aire d’une spire ($A = \ell w$) ; périmètre d’une spire ($p = 2(\ell + w)$) & m$^2$ ; m \\ \hline
+$\theta$, $\theta_0$ & Angle entre le plan de la bobine et $B$ ; position de départ & rad \\ \hline
+$\Phi$ & Flux magnétique à travers une spire & Wb \\ \hline
+$B$, $B(x)$ & Induction moyenne vue par les côtés actifs ; induction à la distance $x$ d’un mur & T \\ \hline
+$B_r$, $B_p(x)$ & Induction rémanente des aimants ; induction d’un mur d’aimants & T \\ \hline
+$a_m$, $b_m$, $l_m$ & Côtés et épaisseur d’un mur d’aimants & m \\ \hline
+$\alpha$ & Taux de remplissage du mur ($\alpha = S_{aimants}/S_{mur}$) & -- \\ \hline
+$\delta$, $x$, $j$ & Entrefer (distance entre les murs) ; distance à un mur ; jeu bobine-mur & m \\ \hline
+$k(\theta)$, $k_{max}$ & Constante instantanée ($k_{max}|\cos\theta|$) ; constante maximale ($k_{max} = NAB$) & V$\cdot$s/rad \\ \hline
+$k$, $k_e$ & Constante moyenne du moteur ($E = k\omega$, $C_m = kI$) ; constante de vitesse ($k_e = \frac{\pi}{4}k_{max}$) & V$\cdot$s/rad \\ \hline
+\multicolumn{3}{|l|}{\cellcolor[HTML]{F2F2F2}\textit{Mécanique}} \\ \hline
+$\omega$, $n$ & Vitesse du moteur (rad/s) ; en tr/min & rad/s ; tr/min \\ \hline
+$\omega_t$ & Vitesse du tambour (arbre de sortie) & rad/s \\ \hline
+$\omega_\infty$, $\omega_0$, $\omega_{max}$ & Vitesse de régime ; vitesse à vide ; vitesse maximale autorisée & rad/s \\ \hline
+$\gamma$, $Z_p$, $Z_r$ & Rapport de réduction ($\gamma = Z_r/Z_p$) ; nombres de dents du pignon et de la roue & -- \\ \hline
+$\eta$ & Rendement du réducteur & -- \\ \hline
+$C(\theta)$, $C_m$ & Couple instantané ; couple moteur moyen & N$\cdot$m \\ \hline
+$C_t$, $C_{ch}$ & Couple de la charge sur le tambour ($C_t = m g r_t$) ; ramené à l’arbre moteur & N$\cdot$m \\ \hline
+$C_{frott}$, $C_f$, $b$ & Frottement total ($C_{frott} = C_f + b\omega$) ; frottement sec ; coefficient visqueux & N$\cdot$m ; N$\cdot$m$\cdot$s/rad \\ \hline
+$K_{eq}$ & Freinage total proportionnel à la vitesse ($K_{eq} = b + k k_e/R$) & N$\cdot$m$\cdot$s/rad \\ \hline
+$J$, $J_{rotor}$, $J_{sortie}$ & Inertie équivalente ramenée à l’arbre moteur ; du rotor ; de l’arbre de sortie & kg$\cdot$m$^2$ \\ \hline
+$\tau$ & Constante de temps mécanique ($\tau = J/K_{eq}$) & s \\ \hline
+\multicolumn{3}{|l|}{\cellcolor[HTML]{F2F2F2}\textit{Charge, puissances et échauffement}} \\ \hline
+$m$, $g$ & Masse soulevée ; accélération de la pesanteur & kg ; m/s$^2$ \\ \hline
+$r_t$ & Rayon du tambour (arbre de sortie, sur lequel s’enroule le fil) & m \\ \hline
+$h$, $z$, $v$, $t_l$ & Hauteur de levage ; hauteur atteinte ; vitesse de montée ; temps de levage & m ; m ; m/s ; s \\ \hline
+$P_{em}$, $P_J$, $P_b$ & Puissance convertie ; pertes Joule ; pertes aux balais & W \\ \hline
+$P_m$, $P_t$ & Puissance mécanique du moteur ; puissance utile au tambour & W \\ \hline
+$\eta_g$ & Rendement global (électrique vers levage) & -- \\ \hline
+$T$, $\Delta T_\infty$ & Température ; échauffement en régime permanent & °C ; K \\ \hline
+$h_{cv}$, $S_{ext}$ & Coefficient de convection ; surface d’échange de la bobine & W/(m$^2\cdot$K) ; m$^2$ \\ \hline
+\end{longtable}
+}
+
+\subsection{Introduction du modèle}\label{sec_intro}
+Le cahier des charges impose un moteur à courant continu (MCC) capable de soulever une charge de 25 à 100~g sur une hauteur donnée, et demande de prédire la tension à appliquer et le temps de levage. Le moteur doit aussi rester opérationnel après chaque essai. Pour garder une marge, toutes nos applications numériques sont faites avec une masse de 150~g.
+
+Le phénomène modélisé est la conversion d’énergie électrique en énergie mécanique : une bobine parcourue par un courant, placée dans le champ d’aimants permanents, subit la force de Laplace. Le couple qui en résulte fait tourner l’arbre, qui enroule un fil sur un tambour par l’intermédiaire d’engrenages et soulève la charge. Le modèle doit répondre à trois questions :
+\begin{enumerate}
+\item Démarrage : quelle tension minimale faut-il pour que le moteur démarre en soulevant une masse $m$ ?
+\item Temps de levage : pour une tension $U$ donnée, quel temps faut-il pour soulever $m$ sur une hauteur $h$ ?
+\item Tension requise : quelle tension faut-il pour soulever $m$ sur $h$ en un temps voulu ?
+\end{enumerate}
+
+\subsection{Présentation des hypothèses}\label{sec_hyp}
+\begin{itemize}
+\item \textbf{H1 – Champ uniforme, calculé sans culasse.} Les côtés actifs voient une induction $B$ uniforme, égale à la moyenne du champ des aimants sur la zone qu’ils balaient (section~\ref{sec_mag}) ; l’écart restant est absorbé dans $k$, mesuré directement (section~\ref{res_k}). Nos recherches ont montré que la culasse renforce le champ, mais la calculer demande un modèle de circuit magnétique qui dépasse ce que nous avons vu : nous évaluons son impact après coup, en comparant le $k$ mesuré au $k$ prédit.
+\item \textbf{H2 – Bobine rectangulaire.} Les $N$ spires forment une bobine plane de longueur active $\ell$ et de largeur $w = 2r$ ; seuls les côtés de longueur $\ell$ contribuent au couple. Le support imprimé impose cette forme, et l’épaisseur du paquet de spires est petite devant $\ell$ et $w$.
+\item \textbf{H3 – Résistance constante.} La résistance $R$ ne varie pas pendant un essai : celle du cuivre n’augmente que d’environ 0,4~\% par kelvin (Henneaux, 2025, p.~387-388) et un essai dure quelques secondes.
+\item \textbf{H4 – Charge et fil.} La charge, petite et lente, monte verticalement sans frottement de l’air. Le fil, fin, inextensible et de masse négligeable, s’enroule en une seule couche : $r_t$ reste constant.
+\item \textbf{H5 – Alimentation.} La tension $U$ est constante et appliquée à $t = 0$ par une alimentation de laboratoire régulée.
+\item \textbf{H6 – Arbre.} L’arbre (tige filetée en acier) est ferromagnétique, mais son volume est faible et il est éloigné des aimants : nous le supposons sans influence sur le champ. Son effet éventuel est inclus dans le $k$ mesuré.
+\item \textbf{H7 – Commutation idéale.} Le collecteur inverse le courant exactement aux points morts et l’inductance est négligée : chaque lame couvre presque un demi-tour, et $\tau_e = L_b/R$ est très court devant la durée de contact d’une lame (Henneaux, 2025, p.~216).
+\item \textbf{H8 – Pertes fer négligées.} Le rotor n’a pas de noyau en fer (support en PLA).
+\item \textbf{H9 – Vitesse lentement variable.} L’inertie lisse la vitesse $\omega$ pendant un tour : nous travaillons avec les moyennes sur un tour.
+\end{itemize}
+
+\subsection{Formulation mathématique}\label{sec_form}
+L’angle $\theta$ est mesuré entre le plan de la bobine et la direction de $B$. Nous construisons le modèle en six étapes.
+
+\textbf{Étape 1 – Force de Laplace et couple.} Un conducteur de longueur $\ell$ parcouru par un courant $I$ dans un champ $B$ perpendiculaire subit la force de Laplace $I\ell B$ (Henneaux, 2025, p.~17). Avec $N$ spires, chacun des deux côtés actifs subit $F = N I \ell B$. Ces deux forces opposées, appliquées à la distance $r = w/2$ de l’axe, forment un couple (Robert, 2018, p.~172). Les côtés de longueur $w$ subissent des forces parallèles à l’axe et n’y contribuent pas :
+\begin{equation}\label{eq:b2}
+C(\theta) = 2\,N I \ell B\, r\cos\theta = k_{max}\, I \cos\theta \qquad \text{avec} \qquad k_{max} = 2 N \ell r B = N A B
+\end{equation}
+Le couple est maximal pour $\theta = 0$ et nul aux points morts $\theta = \pm\pi/2$.
+
+% ---------------- Schéma : champ vu par un côté de la bobine et couple ----------------
+\textbf{Champ vu par un côté de la bobine et couple -- vue dans l'axe de l'arbre}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.74, >={Stealth[length=2.6mm]}]
+  \def\r{2.4}   % rayon
+  \def\t{40}    % angle theta
+  \def\L{2.2}   % longueur de la fleche B
+  % aimants
+  \draw[thick, red!80!black] (-5.2,-2.8) rectangle (-4.4,2.8);
+  \node[red!80!black, font=\Large] at (-4.8,0) {N};
+  \draw[thick, blue!70!black] (4.4,-2.8) rectangle (5.2,2.8);
+  \node[blue!70!black, font=\Large] at (4.8,0) {S};
+  % trajectoire et axe
+  \draw[thick] (0,0) circle (\r);
+  \fill (0,0) circle (2pt);
+  \node[font=\small] at (0.45,-0.3) {axe};
+  % reference horizontale et rayon
+  \draw[dashed, gray] (0,0) -- (\r+0.2,0);
+  \coordinate (P) at ({\r*cos(\t)},{\r*sin(\t)});
+  \draw[dotted, very thick] (0,0) -- ($(0,0)!1.55!(P)$);
+  \draw (0.9,0) arc (0:\t:0.9);
+  \node at ({1.2*cos(\t/2)},{1.2*sin(\t/2)}) {$\theta$};
+  \node[font=\small, above left] at ($(0,0)!0.5!(P)$) {$r$};
+  % composantes
+  \coordinate (Btip) at ($(P)+(\L,0)$);
+  \coordinate (Rtip) at ($(P)+({\L*cos(\t)*cos(\t)},{\L*cos(\t)*sin(\t)})$);
+  \draw[->, very thick, red!80!black] (P) -- (Btip);
+  \draw[->, very thick, orange] (P) -- (Rtip);
+  \draw[->, very thick, black] (Rtip) -- (Btip);
+  % cote de bobine P (I sort)
+  \fill[yellow!80!orange] (P) circle (0.16); \draw (P) circle (0.16); \fill (P) circle (0.045);
+  % force utile en P (tangentielle)
+  \draw[->, ultra thick, blue!70!black] ($(P)+({-0.18*sin(\t)},{0.18*cos(\t)})$) -- ($(P)+({-1.7*sin(\t)},{1.7*cos(\t)})$) node[above left] {$\vec F$};
+  % cote oppose Q (I rentre)
+  \coordinate (Q) at ({-\r*cos(\t)},{-\r*sin(\t)});
+  \draw[dotted, very thick] (0,0) -- (Q);
+  \fill[yellow!80!orange] (Q) circle (0.16); \draw (Q) circle (0.16);
+  \draw ($(Q)+(-0.11,-0.11)$) -- ($(Q)+(0.11,0.11)$) ($(Q)+(-0.11,0.11)$) -- ($(Q)+(0.11,-0.11)$);
+  \draw[->, ultra thick, blue!70!black] ($(Q)+({0.18*sin(\t)},{-0.18*cos(\t)})$) -- ($(Q)+({1.7*sin(\t)},{-1.7*cos(\t)})$) node[below right] {$\vec F$};
+  \draw[->, thick, dashed, gray] ($(Q)+({-0.18*cos(\t)},{-0.18*sin(\t)})$) -- ($(Q)+({-1.2*cos(\t)},{-1.2*sin(\t)})$) node[left, font=\small] {$\vec F_{rad}$};
+  % couple
+  \draw[->, thick, purple] ({3.0*cos(295)},{3.0*sin(295)}) arc (295:335:3.0) node[right, font=\small] {$C$};
+  % legende
+  \begin{scope}[shift={(6.0,2.2)}]
+    \draw[->, very thick, red!80!black] (0,0) -- (1.1,0) node[right, black] {$\vec B$ (aimants)};
+    \draw[->, very thick, orange] (0,-0.7) -- (1.1,-0.7) node[right, black] {$B_r = B\cos\theta$ (radial)};
+    \draw[->, very thick] (0,-1.4) -- (1.1,-1.4) node[right] {$B_t = B\sin\theta$ (tangentiel)};
+    \draw[->, ultra thick, blue!70!black] (0,-2.1) -- (1.1,-2.1) node[right, black] {$\vec F$ tangentielle (fait tourner)};
+    \draw[->, thick, dashed, gray] (0,-2.8) -- (1.1,-2.8) node[right, black] {$\vec F_{rad}$ (passe par l'axe)};
+    \fill[yellow!80!orange] (0.55,-3.6) circle (0.16); \draw (0.55,-3.6) circle (0.16); \fill (0.55,-3.6) circle (0.045);
+    \node[right] at (1.1,-3.6) {côtés de bobine ($\odot$ $I$ sort, $\otimes$ $I$ rentre)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+{\small $\theta$ : position du côté de bobine, mesurée depuis la direction de $\vec B$ (horizontale). Les conducteurs sont perpendiculaires à la feuille, sur la longueur active $l$. La décomposition de $\vec B$ est dessinée sur le côté $\odot$, celle de la force sur le côté $\otimes$ ; $C$ : sens du couple.}
+
+
+\textbf{Étape 2 – Effet du collecteur.} Le collecteur inverse le courant à chaque point mort (H7), donc le couple garde le même signe : tout se passe comme si la constante valait $k(\theta) = k_{max}\,|\cos\theta|$. Comme la moyenne de $|\cos\theta|$ sur un demi-tour vaut $\frac{1}{\pi}\int_{-\pi/2}^{\pi/2}\cos\theta\,\mathrm{d}\theta = 2/\pi$, le couple moyen à courant constant est :
+\begin{equation}\label{eq:b4}
+C_m = k I \qquad \text{avec} \qquad k = \langle k(\theta)\rangle = \frac{2}{\pi}\,k_{max} = \frac{2}{\pi}\,N A B
+\end{equation}
+
+\textbf{Étape 3 – Force contre-électromotrice.} Le flux à travers une spire vaut $\Phi = BA\sin\theta$ et la vitesse de rotation $\omega = \mathrm{d}\theta/\mathrm{d}t$. La loi de Faraday (Henneaux, 2025, p.~14) donne une tension induite qui, redressée par le collecteur, vaut $k(\theta)\,\omega$ aux balais. Sa moyenne est la force contre-électromotrice $E$ :
+\begin{equation}\label{eq:b8}
+e = -N\frac{\mathrm{d}\Phi}{\mathrm{d}t} = -N B A \,\omega\cos\theta \qquad \Longrightarrow \qquad E = \langle k(\theta)\rangle\,\omega = k\omega
+\end{equation}
+La même constante $k$ apparaît dans \eqref{eq:b4} et \eqref{eq:b8}, ce qui traduit la conservation de l’énergie : $E I = k\omega I = C_m\omega$ (Henneaux, 2025, p.~177).
+
+\textbf{Étape 4 – Équation électrique.} La loi des mailles, avec la chute de tension aux balais $\Delta V_b$ (Henneaux, 2025, p.~167), s’écrit à chaque instant $U = R I + \Delta V_b + L_b\,\mathrm{d}I/\mathrm{d}t + k(\theta)\,\omega$ (Henneaux, 2025, p.~214). Avec H7, le terme d’inductance disparaît. En notant $U' = U - \Delta V_b$ la tension effective (Henneaux, 2025, p.~217), le courant instantané et le courant moyen valent :
+\begin{equation}\label{eq:b10}
+I(\theta) = \frac{U' - k(\theta)\,\omega}{R}, \qquad \langle I\rangle = \frac{U' - k\omega}{R} \quad\Longleftrightarrow\quad U = R\langle I\rangle + \Delta V_b + k\omega
+\end{equation}
+Avec une longueur de fil d’environ $N p$, où $p = 2(\ell + w)$ est le périmètre d’une spire, la résistance vaut $R = \rho N p/s_f + R_{contacts}$ (Henneaux, 2025, p.~387).
+
+\textbf{Étape 5 – Équation mécanique.} Le réducteur devait être fourni par l’ULB ; ce n’est finalement pas le cas, et nous avons conçu nos propres engrenages imprimés en 3D. Au contact, les dents des deux roues ont la même vitesse linéaire, et leur rayon est proportionnel à leur nombre de dents. Le fil s’enroule sur le tambour (l’arbre de sortie), d’où :
+\begin{equation}\label{eq:red}
+\gamma = \frac{\omega}{\omega_t} = \frac{Z_r}{Z_p}, \qquad v = r_t\,\omega_t = \frac{r_t\,\omega}{\gamma}
+\end{equation}
+À vitesse constante, la charge exerce sur le tambour le couple $C_t$. Avec le rendement $\eta$ du réducteur, $\eta\, C_{ch}\,\omega = C_t\,\omega_t$ (Lambert, 2023, p.~59 ; Henneaux, 2025, p.~85), d’où le couple de la charge ramené à l’arbre moteur :
+\begin{equation}\label{eq:ct}
+C_t = m g r_t \qquad \Longrightarrow \qquad C_{ch} = \frac{C_t}{\gamma\,\eta} = \frac{m g r_t}{\gamma\,\eta}
+\end{equation}
+L’énergie cinétique $\tfrac{1}{2} m (r_t/\gamma)^2\omega^2$ de la charge équivaut à une inertie $m r_t^2/\gamma^2$ sur l’arbre moteur. L’inertie équivalente et, à vitesse constante, la durée de levage valent :
+\begin{equation}\label{eq:tl}
+J = J_{rotor} + \frac{J_{sortie} + m r_t^2}{\gamma^2}, \qquad t_l = \frac{h}{v}
+\end{equation}
+
+\textbf{Étape 6 – Combinaison.} En multipliant $k(\theta)$ par le courant instantané \eqref{eq:b10} et en prenant la moyenne sur un tour (H9), nous obtenons, à partir de $C = kI$ (Henneaux, 2025, p.~177), le couple moteur moyen :
+\begin{equation}\label{eq:cm}
+C_m = \langle k(\theta)\, I(\theta)\rangle = \frac{k}{R}\left(U' - k_e\,\omega\right) \qquad \text{avec} \qquad k_e = \frac{\langle k(\theta)^2\rangle}{k} = \frac{\pi}{4}\,k_{max}
+\end{equation}
+$k_e$ dépasse $k$ parce que $k(\theta)$ varie ($\langle k^2\rangle = k_{max}^2/2$). La loi de Newton pour la rotation (Henneaux, 2025, p.~89) oppose $C_m$ à la charge $C_{ch}$ et au frottement $C_{frott} = C_f + b\omega$ (partie sèche et partie visqueuse). Le frottement visqueux et le freinage électromagnétique $(k k_e/R)\,\omega$ sont tous deux proportionnels à la vitesse ; nous les regroupons dans $K_{eq} = b + k k_e/R$ :
+\begin{equation}\label{eq:b17}
+J\frac{\mathrm{d}\omega}{\mathrm{d}t} = C_m - C_{frott} - C_{ch} \qquad \Longleftrightarrow \qquad J\frac{\mathrm{d}\omega}{\mathrm{d}t} + K_{eq}\,\omega = \frac{k U'}{R} - C_f - C_{ch}
+\end{equation}
+Quand le moteur a fini d’accélérer ($\mathrm{d}\omega/\mathrm{d}t = 0$), il atteint la vitesse de régime $\omega_\infty$. Sans charge ni frottement, c’est la vitesse à vide $\omega_0$ :
+\begin{equation}\label{eq:b18}
+\omega_\infty = \frac{1}{K_{eq}}\left(\frac{kU'}{R} - C_f - C_{ch}\right), \qquad \omega_0 = \frac{U'}{k_e}
+\end{equation}
+
+\subsection{Induction dans l’entrefer}\label{sec_mag}
+Nos aimants sont collés en deux murs face à face, pôles opposés, séparés par l’entrefer $\delta$. Sur l’axe d’un aimant parallélépipédique de côtés $a_m \times b_m$ et d’épaisseur $l_m$, l’induction à la distance $x$ de sa face vaut (Webcraft GmbH, s.d.-b) :
+\begin{equation}\label{eq:bpole}
+B_{p}(x) = \frac{\alpha B_r}{\pi}\left[\arctan\frac{a_m b_m}{2x\sqrt{4x^2 + a_m^2 + b_m^2}} - \arctan\frac{a_m b_m}{2(x + l_m)\sqrt{4(x + l_m)^2 + a_m^2 + b_m^2}}\right]
+\end{equation}
+Nous l’appliquons à un mur entier ($a_m \times b_m$ : surface du mur), en pondérant $B_r$ par le taux de remplissage $\alpha = S_{aimants}/S_{mur}$. Cette adaptation à un mur d’aimants est une approximation de notre part : la source ne traite qu’un aimant isolé. Les côtés actifs tournent sur un cercle de rayon $r$ centré dans l’entrefer : leur distance au mur le plus proche varie entre $\delta/2 - r$ et $\delta/2$. Les champs des deux murs s’additionnent :
+\begin{equation}\label{eq:bmoy}
+B(x) = B_p(x) + B_p(\delta - x)
+\end{equation}
+Ce calcul ne tient pas compte de la culasse (H1) : le rapport entre le $k$ mesuré et le $k$ prédit par \eqref{eq:b4} et \eqref{eq:bmoy} chiffre le renforcement du champ qu’elle apporte (section~\ref{res_k}).
+
+\subsection{Dimensionnement du rotor}\label{sec_rotor}
+Le cahier des charges impose $U \leq U_{max} = 10$~V, $n \leq 1500$~tr/min, $N \leq 300$ spires et $R \geq 1{,}5~\Omega$ (Université libre de Bruxelles, 2026a, p.~4-5). Ces limites encadrent le rayon $r$ de la bobine.
+
+\textbf{Borne inférieure (vitesse).} Dans le pire cas (à vide, sous $U_{max}$, chute aux balais minimale), la vitesse à vide \eqref{eq:b18} doit rester sous $\omega_{max} = 2\pi \cdot 1500/60$ :
+\begin{equation}\label{eq:kmin}
+k_e = \frac{\pi}{4}\,k_{max} \geq \frac{U_{max} - \Delta V_{b,min}}{\omega_{max}} \quad\Longrightarrow\quad r \geq r_{min} = \frac{2}{\pi}\,\frac{U_{max} - \Delta V_{b,min}}{N \ell B\,\omega_{max}}
+\end{equation}
+\textbf{Borne inférieure (couple).} Pour soulever la masse sous $U_{max}$, la vitesse de régime \eqref{eq:b18} doit être positive : $k \geq R\,(C_f + C_{ch})/(U_{max} - \Delta V_b)$. La plus grande des deux bornes inférieures s’applique.
+
+\textbf{Borne supérieure (géométrie).} La bobine tourne entre les deux murs avec un jeu $j$ (épaisseur du paquet de spires et du support) : $r \leq r_{max} = \delta/2 - j$. Enfin, la résistance de l’étape~4 doit respecter $R \geq 1{,}5~\Omega$. Les valeurs numériques sont données en section~\ref{res_rotor}.
+
+\subsection{Bilan de puissance et pertes}\label{sec_bilan}
+En moyenne sur un tour, la puissance électrique absorbée se répartit entre la puissance convertie, les pertes Joule et les pertes aux balais (Henneaux, 2025, p.~177) :
+\begin{equation}\label{eq:bilan}
+U\langle I\rangle = \underbrace{C_m\,\omega}_{P_{em}} + \underbrace{R\,\langle I^2\rangle}_{P_J} + \underbrace{\Delta V_b\,\langle I\rangle}_{P_b}
+\end{equation}
+Après les frottements et le réducteur, seule $P_t = m g v = \eta\, C_{ch}\,\omega$ lève la masse : le rendement global vaut $\eta_g = m g v / (U\langle I\rangle)$. Les pertes Joule échauffent la bobine de $\Delta T_\infty = P_J/(h_{cv}\,S_{ext})$ en régime permanent (Incropera et al., 2007, §1.2.2) ; la température doit rester sous $\min(T_{isolant}, T_{aimants}, T_{PLA})$, soit 80~°C pour nos aimants N42 (Webcraft GmbH, s.d.-a). Le cas le plus sévère est le rotor bloqué ($I = U'/R$).
+
+\subsection{Analyse, validation et discussion du modèle}\label{sec_anal}
+
+\textbf{Résolution.} À tension et charge constantes, \eqref{eq:b17} est linéaire du premier ordre. Avec $\omega(0) = 0$ et $z(0) = 0$ (départ à l’arrêt), sa solution et la hauteur atteinte (intégrale de $v$) sont :
+\begin{equation}\label{eq:zt}
+\omega(t) = \omega_\infty\left(1 - e^{-t/\tau}\right), \qquad z(t) = \frac{r_t\,\omega_\infty}{\gamma}\left[t - \tau\left(1 - e^{-t/\tau}\right)\right], \qquad \tau = \frac{J}{K_{eq}}
+\end{equation}
+
+\textbf{Question 1 – démarrage.} La position de départ peut être choisie. À l’arrêt, $e = 0$ et $I = U'/R$ : le moteur démarre si $k_{max}\,|\cos\theta_0|\,U'/R > C_f + C_{ch}$, et nous démarrons à $\theta_0 = 0$, où le couple est maximal. Une fois lancé, il ne monte la charge que si $\omega_\infty > 0$. D’où :
+\begin{equation}\label{eq:umin}
+U_d = \Delta V_b + \frac{R\,(C_f + C_{ch})}{k_{max}}, \qquad U_{min} = \Delta V_b + \frac{R\,(C_f + C_{ch})}{k}
+\end{equation}
+Comme $k = (2/\pi)\,k_{max} < k_{max}$, on a $U_{min} > U_d$ : c’est $U_{min}$ qui fixe la tension minimale de levage.
+
+\textbf{Question 2 – temps de levage.} Le temps de levage vérifie $z(t_l) = h$ ; si la mise en vitesse est courte ($t_l \gg \tau$) :
+\begin{equation}\label{eq:tlev}
+t_l \approx \frac{\gamma\, h}{r_t\,\omega_\infty} + \tau
+\end{equation}
+C’est la durée à vitesse constante \eqref{eq:tl}, augmentée de $\tau$.
+
+\textbf{Question 3 – tension requise.} Pour un temps $t_l$ voulu, il faut $\omega_\infty = \gamma h / \bigl(r_t (t_l - \tau)\bigr)$. En inversant \eqref{eq:b18}, la tension requise, à garder sous $U_{max}$, vaut :
+\begin{equation}\label{eq:ureq}
+U = \Delta V_b + \frac{R}{k}\left(K_{eq}\,\omega_\infty + C_f + C_{ch}\right)
+\end{equation}
+
+\textbf{Validation.} $U_{min}$ est proportionnel à $R/k$ : une erreur sur $k$ ou $R$ se reporte entièrement sur les prédictions. $R$, $\Delta V_b$, $k$ et $C_f$ sont donc mesurés séparément (sections~\ref{res_k} à~\ref{res_J}), puis les prédictions sont comparées aux essais de levage (section~\ref{res_valid}).
+
+\textbf{Limites.} Le champ réel n’est pas uniforme et n’est calculé que sur l’axe des aimants ; la mesure directe de $k$ corrige cet écart, ainsi que l’effet de la culasse et de l’arbre (H1, H6). La f.c.é.m. moyenne mesurée donne $k$, mais la vitesse à vide donne $k_e = (\pi^2/8)\,k \approx 1{,}23\,k$ : les deux méthodes ne doivent pas donner la même valeur. Les zones mortes du collecteur réel réduisent le couple moyen, et le rotor doit les traverser sur sa lancée. Enfin, $R$ varie avec la température (H3) et $\eta$ n’est pas mesuré directement. Si $t_l$ n’est pas grand devant $\tau$, $z(t_l) = h$ se résout numériquement (section~\ref{sec_4_3}).
+\clearpage
+
+\section{Présentation des résultats clés}\label{sec_3}
+
+
+\subsection{Induction dans l’entrefer et dimensionnement du rotor}\label{res_rotor}
+
+
+
+
+
+
+\subsection{Couple et vitesse requis pour le levage}\label{res_meca}
+
+
+Avec \textit{m} = 0,15 kg, \textit{r}\textsubscript{\textit{t}} = 0,008 m et \textit{g} = 9,81 m·s⁻², nous avons (éq.~\eqref{eq:ct}) :
+
+\[ {C}_{t} =0{,}15\cdot 9{,}81\cdot 0{,}008\approx 1{,}177\cdot 10^{-2}\,\mathrm{N}\cdot \mathrm{m}\approx 11{,}8\,\mathrm{mN}\cdot \mathrm{m} \]
+
+Nous avons choisi un réducteur de rapport 1/4 : un pignon de 10 dents sur l’arbre du moteur et une roue de 40 dents sur le tambour (éq.~\eqref{eq:red}) :
+
+\[ \gamma  = \frac{40}{10} =4 \]
+
+Le moteur tourne donc 4 fois plus vite que le tambour : \textit{ω} = 4 \textit{ω}\textsubscript{\textit{t}}.
+
+Sans pertes (éq.~\eqref{eq:ct} avec η = 1) :
+
+\[ {C}_{ch} = \frac{{C}_{t}}{4} = \frac{11{,}77}{4} \approx 2{,}94\,\mathrm{mN}\cdot \mathrm{m} \]
+
+Ce que le réducteur fait gagner en couple, il le fait perdre en vitesse : le moteur fournit 4 fois moins de couple mais tourne 4 fois plus vite.
+
+Avec η = 0,7 (éq.~\eqref{eq:ct}) :
+
+\[ {C}_{ch} = \frac{{C}_{t}}{4\eta } = \frac{11{,}77}{4\cdot 0{,}7} \approx 4{,}20\,\mathrm{mN}\cdot \mathrm{m} \]
+
+C’est cette valeur que le moteur doit pouvoir fournir en régime permanent. Elle est plus grande que le cas sans pertes, car le moteur doit aussi compenser les frottements.
+
+Le moteur est limité à \textit{n} = 1500 tr/min, soit :
+
+\[ \omega  = \frac{2\pi \cdot 1500}{60} \approx 157{,}1\,\mathrm{rad}/\mathrm{s} \]
+
+Le tambour tourne 4 fois moins vite :
+
+\[ {\omega }_{t} = \frac{\omega }{4} \approx 39{,}3\,\mathrm{rad}/\mathrm{s} \]
+
+\textbf{Vitesse de montée de la masse} (éq.~\eqref{eq:red}) :
+
+\[ v = {\omega }_{t} {r}_{t} =39{,}3\cdot 0{,}008\approx 0{,}31\,\mathrm{m}/\mathrm{s} \]
+
+Pour monter la masse d’une hauteur \textit{h} = 0,5 m à vitesse constante (éq.~\eqref{eq:tl}) :
+
+\[ {t}_{l} = \frac{h}{v} = \frac{0{,}5}{0{,}31} \approx 1{,}6\,\mathrm{s} \]
+
+Comme nous avons négligé la phase d’accélération, cette durée est un minimum : en pratique, la montée est un peu plus longue.
+
+\textbf{Vérification par la puissance} :
+
+\[ {P}_{t} = {C}_{t} {\omega }_{t} = m g v =0{,}15\cdot 9{,}81\cdot 0{,}31\approx 0{,}46\,\mathrm{W} \]
+
+Le moteur doit fournir \textit{P}\textsubscript{\textit{m}} = \textit{C}\textsubscript{\textit{ch}}\textit{ω} = 4,20·10⁻³ · 157,1 ≈ 0,66 W, et nous retrouvons bien \textit{P}\textsubscript{\textit{t}} = η \textit{P}\textsubscript{\textit{m}} = 0,7 · 0,66 ≈ 0,46 W. Les deux calculs sont cohérents.
+
+\subsection{Détermination expérimentale de la constante k}\label{res_k}
+
+Pour trouver la valeur de la constante \textit{k} de notre prototype en pratique, nous mesurons la force contre-électromotrice \textit{E} pour différentes vitesses de rotation \textit{ω}, par exemple en faisant tourner le moteur à vide. En traçant un graphique de \textit{E} en fonction de \textit{ω}, nous vérifions si le comportement est bien linéaire et extrayons la valeur de \textit{k} à partir de la pente de la droite (éq.~\eqref{eq:b8}).
+
+
+
+
+\subsection{Moment d’inertie et couple de frottement}\label{res_J}
+
+
+
+
+\subsection{Choix des matériaux et des composants}\label{res_mat}
+
+
+
+% \captionof{table}{}
+
+{\footnotesize
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.53cm}|>{\raggedright\arraybackslash}p{1.82cm}|>{\raggedright\arraybackslash}p{1.82cm}|>{\raggedright\arraybackslash}p{7.94cm}|}
+\hline
+\cellcolor[HTML]{D9E2F3}\textbf{Composant} & \cellcolor[HTML]{D9E2F3}\textbf{Matériau} & \cellcolor[HTML]{D9E2F3}\textbf{Fabrication (imprimé en 3D ou non)} & \cellcolor[HTML]{D9E2F3}\textbf{Justification du choix du matériau et de la méthode de fabrication} \\ \hline
+\endhead
+Bobinage de l’induit & Cuivre émaillé & Non & Très bonne conductivité électrique pour limiter les pertes par effet Joule (R · I²) \\ \hline
+Culasse (stator) & Acier (tube 70 mm, Bricorama) & Non &  \\ \hline
+Balais & Laiton & Non & Alliage conducteur qui offre une bonne élasticité (effet ressort) et une bonne résistance à l’usure par frottement sur le collecteur \\ \hline
+Collecteur & Ruban adhésif de cuivre (2 lames) sur moyeu en PLA & Moyeu : oui ; ruban : non & Assure le contact électrique tournant avec les balais grâce à la bonne conductivité du cuivre ; le ruban adhésif se colle facilement sur le moyeu imprimé \\ \hline
+Arbre du rotor & Acier (tige filetée) & Non & Le plastique imprimé en 3D serait trop souple et risquerait de casser sous la tension de la poulie. L’acier garantit la solidité de l’arbre \\ \hline
+Roulements à billes & Acier & Non & Réduisent considérablement les frottements mécaniques par rapport à un frottement direct sur du plastique 3D, ce qui limite les pertes de couple \\ \hline
+Douille banane & Métal / Plastique isolant & Non & Permet de brancher facilement et de façon sécurisée l’alimentation \\ \hline
+Support du rotor et stator & Plastique & Oui & Permet de créer des formes sur mesure pour maintenir précisément les aimants, les roulements et les balais, tout en facilitant le montage/démontage rapide et la réutilisation des pièces \\ \hline
+Engrenages & Plastique & Oui & Permet d’adapter exactement le rapport de réduction et le diamètre de la poulie selon nos calculs mécaniques ; moins cher et plus rapidement modifiable en cas de besoin. Le poids de la charge reste suffisamment faible pour que le plastique résiste sans casser \\ \hline
+Aimants permanents (×20 achetés) & NdFeB N42, nickelé (Q-20-10-05-N, 20 × 10 × 5 mm) & Non & Bon rapport entre surface de contact et épaisseur \\ \hline
+\end{longtable}
+}
+
+\subsection{Validation de l’outil de prédiction : essais de levage}\label{res_valid}
+
+
+\section{Présentation de votre prototype final et de vos codes}\label{sec_4}
+
+\subsection{Structure et fonctionnement du prototype}\label{sec_4_1}
+
+
+% \captionof{figure}{}
+
+% \begin{center}
+% \includegraphics[width=8.5cm]{img/ensemble.jpg}
+% \end{center}
+% \vspace{-8pt}
+% \captionof{figure}{}
+
+% \begin{center}
+% \includegraphics[width=5.5cm]{img/rotor.jpg}
+% \end{center}
+% \vspace{-8pt}
+% \captionof{figure}{}
+
+% \begin{center}
+% \includegraphics[width=4cm]{img/balais.jpg}
+% \end{center}
+% \vspace{-8pt}
+% \captionof{figure}{}
+
+
+\begin{itemize}
+\item Le prototype est un moteur à courant continu à aimants permanents, conçu pour soulever une charge via des engrenages. Il se compose d’un stator fixe et d’un rotor mobile.
+\item Le stator crée le champ magnétique. Il est formé d’une culasse carrée en acier (1). Sur deux côtés opposés sont fixés deux murs d’aimants permanents (2), orientés avec des pôles opposés face à face. Les aimants produisent un champ B dans l’entrefer central. Après quelques recherches, nous nous sommes rendu compte que la culasse en acier referme le circuit magnétique : elle canalise le flux d’un aimant à l’autre, ce qui renforce le champ dans l’entrefer et limite les fuites vers l’extérieur. À défaut de savoir calculer cet effet à l’avance, nous avons évalué son impact après coup.
+\item Le rotor est constitué d’une bobine rectangulaire de 300 spires (3), montée sur un arbre en acier (tige filetée) (4) guidé par des roulements (5) qui limitent les frottements. La bobine est placée dans l’entrefer. Lorsqu’elle est parcourue par un courant I, chacune de ses deux longueurs subit une force de Laplace F = NIℓB. Ces deux forces sont de sens opposés de part et d’autre de l’axe : elles forment un couple qui fait tourner la bobine.
+\item L’alimentation et la commutation se font par le collecteur et les balais. Le collecteur (6) est formé de deux lames de scotch de cuivre collées sur un moyeu imprimé fixé à l’arbre. Les deux balais (7), en feuille de laiton, frottent sur le collecteur et amènent le courant de la source vers la bobine en rotation. Leur force de rappel permet un contact permanent. À chaque demi-tour, chaque balai passe d’une lame du collecteur à l’autre et le courant s’inverse dans la bobine. Le couple conserve ainsi toujours le même sens, et la rotation se poursuit.
+\item La transmission est assurée par un train d’engrenages (8) relié à l’arbre. Le moteur tourne vite avec un couple faible : les engrenages réduisent la vitesse et multiplient le couple, ce qui permet de soulever la charge.
+\end{itemize}
+
+\textbf{Limites :}
+
+\begin{itemize}
+\item Avec une seule bobine, il existe une position où le couple est nul.
+\item Le frottement des balais sur le collecteur provoque des pertes et de l’usure.
+\end{itemize}
+\subsection{Pièce critique et démontabilité}\label{sec_4_2}
+
+Les pièces les plus critiques sont les balais car ils font le lien entre les fils fixes et la partie qui tourne en frottant en permanence. S’ils appuient trop fort, le frottement devient trop important et bloque le moteur. S’ils n’appuient pas assez, le contact se fait mal, le courant passe de façon irrégulière et le moteur s’arrête ou perd de la puissance. C’est pourquoi il faut pouvoir les régler et les démonter facilement si besoin.
+
+
+\subsection{Codes}\label{sec_4_3}
+
+
+\clearpage
+
+\section{Présentation du budget}\label{sec_5}
+
+
+
+
+% \captionof{table}{}
+
+{\scriptsize
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.76cm}|>{\raggedright\arraybackslash}p{1.56cm}|>{\raggedright\arraybackslash}p{0.59cm}|>{\raggedright\arraybackslash}p{1.12cm}|>{\raggedright\arraybackslash}p{0.85cm}|>{\raggedright\arraybackslash}p{5.30cm}|}
+\hline
+\cellcolor[HTML]{D9E2F3}\textbf{Composant} & \cellcolor[HTML]{D9E2F3}\textbf{Fournisseur} & \cellcolor[HTML]{D9E2F3}\textbf{Qté} & \cellcolor[HTML]{D9E2F3}\textbf{Prix (€ TVAC)} & \cellcolor[HTML]{D9E2F3}\textbf{Port (€)} & \cellcolor[HTML]{D9E2F3}\textbf{Statut / justification} \\ \hline
+\endhead
+Aimants NdFeB 20×10×5 mm (Q-20-10-05-N) & supermagnete.be & 20 & 28,60 & 6,50 & Retenu — « bon rapport entre surface de contact et épaisseur » \\ \hline
+Fil de cuivre émaillé Ø0,35 mm, 87 m (RS 779-0703) & RS Components & 1 & 10,51 & 7,20 & Retenu \\ \hline
+Roulements 625ZZ 5×16×5 mm & TinyTronics & 5 & 5,00 & 2,95 & Retenu \\ \hline
+Culasse : tube acier 70 mm, épaisseur 1 ou 2 mm & Bricorama (magasin) & 1 &  & 0 & Retenu — pas de frais de découpe \\ \hline
+Feuille de laiton 0,25×100×250 mm (KS8251) — balais & Aerobertics & 1 & 5,95 & 8,90 & Retenu \\ \hline
+Tige filetée en acier — arbre & Gamma (magasin) & 1 & 2,79 & 0 & Retenu \\ \hline
+Douilles banane 4 mm (rouge + noire) & Fablab & 2 & 0,80 & — & Retenu \\ \hline
+Écrous (sachet) &  & 1 & 3,19 & — & Retenu \\ \hline
+Ruban adhésif de cuivre (collecteur) & — & — & 0,00 & — & Gratuit \\ \hline
+Pièces imprimées en 3D (flasques, support de bobine, berceaux, engrenages, tambour) & Fablab & — & 0,00 & — & Gratuit \\ \hline
+\cellcolor[HTML]{FDE2E2}\textbf{Sous-total des articles retenus (hors culasse, vis et colle)} & \cellcolor[HTML]{FDE2E2} & \cellcolor[HTML]{FDE2E2} & \cellcolor[HTML]{FDE2E2}\textbf{56,84} & \cellcolor[HTML]{FDE2E2}\textbf{25,55} & \cellcolor[HTML]{FDE2E2}\textbf{Avec port : 82,39 € ; sans port : 56,84 € ; + culasse, vis et colle (plafond : 100 €)} \\ \hline
+\end{longtable}
+}
+
+\medskip
+
+\clearpage
+
+\section{Bibliographie}\label{sec_6}
+
+
+\biblioentry{Henneaux, P. (2025). Électricité appliquée : notes de cours (ELEC-H-3001). Bruxelles : Université libre de Bruxelles.}
+
+\biblioentry{Incropera, F. P., DeWitt, D. P., Bergman, T. L. et Lavine, A. S. (2007). Fundamentals of heat and mass transfer (6e éd.). Hoboken (NJ) : John Wiley \& Sons.}
+
+\biblioentry{Lambert, P. (2023). Mécanique rationnelle II (MECA-H200). Bruxelles : Université libre de Bruxelles.}
+
+\biblioentry{Robert, F. (2018). Électromagnétisme. Partie 2 : théorie des champs (ELEC-H-2001, 5e éd.). Bruxelles : Presses universitaires de Bruxelles.}
+
+\biblioentry{Université libre de Bruxelles, École polytechnique de Bruxelles. (2026a). Moteurs et Compagnie : guide du projet BA1, 2026-2027. Bruxelles : ULB.}
+
+\biblioentry{Webcraft GmbH. (s.d.-a). Fiche de données article Q-20-10-05-N : données techniques et sécurité d’utilisation [fiche technique]. supermagnete.be.}
+
+\biblioentry{Webcraft GmbH. (s.d.-b). How do you calculate the magnetic flux density? [FAQ]. supermagnete.de. Consulté le 5 décembre 2026, à l’adresse \url{https://www.supermagnete.de/eng/faq/How-do-you-calculate-the-magnetic-flux-density}}
+
+\clearpage
+
+\section{Annexes}\label{sec_7}
+
+
+
+\end{document}
